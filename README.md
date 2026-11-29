@@ -154,3 +154,20 @@ python scripts/run_pruning_comparison.py --seed 42 --device mps
 The script builds uniform-local-energy, global-singular-value and GARS exports at the configured 60% physical LoRA A/B parameter target, reloads every export on a fresh FP32 base, checks the realized per-module ranks and LoRA scaling multiplier, and evaluates the GLUE RTE validation split. Inspect `results/v1_pruned/seed_42/comparison_summary.json` and each method's `allocation.json` before running seeds 123 and 999. Use `--overwrite` only when intentionally rebuilding that seed's policy exports.
 
 Generated adapter binaries/tokenizer copies under `results/v1_pruned/*/*/adapter/` are ignored by Git; commit the small JSON allocation and comparison reports after review, not binary adapter weights.
+
+
+## 7. Phase 1 V2 additions
+
+New, re-using the frozen V1 parents and writing only to `results/v2_*`:
+- `scripts/analyze_signal_reliability.py`: per-layer LoRA ablation ground truth, activation
+  capture, and correlation of gradient, activation, spectral and depth signals with it;
+- `scripts/run_budget_sweep.py`: the matched-budget comparison at 60% to 10% of A/B
+  parameters, adding depth-only and activation-guided controls;
+- `scripts/analyze_paired_statistics.py`: McNemar and paired bootstrap tests on saved
+  per-example predictions;
+- `configs/v2_deberta_rte_small_lora_r{19,8}.json`: small LoRA trained from scratch at
+  matched size;
+- `scripts/eda_glue.py`: dataset EDA tables and figures;
+- `scripts/smoke_v2_pipeline.py`: offline end-to-end check on a tiny model.
+
+Commands, runtimes and interpretation limits are in `docs/phase1_v2_runbook.md`.

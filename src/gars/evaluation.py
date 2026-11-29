@@ -1,0 +1,64 @@
+"""Validation evaluation that also keeps per-example records for paired tests."""
+from __future__ import annotations
+
+from typing import Any
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+from sklearn.metrics import accuracy_score, f1_score
+
+
+def evaluate_sequence_classifier(
+    model: torch.nn.Module,
+    loader: Any,
+    device: torch.device,
+) -> tuple[dict[str, float | int], dict[str, list[Any]]]:
+    """Evaluate a classifier and return (summary metrics, per-example records).
+
+    ``loss`` is the mean of per-batch mean losses, which is the definition used
+    by every V1 report; ``mean_example_loss`` is the plain per-example mean. The
+    loader must not shuffle, so that example ``i`` is the same validation row
+    for every policy and seed.
+    """
+    model.eval()
+    batch_losses: list[float] = []
+    example_losses: list[float] = []
+    predictions: list[int] = []
+    references: list[int] = []
+    positive_probabilities: list[float] = []
+    with torch.no_grad():
+        for batch in loader:
+            labels = batch["labels"].to(device)
+            inputs = {key: value.to(device) for key, value in batch.items() if key != "labels"}
+            outputs = model(**inputs, labels=labels)
+            logits = outputs.logits.detach().float()
+            if not bool(torch.isfinite(logits).all().item()):
+                raise RuntimeError("Non-finite validation logits.")
+            if not bool(torch.isfinite(outputs.loss).all().item()):
+                raise RuntimeError("Non-finite validation loss.")
+            batch_losses.append(float(outputs.loss.detach().float().cpu().item()))
+            per_example = F.cross_entropy(logits, labels, reduction="none")
+            example_losses.extend(per_example.cpu().tolist())
+            predictions.extend(logits.argmax(dim=-1).cpu().tolist())
+            references.extend(labels.cpu().tolist())
+            if logits.shape[-1] == 2:
+                positive_probabilities.extend(torch.softmax(logits, dim=-1)[:, 1].cpu().tolist())
+    if not references:
+        raise RuntimeError("Validation loader produced no examples.")
+    metrics: dict[str, float | int] = {
+        "loss": float(np.mean(batch_losses)),
+        "mean_example_loss": float(np.mean(example_losses)),
+        "accuracy": float(accuracy_score(references, predictions)),
+        "macro_f1": float(f1_score(references, predictions, average="macro")),
+        "num_examples": len(references),
+    }
+    records: dict[str, list[Any]] = {
+        "labels": [int(x) for x in references],
+        "predictions": [int(x) for x in predictions],
+        "correct": [bool(p == y) for p, y in zip(predictions, references, strict=True)],
+        "example_loss": [float(x) for x in example_losses],
+    }
+    if positive_probabilities:
+        records["positive_probability"] = [float(x) for x in positive_probabilities]
+    return metrics, records

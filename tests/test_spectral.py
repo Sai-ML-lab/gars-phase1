@@ -96,3 +96,12 @@ def test_low_precision_factors_are_promoted_for_decomposition_and_cast_back() ->
     result = truncate_lora_factors(A, B, retained_rank=2)
     assert result.A.dtype == torch.bfloat16
     assert result.B.dtype == torch.bfloat16
+
+
+def test_squared_spectral_flatness_is_one_for_flat_and_small_for_concentrated() -> None:
+    from gars.spectral import squared_spectral_flatness
+
+    assert squared_spectral_flatness(torch.tensor([2.0, 2.0, 2.0])) == pytest.approx(1.0)
+    concentrated = squared_spectral_flatness(torch.tensor([10.0, 0.01, 0.01]))
+    assert 0.0 <= concentrated < 0.01
+    assert squared_spectral_flatness(torch.tensor([0.0, 0.0])) == 0.0

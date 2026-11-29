@@ -46,3 +46,7 @@ mlruns/
 # Locally generated V1 parent adapters (large model/tokenizer assets)
 results/v1_parent_rte/*/parent_adapter/
 results/v1_pruned/*/*/adapter/
+
+# V2 Phase 1 additions: keep JSON/markdown/predictions, ignore exported weights
+results/v2_budget_sweep/**/adapter/
+results/v2_small_lora_*/*/parent_adapter/
