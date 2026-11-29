@@ -23,7 +23,7 @@ than 0.5 points against the parent at any budget, so a 90% cut in LoRA A/B param
 the proposal's deliverable (at least 40% reduction, at most one point lost) on this task.
 
 No policy separates from any other: every GARS-versus-comparator McNemar test has a
-Holm-adjusted p of 1.000, and at most 20 of 831 paired predictions disagree. Loss differences
+Holm-adjusted p of 1.000, and at most 25 of 831 paired predictions disagree. Loss differences
 are small and change sign with budget. GARS has lower loss than uniform at 60%
 (−0.0032, 95% CI [−0.0054, −0.0010]) and than activation-guided at 10% (−0.0058,
 [−0.0099, −0.0018]), but higher loss than uniform (+0.0073, [+0.0005, +0.0146]) and global
@@ -59,7 +59,7 @@ epochs and alpha/r ratio; they were not tuned separately.
 | Depth | +0.09 ± 0.17 | |
 
 Removing block 11's adapter raises validation loss by 0.21–0.54; removing any other block
-changes it by less than 0.09, and by less than 0.02 for blocks 0–8, with some removals
+changes it by less than 0.09, and by at most ±0.031 for blocks 0–8, with some removals
 lowering loss. Every signal ranks block 11 first (highest gradient and adapter-output norm,
 lowest entropy) in all three seeds. Among blocks 0–10 no signal ranks importance: per-seed
 rho for the gradient is +0.05, −0.26 and −0.14. The ablation profile itself agrees only
