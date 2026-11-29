@@ -1,0 +1,109 @@
+\chapter{Introduction}
+\label{chap:introduction}
+
+\section{Background and motivation}
+
+Fine-tuning a pretrained language model used to mean updating every weight in
+it. That stopped being practical once models grew to billions of parameters,
+because every task then needs its own full copy of the model and its own
+optimiser state. Parameter-efficient fine-tuning (PEFT) avoids this by freezing
+the pretrained network and training a small set of added parameters
+\citep{houlsby2019adapters, li2021prefix}. Low-Rank Adaptation (LoRA) has become
+the default choice among these methods \citep{hu2022lora}. LoRA leaves a weight
+matrix $W_0$ untouched and learns an additive update $\Delta W = BA$, where $B$
+and $A$ are thin matrices whose inner dimension $r$ is the rank of the adapter.
+Only $A$ and $B$ are trained, so the number of trainable parameters falls from
+millions per matrix to a few thousand, and the update can be folded back into
+$W_0$ after training at no extra inference cost.
+
+LoRA works because the change that fine-tuning makes to a pretrained model tends
+to have low intrinsic dimension \citep{aghajanyan2021intrinsic}. It does,
+however, ask the user to pick one rank $r$ and apply it to every adapted matrix
+in every layer. There is no reason to expect that one number suits all of them.
+Some layers change a great deal during fine-tuning and others hardly move. A
+shared rank therefore spends parameters on layers that do not need them and
+may give too few to the layers that do. This observation has produced a family
+of adaptive-rank methods, beginning with AdaLoRA
+\citep{zhang2023adalora} and DyLoRA \citep{valipour2023dylora}, which let the
+rank differ between matrices.
+
+Any adaptive method has to answer one question first: how do we tell which
+layer deserves more rank? The answer is a per-layer importance signal. Most
+published methods use a gradient-based signal, either the gradient norm, a
+gradient--weight product, or a sensitivity score built from them
+\citep{zhang2023adalora, he2025gora, tripathi2026laara}. Others use the norm of
+the activations that pass through a layer \citep{dawadikar2026actlora}, the
+loss change when a rank is removed \citep{liu2024alora}, or the shape of the
+singular-value spectrum \citep{liu2026flexlora}. Two recent findings make the
+choice less settled than it first appears. \citet{sawant2026gradient} reported
+that allocating rank in proportion to gradient magnitude lowered accuracy in a
+reinforcement-learning setting where the gradient was spread evenly across
+layers. \citet{dawadikar2026actlora} found that activation norms ranked layers
+more consistently across seeds than gradient norms did. Neither result says
+that gradients are useless, but together they show that a gradient signal can
+look informative without being so.
+
+\section{The GARS idea and how this project tests it}
+
+This project started from a simple scheme, Gradient-Aware per-layer Adaptive
+Rank Scheduling (GARS). GARS reads the gradient norm of each layer's LoRA
+factors, turns it into a layer-specific energy threshold, and then truncates
+each adapter through a singular value decomposition (SVD) so that it keeps that
+fraction of its spectral energy. Layers with larger gradients get a higher
+threshold and keep more rank. A rank floor stops any layer from collapsing to
+zero. The method needs no new parameterisation and works on ordinary PEFT LoRA
+adapters.
+
+During Phase~1 the scope of the work shifted in an important way. The first
+controlled experiment on DeBERTa-v3-base and the RTE task looked promising:
+GARS kept the parent adapter's accuracy at 40\% fewer adapter parameters and had
+lower validation loss than a uniform pruning baseline on every seed. When the
+same comparison was repeated on a larger model and on a second task, that loss
+advantage did not hold. This made the more interesting question not ``is GARS
+better?'' but ``when, if ever, does the gradient signal carry information that
+a simpler rule does not?'' The project is therefore framed as a controlled
+empirical study of gradient-conditioned rank allocation. GARS is the method
+under test, and it is compared against spectrum-only rules, against a control
+that uses layer depth alone, against an activation-guided variant, and against
+small adapters trained from scratch, always at exactly matched adapter budgets.
+
+\section{Objectives of Phase 1}
+
+The Phase~1 work had four aims, refined from the original proposal. The first
+was to build a correct and reproducible pipeline that trains a LoRA parent
+adapter, records per-layer gradient statistics, prunes the adapter under
+different allocation rules to a matched physical parameter budget, exports the
+smaller adapter, and checks that it reloads with the right shapes and scaling.
+The second was to compare GARS against simpler allocation rules on more than
+one model size and more than one task, with several training seeds and paired
+statistical tests. The third was to measure, rather than assume, how good the
+gradient signal is as a guide to layer importance, by comparing it with a
+direct ablation of each layer and with depth, activation and spectral signals.
+The fourth was to measure what the pruning buys in deployment terms, namely
+adapter parameters, file size and inference latency.
+
+\section{Summary of findings}
+
+The pruning pipeline itself works well. On RTE, a rank-32 adapter could be cut
+to 10\% of its LoRA factor parameters after training while losing at most half a
+point of accuracy, and the pruned adapter beat a rank-8 adapter of identical
+size trained from scratch by 6.4 points. The gradient signal, on the other hand,
+added little. Across five budgets and three seeds, no GARS comparison against
+another rule was statistically significant, and a control that replaced the
+gradient profile with plain layer depth made almost the same predictions as
+GARS. A layer-ablation study showed why: only the last Transformer block
+mattered when its adapter was removed, every signal identified that block, and
+none of them could rank the remaining blocks. These findings shape the Phase~2
+plan described in Chapter~\ref{chap:timeline}.
+
+\section{Organisation of the report}
+
+Chapter~\ref{chap:literature} reviews the literature on LoRA, adaptive rank
+allocation and layer-importance signals, and identifies the gap this work
+addresses. Chapter~\ref{chap:problem} states the problem and the research
+questions formally. Chapter~\ref{chap:methodology} describes the GARS
+algorithm, the baselines and controls, the evaluation metrics and the
+statistical tests. Chapter~\ref{chap:dataset} analyses the two GLUE datasets
+used so far. Chapter~\ref{chap:results} gives the implementation details and all
+Phase~1 results. Chapter~\ref{chap:timeline} summarises the conclusions and
+sets out the plan and timeline for the remaining phases.

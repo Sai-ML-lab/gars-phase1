@@ -1,0 +1,233 @@
+\chapter{Literature Survey}
+\label{chap:literature}
+
+This chapter reviews the work that GARS builds on and competes with. The search
+was carried out between October and November 2026 using Scite, Google Scholar
+and Semantic Scholar, with every paper checked against its official proceedings
+or publisher record. Search strings combined terms for low-rank adaptation with
+terms for rank allocation, pruning, gradient, activation and singular-value
+importance; the full list of queries and screening decisions is kept in the
+project repository. Fourteen core papers were read in full. Preprints are
+labelled as such, since their claims have not yet been through peer review.
+
+\section{Parameter-efficient fine-tuning and LoRA}
+
+Adapters were the first widely used PEFT method. \citet{houlsby2019adapters}
+inserted small bottleneck layers inside each Transformer block and trained only
+those, reaching close to full fine-tuning accuracy on GLUE with a few percent of
+the parameters. Prefix-tuning took another route and learned a sequence of
+continuous vectors prepended to the input of every layer
+\citep{li2021prefix}. Both methods add work at inference time, because the
+extra layers or tokens stay in the forward pass.
+
+\citet{aghajanyan2021intrinsic} gave an explanation for why so few parameters
+are enough. They showed that fine-tuning a large pretrained model can be done in
+a random subspace of only a few hundred dimensions with little loss, and that
+this intrinsic dimension falls as pretraining improves. LoRA builds on the same
+intuition \citep{hu2022lora}. For a frozen weight
+$W_0 \in \mathbb{R}^{d_\mathrm{out} \times d_\mathrm{in}}$ it learns
+\begin{equation}
+  h = W_0 x + \frac{\alpha}{r} B A x,
+  \qquad B \in \mathbb{R}^{d_\mathrm{out}\times r},\;
+  A \in \mathbb{R}^{r \times d_\mathrm{in}},
+  \label{eq:lora}
+\end{equation}
+with $r \ll \min(d_\mathrm{in}, d_\mathrm{out})$ and a fixed scale $\alpha$.
+$B$ starts at zero so the model is unchanged at the beginning of training.
+Since $BA$ has the same shape as $W_0$, it can be added into $W_0$ once training
+ends, and the deployed model then runs at the original speed. Hu et al.\ also
+reported that a rank as low as 1 to 8 often matched higher ranks on GLUE, which
+already hints that the rank needed varies between settings. QLoRA extended the
+method to very large models by keeping the frozen base in 4-bit precision while
+training LoRA factors in higher precision \citep{dettmers2023qlora}. DoRA split
+each weight into a magnitude and a direction and applied LoRA to the direction
+only \citep{liu2024dora}, and PiSSA initialised the factors from the principal
+singular vectors of $W_0$ rather than from noise and zero \citep{meng2024pissa}.
+All of these keep one rank for every adapted matrix.
+
+\section{Adaptive rank allocation}
+
+\subsection{Allocation during training}
+
+AdaLoRA was the first method to adapt rank per matrix at scale
+\citep{zhang2023adalora}. It writes the update as $P\Lambda Q$, a form that
+imitates an SVD, and adds an orthogonality penalty on $P$ and $Q$. During
+training it scores each singular triplet by a smoothed sensitivity that
+combines the parameter value and its gradient, and it gradually zeroes the
+lowest-scoring triplets until a global budget is reached. On DeBERTa-v3-base it
+beat fixed-rank LoRA on GLUE at equal parameter budgets. The cost is a
+different parameterisation, an extra loss term and a pruning schedule with
+several hyperparameters.
+
+DyLoRA trains one adapter that works at many ranks
+\citep{valipour2023dylora}. At each step it samples a rank $b$ and updates only
+the first $b$ rows and columns of the factors, which orders the rank dimensions
+by importance. After training, any prefix rank can be used without retraining.
+DyLoRA removes the search over $r$ but still uses the chosen rank uniformly
+across layers.
+
+SoRA places a learnable gate on each rank dimension and drives the gates
+towards zero with a proximal-gradient sparsity update
+\citep{ding2023sora}. Dimensions whose gates reach zero are removed at
+inference. ALoRA estimates the importance of each rank by ablation: it measures
+the change in validation loss when a rank is removed from the full adapter and
+when it acts alone, prunes the weakest ranks and gives the freed budget to other
+modules, repeating this in cycles \citep{liu2024alora}. ALoRA is close in
+spirit to the layer-ablation reference used in Chapter~\ref{chap:results},
+although it works at the level of single ranks and retrains between cycles.
+
+Several 2026 papers refine the importance signal itself. IGU-LoRA replaces the
+raw gradient with integrated gradients and down-weights scores that are
+uncertain across steps \citep{cui2026igulora}. LAARA derives layer ranks from a
+diagonal Fisher information estimate, approximated by squared gradient norms
+(preprint, \citealp{tripathi2026laara}). FlexLoRA uses the normalised entropy of
+each adapter's singular spectrum to decide whether to grow or shrink its rank
+\citep{liu2026flexlora}, which is directly relevant to the spectral flatness
+measures used in this project. A Research Square preprint by
+\citet{gebretatios2026progressive} smooths a relative gradient score with two
+exponential moving averages and reallocates rank every few hundred steps,
+resetting the optimiser state of resized factors. Of all the work reviewed it is
+the closest to the dynamic form of GARS described in the original proposal.
+
+\subsection{Allocation before training}
+
+A second group fixes the ranks before fine-tuning begins. GoRA accumulates
+gradients of the frozen weights over a few batches, converts them into
+per-matrix ranks under a budget, and initialises the adapters from the
+compressed gradients \citep{he2025gora}. Because all shapes are decided at the
+start, it avoids resizing factors mid-training. Aletheia probes gradients for
+five batches, keeps the half of the layers with the largest gradients and
+places LoRA only there (preprint, \citealp{saket2026aletheia}). LoRA-Perturb
+injects noise into each layer's adapter after a short warm-up and measures the
+change in the objective to set per-layer ranks (preprint,
+\citealp{jin2026loraperturb}). LaRA trains a policy-gradient controller to pick
+layer ranks for already-pruned language models \citep{zhou2026lara}.
+
+\subsection{Allocation after training}
+
+The third group, to which GARS belongs in its current form, trains a normal
+LoRA adapter first and then shrinks it. PARA performs a reduced SVD of every
+adapter and applies one singular-value cutoff across all layers
+(preprint, \citealp{kumaravelu2026para}). This rule is used as the
+``global singular value'' baseline in this project. Post-hoc pruning has a
+practical advantage: it can be applied to adapters that already exist, and it
+separates the question of how to train from the question of where rank is
+needed.
+
+\section{Layer-importance signals and their reliability}
+
+The idea of ranking parts of a network by importance predates PEFT.
+\citet{molchanov2019importance} estimated the importance of filters by a Taylor
+expansion of the loss, using products of gradients and weights, and showed that
+this tracked the true effect of removal well in convolutional networks.
+\citet{michel2019sixteen} removed attention heads one at a time from trained
+Transformers and found that most heads could be dropped at test time with
+little loss, while a few could not. Their ablation method is the reference
+against which signals are judged in this project.
+
+For LoRA, the evidence on gradient signals is mixed. \citet{sawant2026gradient}
+profiled gradient magnitudes of Qwen2.5-1.5B under GRPO training and allocated
+ranks in proportion to them. The adaptive allocation did worse than a uniform
+one, and the author traced this to a flat gradient profile and to a feedback
+effect in which layers given more rank then produced larger gradients.
+\citet{dawadikar2026actlora} compared activation-norm and gradient-norm
+selection on DeBERTa-v3-base and Llama~3.1~8B and found the activation ranking
+more stable across seeds. These two papers are the main motivation for testing
+the reliability of the gradient signal instead of assuming it.
+
+Spectral measures give a third family of signals. The effective rank of
+\citet{roy2007effective} is the exponential of the entropy of the normalised
+singular values, and it varies smoothly between 1 and the full rank. Stable rank
+and its relatives give similar summaries \citep{ipsen2025stablerank}. The
+Eckart--Young theorem guarantees that truncating an SVD gives the best
+low-rank approximation in Frobenius norm \citep{eckart1936approximation}, and
+randomised and QR-based algorithms make these decompositions cheap for thin
+factor matrices \citep{halko2011randomized}.
+
+\section{Evaluation practice for fine-tuned models}
+
+Fine-tuning results on small GLUE tasks vary a great deal with the random seed.
+\citet{dodge2020finetuning} showed that weight initialisation and data order
+alone can move BERT's accuracy on RTE and MRPC by several points, and
+\citet{mosbach2021stability} traced much of this to optimisation rather than to
+the data. Comparisons on a single seed are therefore unreliable.
+\citet{dror2018hitchhiker} reviewed significance testing in NLP and recommended
+paired tests that match the evaluation metric. For two classifiers evaluated on
+the same examples, McNemar's test on the discordant pairs
+\citep{mcnemar1947note} was found by \citet{dietterich1998approximate} to have
+acceptable type~I error, and the paired bootstrap \citep{efron1993bootstrap}
+gives confidence intervals for any metric. Holm's procedure
+\citep{holm1979simple} controls the family-wise error when many comparisons
+are made. Most adaptive-LoRA papers report means over a few seeds without such
+tests.
+
+\section{Summary of the reviewed methods}
+
+Table~\ref{tab:lit-summary} places the main methods side by side.
+
+\begin{table}[htbp]
+\centering
+\caption[Adaptive-rank LoRA methods reviewed]{Adaptive-rank LoRA methods reviewed, by importance signal and by when
+ranks are set. ``Pre'' means before fine-tuning, ``During'' means while training
+and ``Post'' means after training. Preprints are marked with $^{*}$.}
+\label{tab:lit-summary}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.09\textwidth}>{\raggedright\arraybackslash}p{0.23\textwidth}@{}}
+\toprule
+Method & Importance signal & When & Physical shrink at export \\
+\midrule
+AdaLoRA \citep{zhang2023adalora} & Gradient--weight sensitivity & During & Masked triplets \\
+DyLoRA \citep{valipour2023dylora} & Nested rank ordering & During & Any prefix rank \\
+SoRA \citep{ding2023sora} & Learned sparse gate & During & Zeroed ranks removed \\
+ALoRA \citep{liu2024alora} & Rank ablation loss & During & Reallocated ranks \\
+IGU-LoRA \citep{cui2026igulora} & Integrated gradients, uncertainty & During & Not the focus \\
+LAARA$^{*}$ \citep{tripathi2026laara} & Fisher from squared gradients & During & Not the focus \\
+FlexLoRA \citep{liu2026flexlora} & Spectral entropy & During & Grows and prunes \\
+Progressive PEFT$^{*}$ \citep{gebretatios2026progressive} & Smoothed relative gradient & During & Truncate or pad \\
+GoRA \citep{he2025gora} & Gradient of frozen weights & Pre & Fixed at start \\
+Aletheia$^{*}$ \citep{saket2026aletheia} & Gradient probe, layer selection & Pre & Fixed at start \\
+LoRA-Perturb$^{*}$ \citep{jin2026loraperturb} & Noise perturbation & Pre & Fixed at start \\
+Act-LoRA \citep{dawadikar2026actlora} & Activation norm & Pre & Fixed at start \\
+PARA$^{*}$ \citep{kumaravelu2026para} & Global singular-value cutoff & Post & Truncated factors \\
+GARS (this work) & Gradient-scaled energy threshold & Post & Truncated factors \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Research gaps}
+
+Three gaps stand out from this review, and they define the contribution of the
+project.
+
+The first is that gradient-based allocation is usually evaluated by its final
+accuracy alone. Papers report that their method beats fixed-rank LoRA, but they
+rarely check whether the gradient profile was the reason. A useful check is a
+control that keeps the method's machinery and replaces the gradient with
+something uninformative or with a simple proxy such as depth. If the control
+does as well, the gradient was not carrying the result. Apart from the negative
+result of \citet{sawant2026gradient}, such controls are missing from the
+reviewed work.
+
+The second is that importance signals are seldom validated against a direct
+measurement of importance. \citet{dawadikar2026actlora} compared the stability
+of two signals across seeds, which is a necessary condition, but stability is
+not the same as correctness. A signal can be stable and still rank layers in a
+way that has nothing to do with how much each layer contributes. Measuring the
+loss change when each layer's adapter is removed gives a reference against
+which any signal can be scored.
+
+The third concerns evaluation. Most comparisons give mean accuracy over a small
+number of seeds on validation sets of a few hundred examples, where one example
+can be worth 0.3 to 0.4 points. Differences of this size are within seed noise
+\citep{dodge2020finetuning}. Matched physical budgets, paired tests and simple
+baselines such as a small adapter trained from scratch at the same size are
+needed before a difference between allocation rules can be trusted.
+
+GARS is not the first gradient-guided rank scheme, and this report does not
+claim that it is. Its contribution in Phase~1 is a controlled test of whether
+the gradient signal adds anything to post-hoc rank allocation once these three
+gaps are addressed.
+
+% Placeholder for the student: the extra Scite queries S13--S24 (planned for
+% calibration, intrinsic dimension and layer-redundancy papers) can be folded
+% into the sections above once they are read.

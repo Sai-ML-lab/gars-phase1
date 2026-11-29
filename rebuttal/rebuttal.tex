@@ -1,0 +1,99 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{newtxtext,newtxmath}
+\usepackage{booktabs,array,longtable}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\begin{document}
+
+\begin{center}
+{\Large\bfseries Rebuttal Report: Response to Proposal Feedback}\\[6pt]
+Gradient-Aware Per-Layer Adaptive Rank Scheduling (GARS): When and How
+Gradient Dynamics Should Guide LoRA Pruning\\[4pt]
+SaiKrishna Kowda (DA25M579) \quad Mentor: Daria Glushkova\\
+M.Tech Phase~1, December 2026
+\end{center}
+
+\section*{Summary}
+
+I thank the examiners for their comments on the proposal. The report and
+presentation comments were positive, and the one request for change asked for
+more metrics when comparing GARS with LoRA variants. Phase~1 now reports
+eight kinds of measurement instead of accuracy alone, compares GARS with five
+other allocation rules and two small LoRA adapters trained from scratch, and
+adds paired significance tests. These additions changed the conclusions of the
+project, and the problem framing has been sharpened as a result. The changes
+are explained below.
+
+\section*{Responses}
+
+\begin{longtable}{@{}L{0.25\textwidth}L{0.47\textwidth}L{0.2\textwidth}@{}}
+\toprule
+Feedback & Response & Where in report \\
+\midrule
+\endhead
+\textbf{Report:} ``The report contains all necessary information.''
+& Thank you. The Phase~1 report keeps the same structure and adds the
+chapters required for this phase: Dataset Understanding with an exploratory
+analysis, a full Methodology with a workflow diagram and algorithm, and
+Implementation Details and Results. & Chapters 4--6 \\
+\midrule
+\textbf{Presentation:} ``The proposal is clear with well identified research gap
+and motivation.''
+& Thank you. The gap has been refined using the Phase~1 evidence. The
+literature review now names three specific gaps: missing controls for the
+gradient signal, signals not validated against direct importance, and weak
+statistical evaluation. & Section 2.6 \\
+\midrule
+\textbf{Overall:} ``More metrics to evaluate the performance of GARS vs LoRA
+variants shall also be considered.''
+& Agreed, and addressed in three ways.
+
+\emph{(a) More metrics.} Every comparison now reports accuracy, macro-F1 (needed
+for the imbalanced MRPC task), validation cross-entropy loss, physical adapter
+factor parameters, saved adapter file size, inference latency in merged and
+unmerged modes at three batch sizes, the number of predictions on which two
+methods disagree, and the cross-seed stability of the rank allocation.
+Table~6.10 collects all of them for one setting.
+
+\emph{(b) More LoRA variants.} GARS is compared with the unpruned rank-32
+LoRA parent, uniform energy pruning, a global singular-value cutoff (as in
+PARA), a depth-only control, an activation-guided variant, rotated gradient
+assignments, and rank-19 and rank-8 LoRA adapters trained from scratch at the
+same parameter count, over five budgets from 60\% down to 10\%.
+
+\emph{(c) Statistical tests.} All differences are tested with exact McNemar
+tests on paired predictions with Holm correction, and reported with 95\% paired
+bootstrap intervals over three seeds.
+
+\emph{Planned for Phase~2.} Matthews correlation, per-class F1, Brier score and
+expected calibration error will be added, computed from per-example predictions
+that the pipeline already saves, together with AdaLoRA and DyLoRA as
+baselines. & Sections 4.9--4.10, 6.2--6.10, 7.2 \\
+\bottomrule
+\end{longtable}
+
+\section*{Change in emphasis since the proposal}
+
+The problem has not been replaced, but its emphasis has changed, and I state
+the reason here as the guidelines ask. The proposal aimed to show that GARS
+allocates rank better than existing methods. With the wider set of metrics and
+baselines requested by the examiners, that claim did not hold: no GARS
+comparison was significant at any budget, and a control that used only layer
+depth matched GARS on all but three of 831 predictions. A layer-ablation study
+showed that only the final Transformer block mattered when removed, which every
+signal found and none could go beyond. At the same time, the pruning pipeline
+itself proved strong: a rank-32 adapter kept accuracy within 0.5 points at 10\%
+of its parameters, and beat a rank-8 adapter of the same size trained from
+scratch by 6.4 points ($p = 0.017$).
+
+The project is therefore framed as a controlled empirical study of when
+gradient-guided rank allocation helps. Phase~2 will first find model and task
+settings where layer importance is spread over several blocks, then test GARS,
+AdaLoRA and DyLoRA there. The 15--20\% latency target from the proposal has
+not been met, because measured differences were within run-to-run noise; this
+is reported openly in Section~6.9.
+
+\end{document}
