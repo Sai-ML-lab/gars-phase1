@@ -83,6 +83,18 @@ set. Three seeds (42, 123 and 999) were used for every experiment, because
 fine-tuning on RTE and MRPC is known to vary strongly with the seed
 \citep{dodge2020finetuning, mosbach2021stability}.
 
+One detail of the accumulation affects the RTE parents. Each micro-batch loss
+is divided by the number of micro-batches in its accumulation group, so all
+micro-batches in a group have equal weight. RTE has 2{,}490 training examples,
+which leaves a short last micro-batch in every epoch: 2 examples at batch size
+8 for the base model, grouped with one full micro-batch, and 2 examples at
+batch size 4 for the large model, grouped with two full ones. In the last
+update of each epoch those 2 examples therefore count as much as a full
+micro-batch, instead of in proportion to their number. This touches three of
+the 468 updates of each run, one of which falls in the 50-step gradient
+window, and the runs were kept as trained rather than retrained. MRPC is not
+affected, because its last accumulation group contains a single micro-batch.
+
 \section{Gradient importance}
 
 The importance of block $l$ at optimiser step $t$ is the joint Frobenius norm of
@@ -93,8 +105,11 @@ all LoRA factor gradients in that block,
   \bigl\| \nabla B_{l,m}^{(t)} \bigr\|_F^2 \Bigr)^{1/2}.
   \label{eq:grad-norm}
 \end{equation}
-It is captured after gradient accumulation and before the optimiser step, so it
-is exactly the gradient that the update uses. A single step is noisy, so GARS
+It is captured after gradient accumulation but before global-norm clipping.
+Clipping multiplies every layer's gradient by the same factor, so the ranking of
+layers and the ratios $g_l/\bar{g}$ that GARS uses are unchanged, but the
+recorded absolute norm is not the clipped gradient that the optimiser applies
+on steps where clipping is active. A single step is noisy, so GARS
 uses the mean over the final $T = 50$ updates,
 $g_l = \frac{1}{T}\sum_{t} g_l^{(t)}$. The final window was chosen because the
 pruning happens after training and the signal should describe the adapter as it
