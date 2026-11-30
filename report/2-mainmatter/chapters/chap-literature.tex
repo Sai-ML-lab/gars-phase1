@@ -7,8 +7,13 @@ and Semantic Scholar, with every paper checked against its official proceedings
 or publisher record. Search strings combined terms for low-rank adaptation with
 terms for rank allocation, pruning, gradient, activation and singular-value
 importance; the full list of queries and screening decisions is kept in the
-project repository. Fourteen core papers were read in full. Preprints are
-labelled as such, since their claims have not yet been through peer review.
+project repository. The review covers 31 primary research papers on
+parameter-efficient fine-tuning, rank allocation and layer importance, together
+with background sources on matrix approximation, fine-tuning variance and
+statistical testing. Fourteen of the adaptive-rank papers closest to GARS were
+read in full and their methods and code checked where code was public. Preprints
+are labelled as such, since their claims have not yet been through peer
+review.
 
 \section{Parameter-efficient fine-tuning and LoRA}
 
@@ -43,7 +48,17 @@ training LoRA factors in higher precision \citep{dettmers2023qlora}. DoRA split
 each weight into a magnitude and a direction and applied LoRA to the direction
 only \citep{liu2024dora}, and PiSSA initialised the factors from the principal
 singular vectors of $W_0$ rather than from noise and zero \citep{meng2024pissa}.
-All of these keep one rank for every adapted matrix.
+VeRA went further in reducing trainable parameters, sharing one pair of frozen
+random matrices across all layers and training only small scaling vectors
+\citep{kopiczko2024vera}. \citet{kalajdzievski2023rslora} showed that the
+usual $\alpha/r$ scale makes learning slow down as the rank grows and proposed
+$\alpha/\sqrt{r}$ instead; this matters for any method that changes rank, since
+the scale has to be adjusted when the rank changes (Chapter~\ref{chap:methodology}
+describes how the GARS export handles it). \citet{biderman2024lora} compared
+LoRA with full fine-tuning on code and mathematics and found that LoRA learns
+less of the new task but also forgets less of the base model's abilities, and
+that the full fine-tuning update has a much higher rank than the ranks LoRA
+usually uses. All of these methods keep one rank for every adapted matrix.
 
 \section{Adaptive rank allocation}
 
@@ -87,7 +102,12 @@ measures used in this project. A Research Square preprint by
 \citet{gebretatios2026progressive} smooths a relative gradient score with two
 exponential moving averages and reallocates rank every few hundred steps,
 resetting the optimiser state of resized factors. Of all the work reviewed it is
-the closest to the dynamic form of GARS described in the original proposal.
+the closest to the dynamic form of GARS described in the original proposal,
+although it was developed for low-resource languages and smaller models.
+AutoLoRA treats the selection of each rank as a meta-learning problem: it attaches
+a learnable weight to every rank-one component, learns these weights on a
+validation split, and then keeps the components whose weights exceed a
+threshold \citep{zhang2024autolora}.
 
 \subsection{Allocation before training}
 
@@ -144,6 +164,24 @@ low-rank approximation in Frobenius norm \citep{eckart1936approximation}, and
 randomised and QR-based algorithms make these decompositions cheap for thin
 factor matrices \citep{halko2011randomized}.
 
+\section{Which layers change during fine-tuning}
+
+A separate line of work asks where in a pretrained Transformer fine-tuning
+actually acts, which bears directly on how rank should be spread across layers.
+\citet{kovaleva2019dark} compared BERT before and after fine-tuning on GLUE
+tasks and found that the last two layers changed the most, and that
+disabling some attention heads could even improve accuracy.
+\citet{merchant2020happens} used probing and representation similarity to show
+that fine-tuning leaves the lower layers close to the pretrained model and
+concentrates its changes in the top layers. At a larger scale,
+\citet{gromov2025unreasonable} removed whole blocks from open-weight language
+models and found that a large share of the deeper blocks could be dropped with
+little loss after a short healing fine-tune, which shows that blocks can be
+redundant with one another. Taken together these results predict two things for
+adaptive rank: the most useful adapter capacity is likely to sit near the top of
+the network, and the importance of a single block measured on its own can
+understate what a group of blocks contributes.
+
 \section{Evaluation practice for fine-tuned models}
 
 Fine-tuning results on small GLUE tasks vary a great deal with the random seed.
@@ -188,6 +226,7 @@ GoRA \citep{he2025gora} & Gradient of frozen weights & Pre & Fixed at start \\
 Aletheia$^{*}$ \citep{saket2026aletheia} & Gradient probe, layer selection & Pre & Fixed at start \\
 LoRA-Perturb$^{*}$ \citep{jin2026loraperturb} & Noise perturbation & Pre & Fixed at start \\
 Act-LoRA \citep{dawadikar2026actlora} & Activation norm & Pre & Fixed at start \\
+AutoLoRA \citep{zhang2024autolora} & Meta-learned rank weights & During & Thresholded components \\
 PARA$^{*}$ \citep{kumaravelu2026para} & Global singular-value cutoff & Post & Truncated factors \\
 GARS (this work) & Gradient-scaled energy threshold & Post & Truncated factors \\
 \bottomrule

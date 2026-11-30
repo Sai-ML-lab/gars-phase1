@@ -61,12 +61,13 @@ Table~6.10 collects all of them for one setting.
 \emph{(b) More LoRA variants.} GARS is compared with the unpruned rank-32
 LoRA parent, uniform energy pruning, a global singular-value cutoff (as in
 PARA), a depth-only control, an activation-guided variant, rotated gradient
-assignments, and rank-19 and rank-8 LoRA adapters trained from scratch at the
-same parameter count, over five budgets from 60\% down to 10\%.
+assignments, and rank-19 and rank-8 LoRA adapters trained from scratch (rank 8 at exactly the
+same parameter count, rank 19 at the nearest integer rank, 1.1\% smaller), over five budgets from 60\% down to 10\%.
 
-\emph{(c) Statistical tests.} All differences are tested with exact McNemar
-tests on paired predictions with Holm correction, and reported with 95\% paired
-bootstrap intervals over three seeds.
+\emph{(c) Statistical tests.} Each comparison is tested with an exact McNemar
+test on the paired predictions of each seed, with Holm correction across all
+tests at a budget. Effect sizes are reported as 95\% paired bootstrap intervals
+pooled over the three seeds.
 
 \emph{Planned for Phase~2.} Matthews correlation, per-class F1, Brier score and
 expected calibration error will be added, computed from per-example predictions
@@ -82,12 +83,12 @@ the reason here as the guidelines ask. The proposal aimed to show that GARS
 allocates rank better than existing methods. With the wider set of metrics and
 baselines requested by the examiners, that claim did not hold: no GARS
 comparison was significant at any budget, and a control that used only layer
-depth matched GARS on all but three of 831 predictions. A layer-ablation study
-showed that only the final Transformer block mattered when removed, which every
-signal found and none could go beyond. At the same time, the pruning pipeline
+depth matched GARS on all but three of 831 predictions. In a layer-ablation study, removing the final Transformer block's adapter
+raised the loss far more than removing any other single block; every signal
+found that block and none ranked the rest. At the same time, the pruning pipeline
 itself proved strong: a rank-32 adapter kept accuracy within 0.5 points at 10\%
 of its parameters, and beat a rank-8 adapter of the same size trained from
-scratch by 6.4 points ($p = 0.017$).
+scratch by 6.4 points (smallest Holm-adjusted per-seed $p = 0.017$).
 
 The project is therefore framed as a controlled empirical study of when
 gradient-guided rank allocation helps. Phase~2 will first find model and task

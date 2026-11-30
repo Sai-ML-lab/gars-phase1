@@ -1,11 +1,25 @@
 \chapter{Reproducibility}
 \label{app:repro}
 
-All code, configuration files and summary results are in the project
-repository. The main entry points are listed in Table~\ref{tab:scripts}. Each
-script writes JSON with the seed, configuration, package versions and pinned
-model revision, so every number in Chapter~\ref{chap:results} can be traced to
-a file.
+The code, configuration files, unit tests and the scripts that produced every
+result are in the project repository; the main entry points are listed in
+Table~\ref{tab:scripts}. Each script writes JSON with the seed, configuration,
+package versions and pinned model revision.
+
+The experiments ran on a separate machine from which files could not be copied
+directly. At the time of writing, the repository therefore holds the code and
+the summary tables (\path{results/v2_budget_sweep/rte/analysis/},
+\path{results/v2_signal_reliability/rte/}, \path{results/eda/}), together with
+the result write-ups in \path{docs/}, but these summaries were transcribed from
+the experiment machine's console output. The per-seed JSON files, the
+per-example prediction files and all trained adapters remain on the experiment
+machine. The numbers in Chapter~\ref{chap:results} can be regenerated from the
+code and configuration, but they cannot yet all be checked against raw
+artefacts in the repository. Two scripts, \path{scripts/export_artifact_bundle.py}
+and \path{scripts/import_artifact_bundle.py}, have been added to move the small
+result files across as checksummed text, and the repository will hold the raw
+per-seed results once that transfer is complete. Model weights will not be
+committed because of their size.
 
 \begin{table}[htbp]
 \centering
@@ -26,6 +40,7 @@ Script & Purpose \\
 \path{scripts/analyze_paired_statistics.py} & McNemar tests and paired bootstrap \\
 \path{scripts/eda_glue.py} & Exploratory data analysis \\
 \path{scripts/make_v2_figures.py}, \path{make_report_figures.py} & Figures in this report \\
+\path{scripts/export_artifact_bundle.py} & Pack small result files as pasteable text \\
 \bottomrule
 \end{tabular}
 \end{table}

@@ -19,10 +19,12 @@ half a point at 10\% of its factor parameters, and beat a rank-8 adapter of the
 same size trained from scratch by 6.4 points. Second, the gradient term in GARS
 does not improve on rules that ignore it. Its effect on allocation is mostly a
 depth trend, which a depth-only control reproduces, and none of its accuracy
-differences against other rules is significant. Third, the reason is that
-importance in these adapters sits almost entirely in the last block; every
-signal finds that block and none of them can rank the others, partly because
-the true ranking of the others is itself unstable across seeds.
+differences against other rules is significant. Third, a likely reason is that, when blocks are removed one at a time, only
+the last block's removal has a large effect on the loss. Every signal finds that
+block and none of them can rank the others, partly because the single-block
+ranking of the others is itself unstable across seeds. Single-block removal
+does not rule out joint or redundant contributions from the other blocks, and
+Phase~2 will test this directly by removing groups of blocks.
 
 These are negative results for GARS as originally proposed, and positive
 results for the train-large-then-prune approach. They also give the project a
