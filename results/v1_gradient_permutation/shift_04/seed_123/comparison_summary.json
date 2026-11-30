@@ -1,0 +1,108 @@
+{
+  "base_model": "microsoft/deberta-v3-base",
+  "base_model_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+  "dataset": {
+    "config": "rte",
+    "max_length": 256,
+    "name": "nyu-mll/glue",
+    "train_split": "train",
+    "validation_split": "validation"
+  },
+  "importance_assignment": {
+    "assigned_importance_by_layer": {
+      "0": 1.253685712743736,
+      "1": 1.1534627377414002,
+      "10": 0.8510879156941827,
+      "11": 1.1209238979841847,
+      "2": 1.4195659517272046,
+      "3": 1.4333302508304668,
+      "4": 0.6007553946800495,
+      "5": 0.5544897352756667,
+      "6": 0.3831899958193197,
+      "7": 0.5290935225208828,
+      "8": 0.7331224798058404,
+      "9": 0.8325521605095968
+    },
+    "cyclic_shift": 4,
+    "kind": "cyclically_shifted_gradient_layer_alignment",
+    "original_importance_by_layer": {
+      "0": 0.6007553946800495,
+      "1": 0.5544897352756667,
+      "10": 1.4195659517272046,
+      "11": 1.4333302508304668,
+      "2": 0.3831899958193197,
+      "3": 0.5290935225208828,
+      "4": 0.7331224798058404,
+      "5": 0.8325521605095968,
+      "6": 0.8510879156941827,
+      "7": 1.1209238979841847,
+      "8": 1.253685712743736,
+      "9": 1.1534627377414002
+    },
+    "source_layer_by_destination_layer": {
+      "0": "8",
+      "1": "9",
+      "10": "6",
+      "11": "7",
+      "2": "10",
+      "3": "11",
+      "4": "0",
+      "5": "1",
+      "6": "2",
+      "7": "3",
+      "8": "4",
+      "9": "5"
+    }
+  },
+  "note": "Post-hoc SVD truncation of the same parent adapter. Physical ranks are read back from the reloaded PEFT modules and LoRA scaling is checked against the original parent multiplier.",
+  "parent_lora_A_B_parameters": 1179648,
+  "parent_validation": {
+    "accuracy": 0.8447653429602888,
+    "loss": 0.43382309483630316,
+    "macro_f1": 0.8435911914172783,
+    "num_examples": 277
+  },
+  "policies": {
+    "gars": {
+      "achieved_parameters": 708096,
+      "adapter_weight_file_bytes": 5208448,
+      "importance_cyclic_shift": 4,
+      "parameter_reduction_fraction": 0.39973958333333337,
+      "rank_histogram": {
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "16": 1,
+        "17": 1,
+        "18": 1,
+        "2": 2,
+        "21": 1,
+        "22": 1,
+        "23": 1,
+        "25": 2,
+        "26": 2,
+        "27": 1,
+        "28": 1,
+        "31": 4,
+        "6": 1,
+        "8": 1,
+        "9": 1
+      },
+      "reload_validation": "passed",
+      "validation": {
+        "accuracy": 0.8411552346570397,
+        "loss": 0.4342818765767983,
+        "macro_f1": 0.8398507305792073,
+        "num_examples": 277
+      },
+      "validation_delta_vs_parent": {
+        "accuracy": -0.0036101083032491488,
+        "loss": 0.0004587817404951289,
+        "macro_f1": -0.0037404608380710025
+      }
+    }
+  },
+  "seed": 123,
+  "target_parameter_fraction": 0.6,
+  "target_parameters": 707789
+}

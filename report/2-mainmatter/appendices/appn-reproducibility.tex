@@ -69,3 +69,35 @@ Path & Files & Content \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section*{V1 result files}
+
+The V1 summaries are kept in the same way, without per-example predictions.
+Table~\ref{tab:manifest-v1} lists them. The V1 tables in
+Chapter~\ref{chap:results} can be checked against the per-seed comparison
+summaries and the aggregate files. For the DeBERTa-v3-large parents, the reload
+check file is present for two of the three seeds.
+
+\begin{table}[htbp]
+\centering
+\caption[V1 result files in the repository]{V1 result files in the repository under \path{results/}, for seeds 42, 123 and 999.}
+\label{tab:manifest-v1}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\textwidth}r>{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
+\toprule
+Path & Files & Content \\
+\midrule
+\path{v1_parent_rte/}, \path{v1_parent_mrpc/} & 18 & Parent run metadata, block gradients, reload checks \\
+\path{v1_parent_deberta_large_rte/} & 8 & Large parent metadata, block gradients, two reload checks \\
+\path{v1_parent_deberta_large_rte_stepwise/} & 6 & Large parents with the 50-step gradient profile \\
+\path{v1_pruned/} & 14 & Base/RTE comparison summaries, allocations, aggregate and mechanism analysis \\
+\path{v1_pruned_mrpc/} & 15 & MRPC comparison summaries, allocations, aggregate, mechanism and temporal analysis \\
+\path{v1_pruned_deberta_large_rte/} & 13 & Large/RTE comparison summaries, allocations and aggregate \\
+\path{v1_pruned_deberta_large_rte_stepwise/} & 7 & Large/RTE stepwise comparisons and temporal analysis \\
+\path{v1_beta_sweep/} & 36 & $\beta$ sweep configurations, per-seed results and summary \\
+\path{v1_gradient_permutation/} & 68 & Cyclic-shift control, per shift and seed, with summary \\
+\path{v1_latency/} & 14 & Latency measurements per adapter and seed, with summary \\
+\bottomrule
+\end{tabular}
+\end{table}
+

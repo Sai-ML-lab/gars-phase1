@@ -1,0 +1,92 @@
+{
+  "adamw_epsilon": 1e-08,
+  "base_model": "microsoft/deberta-v3-base",
+  "base_model_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+  "dataset": {
+    "config": "mrpc",
+    "max_length": 256,
+    "name": "nyu-mll/glue",
+    "train_split": "train",
+    "validation_split": "validation"
+  },
+  "device": "mps",
+  "epoch_metrics": [
+    {
+      "accuracy": 0.8529411764705882,
+      "epoch": 1,
+      "loss": 0.3963263488246822,
+      "macro_f1": 0.816409179541023,
+      "mean_train_loss": 0.5351973801104591,
+      "num_examples": 408,
+      "optimizer_step": 230
+    },
+    {
+      "accuracy": 0.8676470588235294,
+      "epoch": 2,
+      "loss": 0.3282311737044331,
+      "macro_f1": 0.8373878129428436,
+      "mean_train_loss": 0.3311731793384082,
+      "num_examples": 408,
+      "optimizer_step": 460
+    },
+    {
+      "accuracy": 0.8995098039215687,
+      "epoch": 3,
+      "loss": 0.2732358188824911,
+      "macro_f1": 0.8820435073863837,
+      "mean_train_loss": 0.2721717687352096,
+      "num_examples": 408,
+      "optimizer_step": 690
+    }
+  ],
+  "experiment_id": "gars_v1_deberta_v3_base_mrpc",
+  "final_validation": {
+    "accuracy": 0.8995098039215687,
+    "loss": 0.2732358188824911,
+    "macro_f1": 0.8820435073863837,
+    "num_examples": 408
+  },
+  "gradient_capture_steps": 50,
+  "lora_A_B_factor_parameter_count": 1179648,
+  "lora_config": {
+    "alpha": 64,
+    "dropout": 0.05,
+    "modules_to_save": [
+      "classifier",
+      "pooler"
+    ],
+    "rank": 32,
+    "target_modules": [
+      "query_proj",
+      "value_proj"
+    ]
+  },
+  "model_parameter_dtype": "float32",
+  "note": "Unpruned parent adapter. This is a controlled research run, not a pruning result. Policies are applied post hoc to this same checkpoint.",
+  "packages": {
+    "datasets": "5.2.0",
+    "numpy": "2.5.4",
+    "peft": "0.21.3",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "transformers": "5.23.0"
+  },
+  "python_version": "3.12.14",
+  "seed": 999,
+  "total_model_parameter_count": 186195460,
+  "total_optimizer_steps": 690,
+  "train_dataset_fingerprint": "426964db6abeab9d",
+  "trainable_parameter_count_including_modules_to_save": 1771778,
+  "training_config": {
+    "adam_epsilon": 1e-08,
+    "epochs": 3,
+    "gradient_accumulation_steps": 2,
+    "gradient_capture_last_optimizer_steps": 50,
+    "learning_rate": 0.0002,
+    "max_grad_norm": 1.0,
+    "per_device_batch_size": 8,
+    "warmup_ratio": 0.1,
+    "weight_decay": 0.01
+  },
+  "validation_dataset_fingerprint": "66dcda4c5a7ff31a"
+}

@@ -1,0 +1,1797 @@
+{
+  "analysis_name": "GARS cross-seed gradient reliability and spectral concentration",
+  "base_model_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+  "cross_seed_gradient_rank_reliability": {
+    "raw_gradient_magnitude_profiles": {
+      "pairwise_correlations": [
+        {
+          "left": "123",
+          "n": 12,
+          "right": "42",
+          "spearman_rho": 0.9720279720279721
+        },
+        {
+          "left": "123",
+          "n": 12,
+          "right": "999",
+          "spearman_rho": 0.9580419580419581
+        },
+        {
+          "left": "42",
+          "n": 12,
+          "right": "999",
+          "spearman_rho": 0.9440559440559443
+        }
+      ],
+      "rho_descriptive_stats": {
+        "mean": 0.9580419580419582,
+        "n": 3,
+        "sample_std": 0.013986013986013901
+      }
+    },
+    "relative_importance_by_layer": {
+      "0": {
+        "coefficient_of_variation": 0.22910077588744057,
+        "mean": 0.594864166038921,
+        "n": 3,
+        "normalized_importance_by_seed": {
+          "123": 0.6634967684617458,
+          "42": 0.4379083116634422,
+          "999": 0.6831874179915751
+        },
+        "sample_std": 0.13628384198715207
+      },
+      "1": {
+        "coefficient_of_variation": 0.047107318411390625,
+        "mean": 0.6259764053194158,
+        "n": 3,
+        "normalized_importance_by_seed": {
+          "123": 0.6123992406203047,
+          "42": 0.659807393481678,
+          "999": 0.6057225818562647
+        },
+        "sample_std": 0.029488069843399436
+      },
+      "10": {
+        "coefficient_of_variation": 0.0636979740267798,
+        "mean": 1.4706555119913052,
+        "n": 3,
+        "normalized_importance_by_seed": {
+          "123": 1.5678218288675516,
+          "42": 1.4632373384094333,
+          "999": 1.3809073686969304
+        },
+        "sample_std": 0.09367777660516272
+      },
+      "11": {
+        "coefficient_of_variation": 0.06318442021650968,
+        "mean": 1.6681106105244912,
+        "n": 3,
+        "normalized_importance_by_seed": {
+          "123": 1.5830236365517243,
+          "42": 1.786013373004534,
+          "999": 1.6352948220172152
+        },
+        "sample_std": 0.10539860178299797
+      },
+      "2": {
+        "coefficient_of_variation": 0.1815107162697535,
+        "mean": 0.4641798439584895,
+        "n": 3,
+        "normalized_importance_by_seed": {
+          "123": 0.42320938968578814,
+          "42": 0.4082468912618313,
+          "999": 0.5610832509278492
+        },
+        "sample_std": 0.08425361595488784
+      },
+      "3": {
+        "coefficient_of_variation": 0.1402131939637391,
+        "mean": 0.5867009711367702,
+        "n": 3,
+        "normalized_importance_by_seed": {
+          "123": 0.5843507116463116,
+          "42": 0.5056380677581347,
+          "999": 0.6701141340058644
+        },
+        "sample_std": 0.08226321706471405
+      },
+      "4": {
+        "coefficient_of_variation": 0.08010454599981354,
+        "mean": 0.8501304652957643,
+        "n": 3,
+        "normalized_importance_by_seed": {
+          "123": 0.8096879371293815,
+          "42": 0.8119495193601496,
+          "999": 0.9287539393977617
+        },
+        "sample_std": 0.06809931496312743
+      },
+      "5": {
+        "coefficient_of_variation": 0.0537129017437528,
+        "mean": 0.9507381063793093,
+        "n": 3,
+        "normalized_importance_by_seed": {
+          "123": 0.9195018021738403,
+          "42": 1.0096696340698956,
+          "999": 0.9230428828941921
+        },
+        "sample_std": 0.05106690249199344
+      },
+      "6": {
+        "coefficient_of_variation": 0.01515096085540781,
+        "mean": 0.9379098645122288,
+        "n": 3,
+        "normalized_importance_by_seed": {
+          "123": 0.9399733847428503,
+          "42": 0.9509755229629718,
+          "999": 0.9227806858308641
+        },
+        "sample_std": 0.014210235643125622
+      },
+      "7": {
+        "coefficient_of_variation": 0.03106182820729593,
+        "mean": 1.2085291423634101,
+        "n": 3,
+        "normalized_importance_by_seed": {
+          "123": 1.2379903544605635,
+          "42": 1.2213342152120337,
+          "999": 1.1662628574176328
+        },
+        "sample_std": 0.03753912460360293
+      },
+      "8": {
+        "coefficient_of_variation": 0.06399924846662275,
+        "mean": 1.3470196558322816,
+        "n": 3,
+        "normalized_importance_by_seed": {
+          "123": 1.3846174773264224,
+          "42": 1.4080434516355458,
+          "999": 1.248398038534876
+        },
+        "sample_std": 0.08620824564303485
+      },
+      "9": {
+        "coefficient_of_variation": 0.028078021718663183,
+        "mean": 1.2951852566476134,
+        "n": 3,
+        "normalized_importance_by_seed": {
+          "123": 1.2739274683335153,
+          "42": 1.3371762811803496,
+          "999": 1.274452020428975
+        },
+        "sample_std": 0.036366239765844036
+      }
+    }
+  },
+  "cross_seed_rank_allocation_stability": {
+    "per_layer_mean_rank": {
+      "gars": {
+        "pairwise_correlations": [
+          {
+            "left": "123",
+            "n": 12,
+            "right": "42",
+            "spearman_rho": 0.9052687305110301
+          },
+          {
+            "left": "123",
+            "n": 12,
+            "right": "999",
+            "spearman_rho": 0.952549801474756
+          },
+          {
+            "left": "42",
+            "n": 12,
+            "right": "999",
+            "spearman_rho": 0.8161133356141735
+          }
+        ],
+        "rho_descriptive_stats": {
+          "mean": 0.8913106225333198,
+          "n": 3,
+          "sample_std": 0.06928094173630676
+        }
+      },
+      "global_singular_value": {
+        "pairwise_correlations": [
+          {
+            "left": "123",
+            "n": 12,
+            "right": "42",
+            "spearman_rho": 0.9470023786371083
+          },
+          {
+            "left": "123",
+            "n": 12,
+            "right": "999",
+            "spearman_rho": 0.9200724993189003
+          },
+          {
+            "left": "42",
+            "n": 12,
+            "right": "999",
+            "spearman_rho": 0.9628454313884584
+          }
+        ],
+        "rho_descriptive_stats": {
+          "mean": 0.943306769781489,
+          "n": 3,
+          "sample_std": 0.02162461729296163
+        }
+      },
+      "uniform_local_energy": {
+        "pairwise_correlations": [
+          {
+            "left": "123",
+            "n": 12,
+            "right": "42",
+            "spearman_rho": 0.9611307420494699
+          },
+          {
+            "left": "123",
+            "n": 12,
+            "right": "999",
+            "spearman_rho": 0.9243015045648776
+          },
+          {
+            "left": "42",
+            "n": 12,
+            "right": "999",
+            "spearman_rho": 0.9366255246257427
+          }
+        ],
+        "rho_descriptive_stats": {
+          "mean": 0.9406859237466967,
+          "n": 3,
+          "sample_std": 0.018747354858491595
+        }
+      }
+    },
+    "per_module": {
+      "gars": {
+        "pairwise_correlations": [
+          {
+            "left": "123",
+            "n": 24,
+            "right": "42",
+            "spearman_rho": 0.818141980718668
+          },
+          {
+            "left": "123",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.9427090201073389
+          },
+          {
+            "left": "42",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.7255644928592323
+          }
+        ],
+        "rho_descriptive_stats": {
+          "mean": 0.8288051645617465,
+          "n": 3,
+          "sample_std": 0.10896427876007989
+        }
+      },
+      "global_singular_value": {
+        "pairwise_correlations": [
+          {
+            "left": "123",
+            "n": 24,
+            "right": "42",
+            "spearman_rho": 0.9513327463924309
+          },
+          {
+            "left": "123",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.9554887863618455
+          },
+          {
+            "left": "42",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.9508196948447479
+          }
+        ],
+        "rho_descriptive_stats": {
+          "mean": 0.9525470758663416,
+          "n": 3,
+          "sample_std": 0.0025604786568460347
+        }
+      },
+      "uniform_local_energy": {
+        "pairwise_correlations": [
+          {
+            "left": "123",
+            "n": 24,
+            "right": "42",
+            "spearman_rho": 0.9270593929343587
+          },
+          {
+            "left": "123",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.946358482337549
+          },
+          {
+            "left": "42",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.9224732333933406
+          }
+        ],
+        "rho_descriptive_stats": {
+          "mean": 0.9319637028884161,
+          "n": 3,
+          "sample_std": 0.012675388411240199
+        }
+      }
+    }
+  },
+  "cross_seed_spectral_profile_stability": {
+    "per_layer_mean_entropy_profiles": {
+      "pairwise_correlations": [
+        {
+          "left": "123",
+          "n": 12,
+          "right": "42",
+          "spearman_rho": 0.9510489510489512
+        },
+        {
+          "left": "123",
+          "n": 12,
+          "right": "999",
+          "spearman_rho": 0.9020979020979022
+        },
+        {
+          "left": "42",
+          "n": 12,
+          "right": "999",
+          "spearman_rho": 0.9440559440559443
+        }
+      ],
+      "rho_descriptive_stats": {
+        "mean": 0.9324009324009325,
+        "n": 3,
+        "sample_std": 0.02647509718321809
+      }
+    },
+    "per_module_entropy_profiles": {
+      "pairwise_correlations": [
+        {
+          "left": "123",
+          "n": 24,
+          "right": "42",
+          "spearman_rho": 0.8043478260869565
+        },
+        {
+          "left": "123",
+          "n": 24,
+          "right": "999",
+          "spearman_rho": 0.874782608695652
+        },
+        {
+          "left": "42",
+          "n": 24,
+          "right": "999",
+          "spearman_rho": 0.82
+        }
+      ],
+      "rho_descriptive_stats": {
+        "mean": 0.8330434782608696,
+        "n": 3,
+        "sample_std": 0.036984644031542085
+      }
+    }
+  },
+  "data_completeness": {
+    "gradient_capture_steps_per_seed": {
+      "123": 50,
+      "42": 50,
+      "999": 50
+    },
+    "temporal_within_window_reliability": {
+      "estimable": false,
+      "reason": "V1 artifacts persist the final-window mean per-layer gradient score and accumulator sums/counts, but not the 50 individual step-level scores. Cross-seed ranking consistency is estimable; within-window temporal variance/autocorrelation is not."
+    }
+  },
+  "design": {
+    "allocation_unit": "per LoRA projection module; layer summaries average the two target projections",
+    "correlation": "Spearman rank correlation; descriptive, not a significance test",
+    "gradient_aggregation": "arithmetic mean over final 50 optimizer updates",
+    "gradient_unit": "Transformer block; joint LoRA A/B gradient Frobenius norm",
+    "spectral_entropy": "normalized entropy of squared singular-value energy; lower means more concentrated"
+  },
+  "per_seed": {
+    "123": {
+      "entropy_vs_gars_minus_uniform_module_rank_spearman_rho": -0.4056807238864428,
+      "gars_threshold_clipping": {
+        "at_lower_bound_0_80": 1,
+        "at_upper_bound_0_99": 8,
+        "number_of_layers": 12,
+        "threshold_max": 0.99,
+        "threshold_mean": 0.9595890600650513,
+        "threshold_min": 0.8
+      },
+      "gars_thresholds_by_layer": {
+        "0": 0.9640874461017898,
+        "1": 0.9262204029314272,
+        "10": 0.99,
+        "11": 0.99,
+        "2": 0.8,
+        "3": 0.9047608717473974,
+        "4": 0.99,
+        "5": 0.99,
+        "6": 0.99,
+        "7": 0.99,
+        "8": 0.99,
+        "9": 0.99
+      },
+      "gradient_vs_gars_mean_rank_partial_spearman_controlling_depth": 0.37362149610758566,
+      "gradient_vs_gars_mean_rank_spearman_rho": 0.038596728820237715,
+      "gradient_vs_gars_minus_uniform_rank_partial_spearman_controlling_depth": 0.3619308044354259,
+      "gradient_vs_gars_minus_uniform_rank_spearman_rho": 0.7333378475845165,
+      "gradient_vs_spectral_entropy_partial_spearman_controlling_depth": -0.574862655421241,
+      "gradient_vs_spectral_entropy_spearman_rho": -0.9230769230769231,
+      "layer_depth_trends": {
+        "gars_mean_rank": -0.10526380587337558,
+        "gradient_importance": 0.9300699300699302,
+        "mean_squared_spectral_entropy": -0.8881118881118882,
+        "uniform_mean_rank": -0.8998367601210819
+      },
+      "layer_profiles": [
+        {
+          "gars_mean_retained_rank": 22.5,
+          "gars_minus_global_mean_rank": -2.5,
+          "gars_minus_uniform_mean_rank": -2.5,
+          "global_mean_retained_rank": 25.0,
+          "gradient_norm_mean_last_50_steps": 0.6007553946800495,
+          "gradient_normalized_to_layer_mean": 0.6634967684617458,
+          "gradient_rank_1_is_highest": 9,
+          "layer_id": 0,
+          "mean_squared_spectral_entropy": 0.6149349555203534,
+          "uniform_mean_retained_rank": 25.0
+        },
+        {
+          "gars_mean_retained_rank": 17.0,
+          "gars_minus_global_mean_rank": -7.0,
+          "gars_minus_uniform_mean_rank": -7.5,
+          "global_mean_retained_rank": 24.0,
+          "gradient_norm_mean_last_50_steps": 0.5544897352756667,
+          "gradient_normalized_to_layer_mean": 0.6123992406203047,
+          "gradient_rank_1_is_highest": 10,
+          "layer_id": 1,
+          "mean_squared_spectral_entropy": 0.6101135041743656,
+          "uniform_mean_retained_rank": 24.5
+        },
+        {
+          "gars_mean_retained_rank": 10.5,
+          "gars_minus_global_mean_rank": -16.0,
+          "gars_minus_uniform_mean_rank": -16.5,
+          "global_mean_retained_rank": 26.5,
+          "gradient_norm_mean_last_50_steps": 0.3831899958193197,
+          "gradient_normalized_to_layer_mean": 0.42320938968578814,
+          "gradient_rank_1_is_highest": 12,
+          "layer_id": 2,
+          "mean_squared_spectral_entropy": 0.6992381508181134,
+          "uniform_mean_retained_rank": 27.0
+        },
+        {
+          "gars_mean_retained_rank": 15.0,
+          "gars_minus_global_mean_rank": -9.5,
+          "gars_minus_uniform_mean_rank": -10.0,
+          "global_mean_retained_rank": 24.5,
+          "gradient_norm_mean_last_50_steps": 0.5290935225208828,
+          "gradient_normalized_to_layer_mean": 0.5843507116463116,
+          "gradient_rank_1_is_highest": 11,
+          "layer_id": 3,
+          "mean_squared_spectral_entropy": 0.6412050625894251,
+          "uniform_mean_retained_rank": 25.0
+        },
+        {
+          "gars_mean_retained_rank": 25.5,
+          "gars_minus_global_mean_rank": 6.5,
+          "gars_minus_uniform_mean_rank": 5.0,
+          "global_mean_retained_rank": 19.0,
+          "gradient_norm_mean_last_50_steps": 0.7331224798058404,
+          "gradient_normalized_to_layer_mean": 0.8096879371293815,
+          "gradient_rank_1_is_highest": 8,
+          "layer_id": 4,
+          "mean_squared_spectral_entropy": 0.44263225086174796,
+          "uniform_mean_retained_rank": 20.5
+        },
+        {
+          "gars_mean_retained_rank": 25.5,
+          "gars_minus_global_mean_rank": 4.5,
+          "gars_minus_uniform_mean_rank": 3.5,
+          "global_mean_retained_rank": 21.0,
+          "gradient_norm_mean_last_50_steps": 0.8325521605095968,
+          "gradient_normalized_to_layer_mean": 0.9195018021738403,
+          "gradient_rank_1_is_highest": 7,
+          "layer_id": 5,
+          "mean_squared_spectral_entropy": 0.5186530263433413,
+          "uniform_mean_retained_rank": 22.0
+        },
+        {
+          "gars_mean_retained_rank": 27.0,
+          "gars_minus_global_mean_rank": 5.5,
+          "gars_minus_uniform_mean_rank": 4.0,
+          "global_mean_retained_rank": 21.5,
+          "gradient_norm_mean_last_50_steps": 0.8510879156941827,
+          "gradient_normalized_to_layer_mean": 0.9399733847428503,
+          "gradient_rank_1_is_highest": 6,
+          "layer_id": 6,
+          "mean_squared_spectral_entropy": 0.5225727268235468,
+          "uniform_mean_retained_rank": 23.0
+        },
+        {
+          "gars_mean_retained_rank": 26.5,
+          "gars_minus_global_mean_rank": 7.5,
+          "gars_minus_uniform_mean_rank": 4.5,
+          "global_mean_retained_rank": 19.0,
+          "gradient_norm_mean_last_50_steps": 1.1209238979841847,
+          "gradient_normalized_to_layer_mean": 1.2379903544605635,
+          "gradient_rank_1_is_highest": 5,
+          "layer_id": 7,
+          "mean_squared_spectral_entropy": 0.4844744157002492,
+          "uniform_mean_retained_rank": 22.0
+        },
+        {
+          "gars_mean_retained_rank": 24.0,
+          "gars_minus_global_mean_rank": 5.0,
+          "gars_minus_uniform_mean_rank": 5.0,
+          "global_mean_retained_rank": 19.0,
+          "gradient_norm_mean_last_50_steps": 1.253685712743736,
+          "gradient_normalized_to_layer_mean": 1.3846174773264224,
+          "gradient_rank_1_is_highest": 3,
+          "layer_id": 8,
+          "mean_squared_spectral_entropy": 0.40576400902375676,
+          "uniform_mean_retained_rank": 19.0
+        },
+        {
+          "gars_mean_retained_rank": 16.5,
+          "gars_minus_global_mean_rank": 4.0,
+          "gars_minus_uniform_mean_rank": 6.5,
+          "global_mean_retained_rank": 12.5,
+          "gradient_norm_mean_last_50_steps": 1.1534627377414002,
+          "gradient_normalized_to_layer_mean": 1.2739274683335153,
+          "gradient_rank_1_is_highest": 4,
+          "layer_id": 9,
+          "mean_squared_spectral_entropy": 0.2502368664686195,
+          "uniform_mean_retained_rank": 10.0
+        },
+        {
+          "gars_mean_retained_rank": 16.5,
+          "gars_minus_global_mean_rank": 5.0,
+          "gars_minus_uniform_mean_rank": 6.5,
+          "global_mean_retained_rank": 11.5,
+          "gradient_norm_mean_last_50_steps": 1.4195659517272046,
+          "gradient_normalized_to_layer_mean": 1.5678218288675516,
+          "gradient_rank_1_is_highest": 2,
+          "layer_id": 10,
+          "mean_squared_spectral_entropy": 0.31657611636477545,
+          "uniform_mean_retained_rank": 10.0
+        },
+        {
+          "gars_mean_retained_rank": 4.0,
+          "gars_minus_global_mean_rank": -3.0,
+          "gars_minus_uniform_mean_rank": 1.5,
+          "global_mean_retained_rank": 7.0,
+          "gradient_norm_mean_last_50_steps": 1.4333302508304668,
+          "gradient_normalized_to_layer_mean": 1.5830236365517243,
+          "gradient_rank_1_is_highest": 1,
+          "layer_id": 11,
+          "mean_squared_spectral_entropy": 0.045714937348086904,
+          "uniform_mean_retained_rank": 2.5
+        }
+      ],
+      "mean_gradient_importance": {
+        "mean": 0.9054383129443776,
+        "n": 12,
+        "sample_std": 0.36188369870659703
+      },
+      "mean_spectral_entropy": {
+        "mean": 0.46267633516969847,
+        "n": 24,
+        "sample_std": 0.2635959104951658
+      },
+      "module_profiles": [
+        {
+          "gars_minus_uniform_rank": -1,
+          "gars_retained_energy": 0.9738521410816279,
+          "gars_retained_rank": 29,
+          "global_retained_rank": 32,
+          "layer_id": 0,
+          "module": "base_model.model.deberta.encoder.layer.0.attention.self.query_proj",
+          "squared_spectral_entropy": 0.939322477890014,
+          "uniform_retained_rank": 30
+        },
+        {
+          "gars_minus_uniform_rank": -4,
+          "gars_retained_energy": 0.9650226148990704,
+          "gars_retained_rank": 16,
+          "global_retained_rank": 18,
+          "layer_id": 0,
+          "module": "base_model.model.deberta.encoder.layer.0.attention.self.value_proj",
+          "squared_spectral_entropy": 0.29054743315069265,
+          "uniform_retained_rank": 20
+        },
+        {
+          "gars_minus_uniform_rank": -4,
+          "gars_retained_energy": 0.9389433797016583,
+          "gars_retained_rank": 26,
+          "global_retained_rank": 32,
+          "layer_id": 1,
+          "module": "base_model.model.deberta.encoder.layer.1.attention.self.query_proj",
+          "squared_spectral_entropy": 0.9151858505493298,
+          "uniform_retained_rank": 30
+        },
+        {
+          "gars_minus_uniform_rank": -11,
+          "gars_retained_energy": 0.9263112141319847,
+          "gars_retained_rank": 8,
+          "global_retained_rank": 16,
+          "layer_id": 1,
+          "module": "base_model.model.deberta.encoder.layer.1.attention.self.value_proj",
+          "squared_spectral_entropy": 0.30504115779940144,
+          "uniform_retained_rank": 19
+        },
+        {
+          "gars_minus_uniform_rank": 7,
+          "gars_retained_energy": 0.9908624108146031,
+          "gars_retained_rank": 17,
+          "global_retained_rank": 14,
+          "layer_id": 10,
+          "module": "base_model.model.deberta.encoder.layer.10.attention.self.query_proj",
+          "squared_spectral_entropy": 0.33177001870417405,
+          "uniform_retained_rank": 10
+        },
+        {
+          "gars_minus_uniform_rank": 6,
+          "gars_retained_energy": 0.9903837413531953,
+          "gars_retained_rank": 16,
+          "global_retained_rank": 9,
+          "layer_id": 10,
+          "module": "base_model.model.deberta.encoder.layer.10.attention.self.value_proj",
+          "squared_spectral_entropy": 0.3013822140253768,
+          "uniform_retained_rank": 10
+        },
+        {
+          "gars_minus_uniform_rank": 0,
+          "gars_retained_energy": 0.998045011453993,
+          "gars_retained_rank": 2,
+          "global_retained_rank": 6,
+          "layer_id": 11,
+          "module": "base_model.model.deberta.encoder.layer.11.attention.self.query_proj",
+          "squared_spectral_entropy": 0.01686119519956615,
+          "uniform_retained_rank": 2
+        },
+        {
+          "gars_minus_uniform_rank": 3,
+          "gars_retained_energy": 0.9909795964803217,
+          "gars_retained_rank": 6,
+          "global_retained_rank": 8,
+          "layer_id": 11,
+          "module": "base_model.model.deberta.encoder.layer.11.attention.self.value_proj",
+          "squared_spectral_entropy": 0.07456867949660766,
+          "uniform_retained_rank": 3
+        },
+        {
+          "gars_minus_uniform_rank": -13,
+          "gars_retained_energy": 0.8108671732935283,
+          "gars_retained_rank": 16,
+          "global_retained_rank": 31,
+          "layer_id": 2,
+          "module": "base_model.model.deberta.encoder.layer.2.attention.self.query_proj",
+          "squared_spectral_entropy": 0.8837777009819758,
+          "uniform_retained_rank": 29
+        },
+        {
+          "gars_minus_uniform_rank": -20,
+          "gars_retained_energy": 0.8127831597441093,
+          "gars_retained_rank": 5,
+          "global_retained_rank": 22,
+          "layer_id": 2,
+          "module": "base_model.model.deberta.encoder.layer.2.attention.self.value_proj",
+          "squared_spectral_entropy": 0.5146986006542509,
+          "uniform_retained_rank": 25
+        },
+        {
+          "gars_minus_uniform_rank": -7,
+          "gars_retained_energy": 0.9051677608613791,
+          "gars_retained_rank": 22,
+          "global_retained_rank": 31,
+          "layer_id": 3,
+          "module": "base_model.model.deberta.encoder.layer.3.attention.self.query_proj",
+          "squared_spectral_entropy": 0.8843213321375045,
+          "uniform_retained_rank": 29
+        },
+        {
+          "gars_minus_uniform_rank": -13,
+          "gars_retained_energy": 0.9139819246252795,
+          "gars_retained_rank": 8,
+          "global_retained_rank": 18,
+          "layer_id": 3,
+          "module": "base_model.model.deberta.encoder.layer.3.attention.self.value_proj",
+          "squared_spectral_entropy": 0.39808879304134565,
+          "uniform_retained_rank": 21
+        },
+        {
+          "gars_minus_uniform_rank": 3,
+          "gars_retained_energy": 0.9913864611740527,
+          "gars_retained_rank": 29,
+          "global_retained_rank": 26,
+          "layer_id": 4,
+          "module": "base_model.model.deberta.encoder.layer.4.attention.self.query_proj",
+          "squared_spectral_entropy": 0.5944791330258098,
+          "uniform_retained_rank": 26
+        },
+        {
+          "gars_minus_uniform_rank": 7,
+          "gars_retained_energy": 0.9910416515740876,
+          "gars_retained_rank": 22,
+          "global_retained_rank": 12,
+          "layer_id": 4,
+          "module": "base_model.model.deberta.encoder.layer.4.attention.self.value_proj",
+          "squared_spectral_entropy": 0.29078536869768606,
+          "uniform_retained_rank": 15
+        },
+        {
+          "gars_minus_uniform_rank": 2,
+          "gars_retained_energy": 0.9931782641944547,
+          "gars_retained_rank": 30,
+          "global_retained_rank": 29,
+          "layer_id": 5,
+          "module": "base_model.model.deberta.encoder.layer.5.attention.self.query_proj",
+          "squared_spectral_entropy": 0.7536941790555287,
+          "uniform_retained_rank": 28
+        },
+        {
+          "gars_minus_uniform_rank": 5,
+          "gars_retained_energy": 0.9900886095813801,
+          "gars_retained_rank": 21,
+          "global_retained_rank": 13,
+          "layer_id": 5,
+          "module": "base_model.model.deberta.encoder.layer.5.attention.self.value_proj",
+          "squared_spectral_entropy": 0.28361187363115387,
+          "uniform_retained_rank": 16
+        },
+        {
+          "gars_minus_uniform_rank": 2,
+          "gars_retained_energy": 0.990059018433391,
+          "gars_retained_rank": 29,
+          "global_retained_rank": 28,
+          "layer_id": 6,
+          "module": "base_model.model.deberta.encoder.layer.6.attention.self.query_proj",
+          "squared_spectral_entropy": 0.6515740750167225,
+          "uniform_retained_rank": 27
+        },
+        {
+          "gars_minus_uniform_rank": 6,
+          "gars_retained_energy": 0.9916317477061352,
+          "gars_retained_rank": 25,
+          "global_retained_rank": 15,
+          "layer_id": 6,
+          "module": "base_model.model.deberta.encoder.layer.6.attention.self.value_proj",
+          "squared_spectral_entropy": 0.3935713786303712,
+          "uniform_retained_rank": 19
+        },
+        {
+          "gars_minus_uniform_rank": 4,
+          "gars_retained_energy": 0.9908490461187341,
+          "gars_retained_rank": 27,
+          "global_retained_rank": 21,
+          "layer_id": 7,
+          "module": "base_model.model.deberta.encoder.layer.7.attention.self.query_proj",
+          "squared_spectral_entropy": 0.4518242322522567,
+          "uniform_retained_rank": 23
+        },
+        {
+          "gars_minus_uniform_rank": 5,
+          "gars_retained_energy": 0.990625162596085,
+          "gars_retained_rank": 26,
+          "global_retained_rank": 17,
+          "layer_id": 7,
+          "module": "base_model.model.deberta.encoder.layer.7.attention.self.value_proj",
+          "squared_spectral_entropy": 0.5171245991482416,
+          "uniform_retained_rank": 21
+        },
+        {
+          "gars_minus_uniform_rank": 4,
+          "gars_retained_energy": 0.9900704752254853,
+          "gars_retained_rank": 26,
+          "global_retained_rank": 23,
+          "layer_id": 8,
+          "module": "base_model.model.deberta.encoder.layer.8.attention.self.query_proj",
+          "squared_spectral_entropy": 0.4090065959593587,
+          "uniform_retained_rank": 22
+        },
+        {
+          "gars_minus_uniform_rank": 6,
+          "gars_retained_energy": 0.9911704236295268,
+          "gars_retained_rank": 22,
+          "global_retained_rank": 15,
+          "layer_id": 8,
+          "module": "base_model.model.deberta.encoder.layer.8.attention.self.value_proj",
+          "squared_spectral_entropy": 0.40252142208815483,
+          "uniform_retained_rank": 16
+        },
+        {
+          "gars_minus_uniform_rank": 7,
+          "gars_retained_energy": 0.9905941560901709,
+          "gars_retained_rank": 12,
+          "global_retained_rank": 14,
+          "layer_id": 9,
+          "module": "base_model.model.deberta.encoder.layer.9.attention.self.query_proj",
+          "squared_spectral_entropy": 0.08717720404911958,
+          "uniform_retained_rank": 5
+        },
+        {
+          "gars_minus_uniform_rank": 6,
+          "gars_retained_energy": 0.9909478108227981,
+          "gars_retained_rank": 21,
+          "global_retained_rank": 11,
+          "layer_id": 9,
+          "module": "base_model.model.deberta.encoder.layer.9.attention.self.value_proj",
+          "squared_spectral_entropy": 0.41329652888811935,
+          "uniform_retained_rank": 15
+        }
+      ],
+      "spectral_entropy_vs_gars_mean_rank_partial_spearman_controlling_depth": -0.1200885074033908
+    },
+    "42": {
+      "entropy_vs_gars_minus_uniform_module_rank_spearman_rho": -0.5877588350590758,
+      "gars_threshold_clipping": {
+        "at_lower_bound_0_80": 2,
+        "at_upper_bound_0_99": 8,
+        "number_of_layers": 12,
+        "threshold_max": 0.99,
+        "threshold_mean": 0.9402272802638526,
+        "threshold_min": 0.8
+      },
+      "gars_thresholds_by_layer": {
+        "0": 0.8,
+        "1": 0.9399159449571147,
+        "10": 0.99,
+        "11": 0.99,
+        "2": 0.8,
+        "3": 0.8228114182091152,
+        "4": 0.99,
+        "5": 0.99,
+        "6": 0.99,
+        "7": 0.99,
+        "8": 0.99,
+        "9": 0.99
+      },
+      "gradient_vs_gars_mean_rank_partial_spearman_controlling_depth": 0.13789683704183353,
+      "gradient_vs_gars_mean_rank_spearman_rho": 0.18181818181818185,
+      "gradient_vs_gars_minus_uniform_rank_partial_spearman_controlling_depth": 0.42135768619161174,
+      "gradient_vs_gars_minus_uniform_rank_spearman_rho": 0.7859697505212043,
+      "gradient_vs_spectral_entropy_partial_spearman_controlling_depth": -0.6195213157737883,
+      "gradient_vs_spectral_entropy_spearman_rho": -0.9580419580419581,
+      "layer_depth_trends": {
+        "gars_mean_rank": 0.14685314685314685,
+        "gradient_importance": 0.9510489510489512,
+        "mean_squared_spectral_entropy": -0.9370629370629372,
+        "uniform_mean_rank": -0.906866734809528
+      },
+      "layer_profiles": [
+        {
+          "gars_mean_retained_rank": 12.5,
+          "gars_minus_global_mean_rank": -13.0,
+          "gars_minus_uniform_mean_rank": -14.0,
+          "global_mean_retained_rank": 25.5,
+          "gradient_norm_mean_last_50_steps": 0.42854908034299266,
+          "gradient_normalized_to_layer_mean": 0.4379083116634422,
+          "gradient_rank_1_is_highest": 11,
+          "layer_id": 0,
+          "mean_squared_spectral_entropy": 0.7322464460113054,
+          "uniform_mean_retained_rank": 26.5
+        },
+        {
+          "gars_mean_retained_rank": 18.5,
+          "gars_minus_global_mean_rank": -5.5,
+          "gars_minus_uniform_mean_rank": -5.0,
+          "global_mean_retained_rank": 24.0,
+          "gradient_norm_mean_last_50_steps": 0.6457056058287322,
+          "gradient_normalized_to_layer_mean": 0.659807393481678,
+          "gradient_rank_1_is_highest": 9,
+          "layer_id": 1,
+          "mean_squared_spectral_entropy": 0.596750365042664,
+          "uniform_mean_retained_rank": 23.5
+        },
+        {
+          "gars_mean_retained_rank": 11.5,
+          "gars_minus_global_mean_rank": -15.0,
+          "gars_minus_uniform_mean_rank": -15.0,
+          "global_mean_retained_rank": 26.5,
+          "gradient_norm_mean_last_50_steps": 0.39952160108257007,
+          "gradient_normalized_to_layer_mean": 0.4082468912618313,
+          "gradient_rank_1_is_highest": 12,
+          "layer_id": 2,
+          "mean_squared_spectral_entropy": 0.7114215881281318,
+          "uniform_mean_retained_rank": 26.5
+        },
+        {
+          "gars_mean_retained_rank": 10.5,
+          "gars_minus_global_mean_rank": -12.0,
+          "gars_minus_uniform_mean_rank": -14.0,
+          "global_mean_retained_rank": 22.5,
+          "gradient_norm_mean_last_50_steps": 0.49483127666847243,
+          "gradient_normalized_to_layer_mean": 0.5056380677581347,
+          "gradient_rank_1_is_highest": 10,
+          "layer_id": 3,
+          "mean_squared_spectral_entropy": 0.6575678044899715,
+          "uniform_mean_retained_rank": 24.5
+        },
+        {
+          "gars_mean_retained_rank": 27.0,
+          "gars_minus_global_mean_rank": 7.0,
+          "gars_minus_uniform_mean_rank": 6.0,
+          "global_mean_retained_rank": 20.0,
+          "gradient_norm_mean_last_50_steps": 0.7945960616389363,
+          "gradient_normalized_to_layer_mean": 0.8119495193601496,
+          "gradient_rank_1_is_highest": 8,
+          "layer_id": 4,
+          "mean_squared_spectral_entropy": 0.5354780772290846,
+          "uniform_mean_retained_rank": 21.0
+        },
+        {
+          "gars_mean_retained_rank": 24.0,
+          "gars_minus_global_mean_rank": 6.0,
+          "gars_minus_uniform_mean_rank": 6.5,
+          "global_mean_retained_rank": 18.0,
+          "gradient_norm_mean_last_50_steps": 0.9880903869745437,
+          "gradient_normalized_to_layer_mean": 1.0096696340698956,
+          "gradient_rank_1_is_highest": 6,
+          "layer_id": 5,
+          "mean_squared_spectral_entropy": 0.42334095658240994,
+          "uniform_mean_retained_rank": 17.5
+        },
+        {
+          "gars_mean_retained_rank": 28.0,
+          "gars_minus_global_mean_rank": 5.5,
+          "gars_minus_uniform_mean_rank": 4.5,
+          "global_mean_retained_rank": 22.5,
+          "gradient_norm_mean_last_50_steps": 0.9306507205729766,
+          "gradient_normalized_to_layer_mean": 0.9509755229629718,
+          "gradient_rank_1_is_highest": 7,
+          "layer_id": 6,
+          "mean_squared_spectral_entropy": 0.5964267241976232,
+          "uniform_mean_retained_rank": 23.5
+        },
+        {
+          "gars_mean_retained_rank": 26.5,
+          "gars_minus_global_mean_rank": 7.5,
+          "gars_minus_uniform_mean_rank": 6.5,
+          "global_mean_retained_rank": 19.0,
+          "gradient_norm_mean_last_50_steps": 1.1952311494896037,
+          "gradient_normalized_to_layer_mean": 1.2213342152120337,
+          "gradient_rank_1_is_highest": 5,
+          "layer_id": 7,
+          "mean_squared_spectral_entropy": 0.4401548724670285,
+          "uniform_mean_retained_rank": 20.0
+        },
+        {
+          "gars_mean_retained_rank": 24.5,
+          "gars_minus_global_mean_rank": 6.5,
+          "gars_minus_uniform_mean_rank": 7.0,
+          "global_mean_retained_rank": 18.0,
+          "gradient_norm_mean_last_50_steps": 1.3779499274385685,
+          "gradient_normalized_to_layer_mean": 1.4080434516355458,
+          "gradient_rank_1_is_highest": 3,
+          "layer_id": 8,
+          "mean_squared_spectral_entropy": 0.4055183948580975,
+          "uniform_mean_retained_rank": 17.5
+        },
+        {
+          "gars_mean_retained_rank": 21.0,
+          "gars_minus_global_mean_rank": 5.5,
+          "gars_minus_uniform_mean_rank": 7.5,
+          "global_mean_retained_rank": 15.5,
+          "gradient_norm_mean_last_50_steps": 1.308597371398423,
+          "gradient_normalized_to_layer_mean": 1.3371762811803496,
+          "gradient_rank_1_is_highest": 4,
+          "layer_id": 9,
+          "mean_squared_spectral_entropy": 0.32074661247144415,
+          "uniform_mean_retained_rank": 13.5
+        },
+        {
+          "gars_mean_retained_rank": 22.0,
+          "gars_minus_global_mean_rank": 8.5,
+          "gars_minus_uniform_mean_rank": 8.0,
+          "global_mean_retained_rank": 13.5,
+          "gradient_norm_mean_last_50_steps": 1.4319641783388428,
+          "gradient_normalized_to_layer_mean": 1.4632373384094333,
+          "gradient_rank_1_is_highest": 2,
+          "layer_id": 10,
+          "mean_squared_spectral_entropy": 0.36831253375926465,
+          "uniform_mean_retained_rank": 14.0
+        },
+        {
+          "gars_mean_retained_rank": 4.5,
+          "gars_minus_global_mean_rank": -1.0,
+          "gars_minus_uniform_mean_rank": 2.0,
+          "global_mean_retained_rank": 5.5,
+          "gradient_norm_mean_last_50_steps": 1.7478416556514897,
+          "gradient_normalized_to_layer_mean": 1.786013373004534,
+          "gradient_rank_1_is_highest": 1,
+          "layer_id": 11,
+          "mean_squared_spectral_entropy": 0.04078420345038372,
+          "uniform_mean_retained_rank": 2.5
+        }
+      ],
+      "mean_gradient_importance": {
+        "mean": 0.9786274179521793,
+        "n": 12,
+        "sample_std": 0.44020292742007694
+      },
+      "mean_spectral_entropy": {
+        "mean": 0.48572904822395074,
+        "n": 24,
+        "sample_std": 0.25233846085181966
+      },
+      "module_profiles": [
+        {
+          "gars_minus_uniform_rank": -12,
+          "gars_retained_energy": 0.8008116334403129,
+          "gars_retained_rank": 17,
+          "global_retained_rank": 31,
+          "layer_id": 0,
+          "module": "base_model.model.deberta.encoder.layer.0.attention.self.query_proj",
+          "squared_spectral_entropy": 0.9074922601425673,
+          "uniform_retained_rank": 29
+        },
+        {
+          "gars_minus_uniform_rank": -16,
+          "gars_retained_energy": 0.8131013630741019,
+          "gars_retained_rank": 8,
+          "global_retained_rank": 20,
+          "layer_id": 0,
+          "module": "base_model.model.deberta.encoder.layer.0.attention.self.value_proj",
+          "squared_spectral_entropy": 0.5570006318800433,
+          "uniform_retained_rank": 24
+        },
+        {
+          "gars_minus_uniform_rank": -2,
+          "gars_retained_energy": 0.9530118763806208,
+          "gars_retained_rank": 27,
+          "global_retained_rank": 31,
+          "layer_id": 1,
+          "module": "base_model.model.deberta.encoder.layer.1.attention.self.query_proj",
+          "squared_spectral_entropy": 0.9252556757231147,
+          "uniform_retained_rank": 29
+        },
+        {
+          "gars_minus_uniform_rank": -8,
+          "gars_retained_energy": 0.9420837649682169,
+          "gars_retained_rank": 10,
+          "global_retained_rank": 17,
+          "layer_id": 1,
+          "module": "base_model.model.deberta.encoder.layer.1.attention.self.value_proj",
+          "squared_spectral_entropy": 0.26824505436221324,
+          "uniform_retained_rank": 18
+        },
+        {
+          "gars_minus_uniform_rank": 8,
+          "gars_retained_energy": 0.990294881677971,
+          "gars_retained_rank": 20,
+          "global_retained_rank": 15,
+          "layer_id": 10,
+          "module": "base_model.model.deberta.encoder.layer.10.attention.self.query_proj",
+          "squared_spectral_entropy": 0.23033555056853935,
+          "uniform_retained_rank": 12
+        },
+        {
+          "gars_minus_uniform_rank": 8,
+          "gars_retained_energy": 0.991633910063386,
+          "gars_retained_rank": 24,
+          "global_retained_rank": 12,
+          "layer_id": 10,
+          "module": "base_model.model.deberta.encoder.layer.10.attention.self.value_proj",
+          "squared_spectral_entropy": 0.5062895169499899,
+          "uniform_retained_rank": 16
+        },
+        {
+          "gars_minus_uniform_rank": 0,
+          "gars_retained_energy": 0.9996877564367912,
+          "gars_retained_rank": 2,
+          "global_retained_rank": 2,
+          "layer_id": 11,
+          "module": "base_model.model.deberta.encoder.layer.11.attention.self.query_proj",
+          "squared_spectral_entropy": 0.001998782106837483,
+          "uniform_retained_rank": 2
+        },
+        {
+          "gars_minus_uniform_rank": 4,
+          "gars_retained_energy": 0.9909948590139465,
+          "gars_retained_rank": 7,
+          "global_retained_rank": 9,
+          "layer_id": 11,
+          "module": "base_model.model.deberta.encoder.layer.11.attention.self.value_proj",
+          "squared_spectral_entropy": 0.07956962479392996,
+          "uniform_retained_rank": 3
+        },
+        {
+          "gars_minus_uniform_rank": -13,
+          "gars_retained_energy": 0.8015908673669606,
+          "gars_retained_rank": 15,
+          "global_retained_rank": 29,
+          "layer_id": 2,
+          "module": "base_model.model.deberta.encoder.layer.2.attention.self.query_proj",
+          "squared_spectral_entropy": 0.8588917785766402,
+          "uniform_retained_rank": 28
+        },
+        {
+          "gars_minus_uniform_rank": -17,
+          "gars_retained_energy": 0.8179325571955364,
+          "gars_retained_rank": 8,
+          "global_retained_rank": 24,
+          "layer_id": 2,
+          "module": "base_model.model.deberta.encoder.layer.2.attention.self.value_proj",
+          "squared_spectral_entropy": 0.5639513976796233,
+          "uniform_retained_rank": 25
+        },
+        {
+          "gars_minus_uniform_rank": -12,
+          "gars_retained_energy": 0.8333457292545138,
+          "gars_retained_rank": 15,
+          "global_retained_rank": 28,
+          "layer_id": 3,
+          "module": "base_model.model.deberta.encoder.layer.3.attention.self.query_proj",
+          "squared_spectral_entropy": 0.7889032398821113,
+          "uniform_retained_rank": 27
+        },
+        {
+          "gars_minus_uniform_rank": -16,
+          "gars_retained_energy": 0.834003245437919,
+          "gars_retained_rank": 6,
+          "global_retained_rank": 17,
+          "layer_id": 3,
+          "module": "base_model.model.deberta.encoder.layer.3.attention.self.value_proj",
+          "squared_spectral_entropy": 0.5262323690978318,
+          "uniform_retained_rank": 22
+        },
+        {
+          "gars_minus_uniform_rank": 4,
+          "gars_retained_energy": 0.9930147744073805,
+          "gars_retained_rank": 30,
+          "global_retained_rank": 27,
+          "layer_id": 4,
+          "module": "base_model.model.deberta.encoder.layer.4.attention.self.query_proj",
+          "squared_spectral_entropy": 0.6683808568614578,
+          "uniform_retained_rank": 26
+        },
+        {
+          "gars_minus_uniform_rank": 8,
+          "gars_retained_energy": 0.991556200472089,
+          "gars_retained_rank": 24,
+          "global_retained_rank": 13,
+          "layer_id": 4,
+          "module": "base_model.model.deberta.encoder.layer.4.attention.self.value_proj",
+          "squared_spectral_entropy": 0.40257529759671135,
+          "uniform_retained_rank": 16
+        },
+        {
+          "gars_minus_uniform_rank": 4,
+          "gars_retained_energy": 0.9933027011441009,
+          "gars_retained_rank": 30,
+          "global_retained_rank": 27,
+          "layer_id": 5,
+          "module": "base_model.model.deberta.encoder.layer.5.attention.self.query_proj",
+          "squared_spectral_entropy": 0.6909276795343656,
+          "uniform_retained_rank": 26
+        },
+        {
+          "gars_minus_uniform_rank": 9,
+          "gars_retained_energy": 0.990079907818759,
+          "gars_retained_rank": 18,
+          "global_retained_rank": 9,
+          "layer_id": 5,
+          "module": "base_model.model.deberta.encoder.layer.5.attention.self.value_proj",
+          "squared_spectral_entropy": 0.15575423363045426,
+          "uniform_retained_rank": 9
+        },
+        {
+          "gars_minus_uniform_rank": 3,
+          "gars_retained_energy": 0.9926069677830697,
+          "gars_retained_rank": 30,
+          "global_retained_rank": 28,
+          "layer_id": 6,
+          "module": "base_model.model.deberta.encoder.layer.6.attention.self.query_proj",
+          "squared_spectral_entropy": 0.7173255434271228,
+          "uniform_retained_rank": 27
+        },
+        {
+          "gars_minus_uniform_rank": 6,
+          "gars_retained_energy": 0.9906007489799022,
+          "gars_retained_rank": 26,
+          "global_retained_rank": 17,
+          "layer_id": 6,
+          "module": "base_model.model.deberta.encoder.layer.6.attention.self.value_proj",
+          "squared_spectral_entropy": 0.4755279049681236,
+          "uniform_retained_rank": 20
+        },
+        {
+          "gars_minus_uniform_rank": 5,
+          "gars_retained_energy": 0.9918487479607964,
+          "gars_retained_rank": 29,
+          "global_retained_rank": 24,
+          "layer_id": 7,
+          "module": "base_model.model.deberta.encoder.layer.7.attention.self.query_proj",
+          "squared_spectral_entropy": 0.5255999249545757,
+          "uniform_retained_rank": 24
+        },
+        {
+          "gars_minus_uniform_rank": 8,
+          "gars_retained_energy": 0.9913851270812857,
+          "gars_retained_rank": 24,
+          "global_retained_rank": 14,
+          "layer_id": 7,
+          "module": "base_model.model.deberta.encoder.layer.7.attention.self.value_proj",
+          "squared_spectral_entropy": 0.35470981997948126,
+          "uniform_retained_rank": 16
+        },
+        {
+          "gars_minus_uniform_rank": 7,
+          "gars_retained_energy": 0.9906919616280937,
+          "gars_retained_rank": 26,
+          "global_retained_rank": 20,
+          "layer_id": 8,
+          "module": "base_model.model.deberta.encoder.layer.8.attention.self.query_proj",
+          "squared_spectral_entropy": 0.4226640400370277,
+          "uniform_retained_rank": 19
+        },
+        {
+          "gars_minus_uniform_rank": 7,
+          "gars_retained_energy": 0.9908787246824957,
+          "gars_retained_rank": 23,
+          "global_retained_rank": 16,
+          "layer_id": 8,
+          "module": "base_model.model.deberta.encoder.layer.8.attention.self.value_proj",
+          "squared_spectral_entropy": 0.38837274967916724,
+          "uniform_retained_rank": 16
+        },
+        {
+          "gars_minus_uniform_rank": 7,
+          "gars_retained_energy": 0.9909956382343982,
+          "gars_retained_rank": 24,
+          "global_retained_rank": 20,
+          "layer_id": 9,
+          "module": "base_model.model.deberta.encoder.layer.9.attention.self.query_proj",
+          "squared_spectral_entropy": 0.3749745223834281,
+          "uniform_retained_rank": 17
+        },
+        {
+          "gars_minus_uniform_rank": 8,
+          "gars_retained_energy": 0.9901218596677523,
+          "gars_retained_rank": 18,
+          "global_retained_rank": 11,
+          "layer_id": 9,
+          "module": "base_model.model.deberta.encoder.layer.9.attention.self.value_proj",
+          "squared_spectral_entropy": 0.2665187025594602,
+          "uniform_retained_rank": 10
+        }
+      ],
+      "spectral_entropy_vs_gars_mean_rank_partial_spearman_controlling_depth": 0.0339819473829934
+    },
+    "999": {
+      "entropy_vs_gars_minus_uniform_module_rank_spearman_rho": -0.487860338481864,
+      "gars_threshold_clipping": {
+        "at_lower_bound_0_80": 0,
+        "at_upper_bound_0_99": 8,
+        "number_of_layers": 12,
+        "threshold_max": 0.99,
+        "threshold_mean": 0.968456303916852,
+        "threshold_min": 0.8739525306129673
+      },
+      "gars_thresholds_by_layer": {
+        "0": 0.9643709547706982,
+        "1": 0.9080527423521078,
+        "10": 0.99,
+        "11": 0.99,
+        "2": 0.8739525306129673,
+        "3": 0.9550994192664497,
+        "4": 0.99,
+        "5": 0.99,
+        "6": 0.99,
+        "7": 0.99,
+        "8": 0.99,
+        "9": 0.99
+      },
+      "gradient_vs_gars_mean_rank_partial_spearman_controlling_depth": 0.11536106839236955,
+      "gradient_vs_gars_mean_rank_spearman_rho": -0.15061319069274445,
+      "gradient_vs_gars_minus_uniform_rank_partial_spearman_controlling_depth": 0.3033454257907867,
+      "gradient_vs_gars_minus_uniform_rank_spearman_rho": 0.6335522603588895,
+      "gradient_vs_spectral_entropy_partial_spearman_controlling_depth": -0.5929430904528826,
+      "gradient_vs_spectral_entropy_spearman_rho": -0.9370629370629372,
+      "layer_depth_trends": {
+        "gars_mean_rank": -0.21015794050150388,
+        "gradient_importance": 0.9230769230769231,
+        "mean_squared_spectral_entropy": -0.9160839160839163,
+        "uniform_mean_rank": -0.9211923058649254
+      },
+      "layer_profiles": [
+        {
+          "gars_mean_retained_rank": 24.0,
+          "gars_minus_global_mean_rank": -2.0,
+          "gars_minus_uniform_mean_rank": -2.5,
+          "global_mean_retained_rank": 26.0,
+          "gradient_norm_mean_last_50_steps": 0.5316531353746279,
+          "gradient_normalized_to_layer_mean": 0.6831874179915751,
+          "gradient_rank_1_is_highest": 9,
+          "layer_id": 0,
+          "mean_squared_spectral_entropy": 0.6308220231598579,
+          "uniform_mean_retained_rank": 26.5
+        },
+        {
+          "gars_mean_retained_rank": 18.0,
+          "gars_minus_global_mean_rank": -9.5,
+          "gars_minus_uniform_mean_rank": -9.5,
+          "global_mean_retained_rank": 27.5,
+          "gradient_norm_mean_last_50_steps": 0.471370375581286,
+          "gradient_normalized_to_layer_mean": 0.6057225818562647,
+          "gradient_rank_1_is_highest": 11,
+          "layer_id": 1,
+          "mean_squared_spectral_entropy": 0.6807237984293462,
+          "uniform_mean_retained_rank": 27.5
+        },
+        {
+          "gars_mean_retained_rank": 13.0,
+          "gars_minus_global_mean_rank": -12.5,
+          "gars_minus_uniform_mean_rank": -13.0,
+          "global_mean_retained_rank": 25.5,
+          "gradient_norm_mean_last_50_steps": 0.4366322647435797,
+          "gradient_normalized_to_layer_mean": 0.5610832509278492,
+          "gradient_rank_1_is_highest": 12,
+          "layer_id": 2,
+          "mean_squared_spectral_entropy": 0.6428746281147987,
+          "uniform_mean_retained_rank": 26.0
+        },
+        {
+          "gars_mean_retained_rank": 19.5,
+          "gars_minus_global_mean_rank": -3.5,
+          "gars_minus_uniform_mean_rank": -5.5,
+          "global_mean_retained_rank": 23.0,
+          "gradient_norm_mean_last_50_steps": 0.5214795691794557,
+          "gradient_normalized_to_layer_mean": 0.6701141340058644,
+          "gradient_rank_1_is_highest": 10,
+          "layer_id": 3,
+          "mean_squared_spectral_entropy": 0.5449491823246488,
+          "uniform_mean_retained_rank": 25.0
+        },
+        {
+          "gars_mean_retained_rank": 25.0,
+          "gars_minus_global_mean_rank": 5.0,
+          "gars_minus_uniform_mean_rank": 4.0,
+          "global_mean_retained_rank": 20.0,
+          "gradient_norm_mean_last_50_steps": 0.7227518113901304,
+          "gradient_normalized_to_layer_mean": 0.9287539393977617,
+          "gradient_rank_1_is_highest": 6,
+          "layer_id": 4,
+          "mean_squared_spectral_entropy": 0.49991049385283426,
+          "uniform_mean_retained_rank": 21.0
+        },
+        {
+          "gars_mean_retained_rank": 24.5,
+          "gars_minus_global_mean_rank": 5.5,
+          "gars_minus_uniform_mean_rank": 4.5,
+          "global_mean_retained_rank": 19.0,
+          "gradient_norm_mean_last_50_steps": 0.7183074949164013,
+          "gradient_normalized_to_layer_mean": 0.9230428828941921,
+          "gradient_rank_1_is_highest": 7,
+          "layer_id": 5,
+          "mean_squared_spectral_entropy": 0.39522561084156027,
+          "uniform_mean_retained_rank": 20.0
+        },
+        {
+          "gars_mean_retained_rank": 26.5,
+          "gars_minus_global_mean_rank": 5.0,
+          "gars_minus_uniform_mean_rank": 4.0,
+          "global_mean_retained_rank": 21.5,
+          "gradient_norm_mean_last_50_steps": 0.7181034544333167,
+          "gradient_normalized_to_layer_mean": 0.9227806858308641,
+          "gradient_rank_1_is_highest": 8,
+          "layer_id": 6,
+          "mean_squared_spectral_entropy": 0.5280268695136793,
+          "uniform_mean_retained_rank": 22.5
+        },
+        {
+          "gars_mean_retained_rank": 25.5,
+          "gars_minus_global_mean_rank": 6.5,
+          "gars_minus_uniform_mean_rank": 3.5,
+          "global_mean_retained_rank": 19.0,
+          "gradient_norm_mean_last_50_steps": 0.9075800995279794,
+          "gradient_normalized_to_layer_mean": 1.1662628574176328,
+          "gradient_rank_1_is_highest": 5,
+          "layer_id": 7,
+          "mean_squared_spectral_entropy": 0.4779523403712857,
+          "uniform_mean_retained_rank": 22.0
+        },
+        {
+          "gars_mean_retained_rank": 24.0,
+          "gars_minus_global_mean_rank": 5.0,
+          "gars_minus_uniform_mean_rank": 4.0,
+          "global_mean_retained_rank": 19.0,
+          "gradient_norm_mean_last_50_steps": 0.9714972991361313,
+          "gradient_normalized_to_layer_mean": 1.248398038534876,
+          "gradient_rank_1_is_highest": 4,
+          "layer_id": 8,
+          "mean_squared_spectral_entropy": 0.42358241134418806,
+          "uniform_mean_retained_rank": 20.0
+        },
+        {
+          "gars_mean_retained_rank": 13.5,
+          "gars_minus_global_mean_rank": 2.5,
+          "gars_minus_uniform_mean_rank": 6.0,
+          "global_mean_retained_rank": 11.0,
+          "gradient_norm_mean_last_50_steps": 0.9917723814901249,
+          "gradient_normalized_to_layer_mean": 1.274452020428975,
+          "gradient_rank_1_is_highest": 3,
+          "layer_id": 9,
+          "mean_squared_spectral_entropy": 0.2129664926092581,
+          "uniform_mean_retained_rank": 7.5
+        },
+        {
+          "gars_mean_retained_rank": 14.0,
+          "gars_minus_global_mean_rank": 3.0,
+          "gars_minus_uniform_mean_rank": 4.0,
+          "global_mean_retained_rank": 11.0,
+          "gradient_norm_mean_last_50_steps": 1.074615417227581,
+          "gradient_normalized_to_layer_mean": 1.3809073686969304,
+          "gradient_rank_1_is_highest": 2,
+          "layer_id": 10,
+          "mean_squared_spectral_entropy": 0.23811764393687013,
+          "uniform_mean_retained_rank": 10.0
+        },
+        {
+          "gars_mean_retained_rank": 3.0,
+          "gars_minus_global_mean_rank": -5.0,
+          "gars_minus_uniform_mean_rank": 0.5,
+          "global_mean_retained_rank": 8.0,
+          "gradient_norm_mean_last_50_steps": 1.2725784996790848,
+          "gradient_normalized_to_layer_mean": 1.6352948220172152,
+          "gradient_rank_1_is_highest": 1,
+          "layer_id": 11,
+          "mean_squared_spectral_entropy": 0.051278195757292075,
+          "uniform_mean_retained_rank": 2.5
+        }
+      ],
+      "mean_gradient_importance": {
+        "mean": 0.7781951502233083,
+        "n": 12,
+        "sample_std": 0.26624754359877983
+      },
+      "mean_spectral_entropy": {
+        "mean": 0.44386914085463497,
+        "n": 24,
+        "sample_std": 0.26125755777446324
+      },
+      "module_profiles": [
+        {
+          "gars_minus_uniform_rank": -1,
+          "gars_retained_energy": 0.9731146681366841,
+          "gars_retained_rank": 29,
+          "global_retained_rank": 32,
+          "layer_id": 0,
+          "module": "base_model.model.deberta.encoder.layer.0.attention.self.query_proj",
+          "squared_spectral_entropy": 0.9161904402010602,
+          "uniform_retained_rank": 30
+        },
+        {
+          "gars_minus_uniform_rank": -4,
+          "gars_retained_energy": 0.9685664851256806,
+          "gars_retained_rank": 19,
+          "global_retained_rank": 20,
+          "layer_id": 0,
+          "module": "base_model.model.deberta.encoder.layer.0.attention.self.value_proj",
+          "squared_spectral_entropy": 0.34545360611865567,
+          "uniform_retained_rank": 23
+        },
+        {
+          "gars_minus_uniform_rank": -7,
+          "gars_retained_energy": 0.9105045627047157,
+          "gars_retained_rank": 23,
+          "global_retained_rank": 32,
+          "layer_id": 1,
+          "module": "base_model.model.deberta.encoder.layer.1.attention.self.query_proj",
+          "squared_spectral_entropy": 0.8920571285332134,
+          "uniform_retained_rank": 30
+        },
+        {
+          "gars_minus_uniform_rank": -12,
+          "gars_retained_energy": 0.9123823233846927,
+          "gars_retained_rank": 13,
+          "global_retained_rank": 23,
+          "layer_id": 1,
+          "module": "base_model.model.deberta.encoder.layer.1.attention.self.value_proj",
+          "squared_spectral_entropy": 0.469390468325479,
+          "uniform_retained_rank": 25
+        },
+        {
+          "gars_minus_uniform_rank": 5,
+          "gars_retained_energy": 0.9910247288422932,
+          "gars_retained_rank": 22,
+          "global_retained_rank": 16,
+          "layer_id": 10,
+          "module": "base_model.model.deberta.encoder.layer.10.attention.self.query_proj",
+          "squared_spectral_entropy": 0.384531373238491,
+          "uniform_retained_rank": 17
+        },
+        {
+          "gars_minus_uniform_rank": 3,
+          "gars_retained_energy": 0.9911840505877783,
+          "gars_retained_rank": 6,
+          "global_retained_rank": 6,
+          "layer_id": 10,
+          "module": "base_model.model.deberta.encoder.layer.10.attention.self.value_proj",
+          "squared_spectral_entropy": 0.09170391463524924,
+          "uniform_retained_rank": 3
+        },
+        {
+          "gars_minus_uniform_rank": 0,
+          "gars_retained_energy": 0.9942651061564685,
+          "gars_retained_rank": 2,
+          "global_retained_rank": 8,
+          "layer_id": 11,
+          "module": "base_model.model.deberta.encoder.layer.11.attention.self.query_proj",
+          "squared_spectral_entropy": 0.043756135987149725,
+          "uniform_retained_rank": 2
+        },
+        {
+          "gars_minus_uniform_rank": 1,
+          "gars_retained_energy": 0.9901067020428739,
+          "gars_retained_rank": 4,
+          "global_retained_rank": 8,
+          "layer_id": 11,
+          "module": "base_model.model.deberta.encoder.layer.11.attention.self.value_proj",
+          "squared_spectral_entropy": 0.05880025552743443,
+          "uniform_retained_rank": 3
+        },
+        {
+          "gars_minus_uniform_rank": -10,
+          "gars_retained_energy": 0.8804675402163424,
+          "gars_retained_rank": 19,
+          "global_retained_rank": 31,
+          "layer_id": 2,
+          "module": "base_model.model.deberta.encoder.layer.2.attention.self.query_proj",
+          "squared_spectral_entropy": 0.847463365525552,
+          "uniform_retained_rank": 29
+        },
+        {
+          "gars_minus_uniform_rank": -16,
+          "gars_retained_energy": 0.8822298550739422,
+          "gars_retained_rank": 7,
+          "global_retained_rank": 20,
+          "layer_id": 2,
+          "module": "base_model.model.deberta.encoder.layer.2.attention.self.value_proj",
+          "squared_spectral_entropy": 0.4382858907040453,
+          "uniform_retained_rank": 23
+        },
+        {
+          "gars_minus_uniform_rank": -4,
+          "gars_retained_energy": 0.9621669821453502,
+          "gars_retained_rank": 24,
+          "global_retained_rank": 28,
+          "layer_id": 3,
+          "module": "base_model.model.deberta.encoder.layer.3.attention.self.query_proj",
+          "squared_spectral_entropy": 0.6774065635136528,
+          "uniform_retained_rank": 28
+        },
+        {
+          "gars_minus_uniform_rank": -7,
+          "gars_retained_energy": 0.9554763733931217,
+          "gars_retained_rank": 15,
+          "global_retained_rank": 18,
+          "layer_id": 3,
+          "module": "base_model.model.deberta.encoder.layer.3.attention.self.value_proj",
+          "squared_spectral_entropy": 0.41249180113564476,
+          "uniform_retained_rank": 22
+        },
+        {
+          "gars_minus_uniform_rank": 2,
+          "gars_retained_energy": 0.9916595873510011,
+          "gars_retained_rank": 30,
+          "global_retained_rank": 28,
+          "layer_id": 4,
+          "module": "base_model.model.deberta.encoder.layer.4.attention.self.query_proj",
+          "squared_spectral_entropy": 0.7536027927374092,
+          "uniform_retained_rank": 28
+        },
+        {
+          "gars_minus_uniform_rank": 6,
+          "gars_retained_energy": 0.9909867460883722,
+          "gars_retained_rank": 20,
+          "global_retained_rank": 12,
+          "layer_id": 4,
+          "module": "base_model.model.deberta.encoder.layer.4.attention.self.value_proj",
+          "squared_spectral_entropy": 0.24621819496825934,
+          "uniform_retained_rank": 14
+        },
+        {
+          "gars_minus_uniform_rank": 3,
+          "gars_retained_energy": 0.9920025160226821,
+          "gars_retained_rank": 29,
+          "global_retained_rank": 26,
+          "layer_id": 5,
+          "module": "base_model.model.deberta.encoder.layer.5.attention.self.query_proj",
+          "squared_spectral_entropy": 0.5766916523092249,
+          "uniform_retained_rank": 26
+        },
+        {
+          "gars_minus_uniform_rank": 6,
+          "gars_retained_energy": 0.9912729076887595,
+          "gars_retained_rank": 20,
+          "global_retained_rank": 12,
+          "layer_id": 5,
+          "module": "base_model.model.deberta.encoder.layer.5.attention.self.value_proj",
+          "squared_spectral_entropy": 0.21375956937389565,
+          "uniform_retained_rank": 14
+        },
+        {
+          "gars_minus_uniform_rank": 3,
+          "gars_retained_energy": 0.9937403705571929,
+          "gars_retained_rank": 30,
+          "global_retained_rank": 28,
+          "layer_id": 6,
+          "module": "base_model.model.deberta.encoder.layer.6.attention.self.query_proj",
+          "squared_spectral_entropy": 0.7063051542833779,
+          "uniform_retained_rank": 27
+        },
+        {
+          "gars_minus_uniform_rank": 5,
+          "gars_retained_energy": 0.9911557230765903,
+          "gars_retained_rank": 23,
+          "global_retained_rank": 15,
+          "layer_id": 6,
+          "module": "base_model.model.deberta.encoder.layer.6.attention.self.value_proj",
+          "squared_spectral_entropy": 0.34974858474398063,
+          "uniform_retained_rank": 18
+        },
+        {
+          "gars_minus_uniform_rank": 2,
+          "gars_retained_energy": 0.9915565389982108,
+          "gars_retained_rank": 29,
+          "global_retained_rank": 26,
+          "layer_id": 7,
+          "module": "base_model.model.deberta.encoder.layer.7.attention.self.query_proj",
+          "squared_spectral_entropy": 0.6322322364687892,
+          "uniform_retained_rank": 27
+        },
+        {
+          "gars_minus_uniform_rank": 5,
+          "gars_retained_energy": 0.9909024049331513,
+          "gars_retained_rank": 22,
+          "global_retained_rank": 12,
+          "layer_id": 7,
+          "module": "base_model.model.deberta.encoder.layer.7.attention.self.value_proj",
+          "squared_spectral_entropy": 0.32367244427378217,
+          "uniform_retained_rank": 17
+        },
+        {
+          "gars_minus_uniform_rank": 3,
+          "gars_retained_energy": 0.9902137739111277,
+          "gars_retained_rank": 27,
+          "global_retained_rank": 24,
+          "layer_id": 8,
+          "module": "base_model.model.deberta.encoder.layer.8.attention.self.query_proj",
+          "squared_spectral_entropy": 0.4999443237848004,
+          "uniform_retained_rank": 24
+        },
+        {
+          "gars_minus_uniform_rank": 5,
+          "gars_retained_energy": 0.9905989864104643,
+          "gars_retained_rank": 21,
+          "global_retained_rank": 14,
+          "layer_id": 8,
+          "module": "base_model.model.deberta.encoder.layer.8.attention.self.value_proj",
+          "squared_spectral_entropy": 0.34722049890357576,
+          "uniform_retained_rank": 16
+        },
+        {
+          "gars_minus_uniform_rank": 6,
+          "gars_retained_energy": 0.9906120547808378,
+          "gars_retained_rank": 11,
+          "global_retained_rank": 13,
+          "layer_id": 9,
+          "module": "base_model.model.deberta.encoder.layer.9.attention.self.query_proj",
+          "squared_spectral_entropy": 0.09284852917437522,
+          "uniform_retained_rank": 5
+        },
+        {
+          "gars_minus_uniform_rank": 6,
+          "gars_retained_energy": 0.9903716552121745,
+          "gars_retained_rank": 16,
+          "global_retained_rank": 9,
+          "layer_id": 9,
+          "module": "base_model.model.deberta.encoder.layer.9.attention.self.value_proj",
+          "squared_spectral_entropy": 0.333084456044141,
+          "uniform_retained_rank": 10
+        }
+      ],
+      "spectral_entropy_vs_gars_mean_rank_partial_spearman_controlling_depth": 0.018181532323219413
+    }
+  },
+  "seeds": [
+    42,
+    123,
+    999
+  ],
+  "within_seed_associations": {
+    "depth_adjusted_partial_spearman": {
+      "gradient_vs_gars_mean_rank": {
+        "mean": 0.2089598005139296,
+        "n": 3,
+        "sample_std": 0.14304569449651022
+      },
+      "gradient_vs_gars_minus_uniform_rank": {
+        "mean": 0.3622113054726081,
+        "n": 3,
+        "sample_std": 0.05900663023637198
+      },
+      "gradient_vs_spectral_entropy": {
+        "mean": -0.5957756872159706,
+        "n": 3,
+        "sample_std": 0.02246367488719816
+      },
+      "spectral_entropy_vs_gars_mean_rank": {
+        "mean": -0.02264167589905933,
+        "n": 3,
+        "sample_std": 0.08476040942970049
+      }
+    },
+    "gradient_vs_gars_minus_uniform_layer_rank": {
+      "mean": 0.7176199528215368,
+      "n": 3,
+      "sample_std": 0.07741486929963724
+    },
+    "gradient_vs_layer_mean_rank": {
+      "gars": {
+        "mean": 0.023267239981891702,
+        "n": 3,
+        "sample_std": 0.16674501275422993
+      },
+      "global_singular_value": {
+        "mean": -0.9372476874162233,
+        "n": 3,
+        "sample_std": 0.0198400049046035
+      },
+      "uniform_local_energy": {
+        "mean": -0.9303885243305162,
+        "n": 3,
+        "sample_std": 0.01615889854015181
+      }
+    },
+    "gradient_vs_layer_mean_spectral_entropy": {
+      "mean": -0.9393939393939394,
+      "n": 3,
+      "sample_std": 0.0175986816672978
+    },
+    "layer_entropy_vs_layer_mean_rank": {
+      "gars": {
+        "mean": 0.0374575488075135,
+        "n": 3,
+        "sample_std": 0.1627650745896311
+      },
+      "global_singular_value": {
+        "mean": 0.9783328571559182,
+        "n": 3,
+        "sample_std": 0.006134243845915973
+      },
+      "uniform_local_energy": {
+        "mean": 0.9912408416151938,
+        "n": 3,
+        "sample_std": 0.006063176873238564
+      }
+    },
+    "module_entropy_vs_gars_minus_uniform_module_rank": {
+      "mean": -0.49376663247579416,
+      "n": 3,
+      "sample_std": 0.09118263471519934
+    }
+  }
+}

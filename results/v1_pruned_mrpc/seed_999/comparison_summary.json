@@ -1,0 +1,183 @@
+{
+  "base_model": "microsoft/deberta-v3-base",
+  "base_model_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+  "dataset": {
+    "config": "mrpc",
+    "max_length": 256,
+    "name": "nyu-mll/glue",
+    "train_split": "train",
+    "validation_split": "validation"
+  },
+  "importance_assignment": {
+    "assigned_importance_by_layer": {
+      "0": 0.2847314853001316,
+      "1": 0.2322333907601098,
+      "10": 0.6525947588806179,
+      "11": 0.7132969464861064,
+      "2": 0.21748147795601513,
+      "3": 0.3283497588057822,
+      "4": 0.3753540647918417,
+      "5": 0.4421660285232874,
+      "6": 0.5243224699271171,
+      "7": 0.5688611073585242,
+      "8": 0.8942019502683104,
+      "9": 0.5665229260124982
+    },
+    "cyclic_shift": 0,
+    "kind": "observed_gradient_layer_alignment",
+    "original_importance_by_layer": {
+      "0": 0.2847314853001316,
+      "1": 0.2322333907601098,
+      "10": 0.6525947588806179,
+      "11": 0.7132969464861064,
+      "2": 0.21748147795601513,
+      "3": 0.3283497588057822,
+      "4": 0.3753540647918417,
+      "5": 0.4421660285232874,
+      "6": 0.5243224699271171,
+      "7": 0.5688611073585242,
+      "8": 0.8942019502683104,
+      "9": 0.5665229260124982
+    },
+    "source_layer_by_destination_layer": {
+      "0": "0",
+      "1": "1",
+      "10": "10",
+      "11": "11",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9"
+    }
+  },
+  "note": "Post-hoc SVD truncation of the same parent adapter. Physical ranks are read back from the reloaded PEFT modules and LoRA scaling is checked against the original parent multiplier.",
+  "parent_lora_A_B_parameters": 1179648,
+  "parent_validation": {
+    "accuracy": 0.8995098039215687,
+    "loss": 0.2732358188824911,
+    "macro_f1": 0.8820435073863837,
+    "num_examples": 408
+  },
+  "policies": {
+    "gars": {
+      "achieved_parameters": 708096,
+      "adapter_weight_file_bytes": 5208440,
+      "importance_cyclic_shift": 0,
+      "parameter_reduction_fraction": 0.39973958333333337,
+      "rank_histogram": {
+        "10": 1,
+        "12": 1,
+        "14": 1,
+        "16": 1,
+        "17": 1,
+        "18": 1,
+        "19": 1,
+        "2": 1,
+        "20": 3,
+        "21": 1,
+        "22": 1,
+        "23": 2,
+        "24": 1,
+        "27": 2,
+        "28": 1,
+        "29": 1,
+        "3": 1,
+        "31": 2,
+        "4": 1
+      },
+      "reload_validation": "passed",
+      "validation": {
+        "accuracy": 0.8995098039215687,
+        "loss": 0.274076095672653,
+        "macro_f1": 0.8820435073863837,
+        "num_examples": 408
+      },
+      "validation_delta_vs_parent": {
+        "accuracy": 0.0,
+        "loss": 0.000840276790161909,
+        "macro_f1": 0.0
+      }
+    },
+    "global_singular_value": {
+      "achieved_parameters": 708096,
+      "adapter_weight_file_bytes": 5208448,
+      "importance_cyclic_shift": 0,
+      "parameter_reduction_fraction": 0.39973958333333337,
+      "rank_histogram": {
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "14": 2,
+        "15": 1,
+        "16": 1,
+        "17": 2,
+        "21": 1,
+        "23": 2,
+        "25": 2,
+        "27": 1,
+        "29": 1,
+        "32": 4,
+        "6": 1,
+        "7": 1,
+        "9": 2
+      },
+      "reload_validation": "passed",
+      "validation": {
+        "accuracy": 0.8995098039215687,
+        "loss": 0.27364789803201955,
+        "macro_f1": 0.8820435073863837,
+        "num_examples": 408
+      },
+      "validation_delta_vs_parent": {
+        "accuracy": 0.0,
+        "loss": 0.0004120791495284548,
+        "macro_f1": 0.0
+      }
+    },
+    "uniform_local_energy": {
+      "achieved_parameters": 708096,
+      "adapter_weight_file_bytes": 5208448,
+      "importance_cyclic_shift": 0,
+      "parameter_reduction_fraction": 0.39973958333333337,
+      "rank_histogram": {
+        "10": 1,
+        "12": 1,
+        "15": 1,
+        "16": 1,
+        "17": 1,
+        "18": 2,
+        "2": 2,
+        "20": 1,
+        "21": 2,
+        "22": 1,
+        "26": 2,
+        "27": 2,
+        "28": 1,
+        "29": 1,
+        "30": 1,
+        "31": 2,
+        "4": 1,
+        "8": 1
+      },
+      "reload_validation": "passed",
+      "validation": {
+        "accuracy": 0.8995098039215687,
+        "loss": 0.27352492120482175,
+        "macro_f1": 0.8820435073863837,
+        "num_examples": 408
+      },
+      "validation_delta_vs_parent": {
+        "accuracy": 0.0,
+        "loss": 0.0002891023223306477,
+        "macro_f1": 0.0
+      }
+    }
+  },
+  "seed": 999,
+  "target_parameter_fraction": 0.6,
+  "target_parameters": 707789
+}

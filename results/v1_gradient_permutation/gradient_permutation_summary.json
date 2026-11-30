@@ -1,0 +1,2385 @@
+{
+  "achieved_physical_A_B_parameters": 708096,
+  "all_requested_runs_completed": true,
+  "analysis_name": "GARS cyclic gradient-to-layer alignment ablation",
+  "base_model": "microsoft/deberta-v3-base",
+  "base_model_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+  "beta": 0.5,
+  "by_cyclic_shift": {
+    "01": {
+      "cross_seed_module_rank_stability": {
+        "pairwise": [
+          {
+            "left": "123",
+            "n": 24,
+            "right": "42",
+            "spearman_rho": 0.794619498600743
+          },
+          {
+            "left": "123",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.8993876626056302
+          },
+          {
+            "left": "42",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.6853957149103628
+          }
+        ],
+        "rho_mean": 0.793134292038912,
+        "rho_sample_std": 0.10700370460176599
+      },
+      "cyclic_shift": 1,
+      "paired_metric_delta_vs_observed_gars_mean_sample_std": {
+        "accuracy": {
+          "mean": 0.0,
+          "sample_std": 0.0
+        },
+        "loss": {
+          "mean": -0.0001852209191946693,
+          "sample_std": 0.00011182641211403879
+        },
+        "macro_f1": {
+          "mean": 0.0,
+          "sample_std": 0.0
+        }
+      },
+      "per_seed": {
+        "123": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 3.5833333333333335,
+            "modules_changed_vs_observed_gars": 10,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 9,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 3,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 10,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 8,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 11,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": -6,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": -6,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": -13,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": -18,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.7376835399302518
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0,
+            "loss": -9.961830718174802e-05,
+            "macro_f1": 0.0
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8447653429602888,
+            "loss": 0.43357508597629413,
+            "macro_f1": 0.8435911914172783,
+            "num_examples": 277
+          }
+        },
+        "42": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 4.75,
+            "modules_changed_vs_observed_gars": 10,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 14,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": -8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": -8,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 10,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 12,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": -1,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": -1,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": -17,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": -22,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.4631213103569308
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0,
+            "loss": -0.00031174373413833667,
+            "macro_f1": 0.0
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8194945848375451,
+            "loss": 0.45328345607434,
+            "macro_f1": 0.8162154989384289,
+            "num_examples": 277
+          }
+        },
+        "999": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 2.75,
+            "modules_changed_vs_observed_gars": 10,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 6,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 10,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 3,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 4,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": -8,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": -9,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": -4,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": -12,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.8160772009797678
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0,
+            "loss": -0.00014430071626392316,
+            "macro_f1": 0.0
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8303249097472925,
+            "loss": 0.44890593167926585,
+            "macro_f1": 0.8288167462164544,
+            "num_examples": 277
+          }
+        }
+      },
+      "validation_metrics_mean_sample_std_across_seeds": {
+        "accuracy": {
+          "mean": 0.8315282791817088,
+          "sample_std": 0.012678283697777074
+        },
+        "loss": {
+          "mean": 0.44525482457663335,
+          "sample_std": 0.01034905311062599
+        },
+        "macro_f1": {
+          "mean": 0.8295411455240539,
+          "sample_std": 0.013702215165504118
+        }
+      }
+    },
+    "02": {
+      "cross_seed_module_rank_stability": {
+        "pairwise": [
+          {
+            "left": "123",
+            "n": 24,
+            "right": "42",
+            "spearman_rho": 0.8251366317330859
+          },
+          {
+            "left": "123",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.9250768057144851
+          },
+          {
+            "left": "42",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.7608649809430237
+          }
+        ],
+        "rho_mean": 0.8370261394635315,
+        "rho_sample_std": 0.08274902503502707
+      },
+      "cyclic_shift": 2,
+      "paired_metric_delta_vs_observed_gars_mean_sample_std": {
+        "accuracy": {
+          "mean": -0.001203369434416383,
+          "sample_std": 0.0020842970006845992
+        },
+        "loss": {
+          "mean": -0.00011556253191970696,
+          "sample_std": 0.0005836758548679954
+        },
+        "macro_f1": {
+          "mean": -0.001246820279357001,
+          "sample_std": 0.0021595560717535467
+        }
+      },
+      "per_seed": {
+        "123": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 5.75,
+            "modules_changed_vs_observed_gars": 12,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 9,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 5,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 17,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 12,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 18,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 3,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 3,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": -21,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": -20,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": -11,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": -17,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.4633401767606912
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0036101083032491488,
+            "loss": -0.0006138260875429569,
+            "macro_f1": -0.0037404608380710025
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8411552346570397,
+            "loss": 0.4330608781959329,
+            "macro_f1": 0.8398507305792073,
+            "num_examples": 277
+          }
+        },
+        "42": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 6.25,
+            "modules_changed_vs_observed_gars": 10,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 14,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 4,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 10,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 11,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": -19,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": -22,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": -18,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": -16,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.3299784025594475
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0,
+            "loss": -0.00025946710790902827,
+            "macro_f1": 0.0
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8194945848375451,
+            "loss": 0.4533357327005693,
+            "macro_f1": 0.8162154989384289,
+            "num_examples": 277
+          }
+        },
+        "999": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 4.833333333333333,
+            "modules_changed_vs_observed_gars": 12,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 10,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": -5,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": -5,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": -13,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": -18,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": -6,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": -11,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.5816237450894807
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0,
+            "loss": 0.0005266055996928642,
+            "macro_f1": 0.0
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8303249097472925,
+            "loss": 0.44957683799522263,
+            "macro_f1": 0.8288167462164544,
+            "num_examples": 277
+          }
+        }
+      },
+      "validation_metrics_mean_sample_std_across_seeds": {
+        "accuracy": {
+          "mean": 0.8303249097472925,
+          "sample_std": 0.01083032490974728
+        },
+        "loss": {
+          "mean": 0.4453244829639083,
+          "sample_std": 0.010785607251346677
+        },
+        "macro_f1": {
+          "mean": 0.8282943252446969,
+          "sample_std": 0.011826273142123526
+        }
+      }
+    },
+    "03": {
+      "cross_seed_module_rank_stability": {
+        "pairwise": [
+          {
+            "left": "123",
+            "n": 24,
+            "right": "42",
+            "spearman_rho": 0.8031942080385654
+          },
+          {
+            "left": "123",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.9343715526144883
+          },
+          {
+            "left": "42",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.8027181832343374
+          }
+        ],
+        "rho_mean": 0.8467613146291304,
+        "rho_sample_std": 0.07587306504809102
+      },
+      "cyclic_shift": 3,
+      "paired_metric_delta_vs_observed_gars_mean_sample_std": {
+        "accuracy": {
+          "mean": -0.002406738868832766,
+          "sample_std": 0.0020842970006845992
+        },
+        "loss": {
+          "mean": 0.0005790428391524808,
+          "sample_std": 0.0003345589853741767
+        },
+        "macro_f1": {
+          "mean": -0.002421833656039133,
+          "sample_std": 0.002100133379931942
+        }
+      },
+      "per_seed": {
+        "123": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 7.666666666666667,
+            "modules_changed_vs_observed_gars": 14,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 9,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 5,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 17,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 15,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 23,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 7,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 14,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": -10,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": -16,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": -19,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": -19,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": -11,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": -17,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.2097095686112127
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0036101083032491488,
+            "loss": 0.0005891467843737175,
+            "macro_f1": -0.0037404608380710025
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8411552346570397,
+            "loss": 0.4342638510678496,
+            "macro_f1": 0.8398507305792073,
+            "num_examples": 277
+          }
+        },
+        "42": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 7.583333333333333,
+            "modules_changed_vs_observed_gars": 14,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 14,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 4,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 16,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": -1,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": -1,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": -5,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": -10,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": -20,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": -16,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": -16,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": -22,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.12861524978089395
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0,
+            "loss": 0.0009084354021719476,
+            "macro_f1": 0.0
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8194945848375451,
+            "loss": 0.4545036352106503,
+            "macro_f1": 0.8162154989384289,
+            "num_examples": 277
+          }
+        },
+        "999": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 6.166666666666667,
+            "modules_changed_vs_observed_gars": 14,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 12,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 20,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 3,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 6,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": -9,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": -17,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": -16,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": -18,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": -5,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": -9,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.39860102291350924
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0036101083032491488,
+            "loss": 0.00023954633091177735,
+            "macro_f1": -0.0035250401300463974
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8267148014440433,
+            "loss": 0.44928977872644155,
+            "macro_f1": 0.825291706086408,
+            "num_examples": 277
+          }
+        }
+      },
+      "validation_metrics_mean_sample_std_across_seeds": {
+        "accuracy": {
+          "mean": 0.829121540312876,
+          "sample_std": 0.011029063044418374
+        },
+        "loss": {
+          "mean": 0.4460190883349805,
+          "sample_std": 0.010508819023296027
+        },
+        "macro_f1": {
+          "mean": 0.8271193118680148,
+          "sample_std": 0.011923135109862466
+        }
+      }
+    },
+    "04": {
+      "cross_seed_module_rank_stability": {
+        "pairwise": [
+          {
+            "left": "123",
+            "n": 24,
+            "right": "42",
+            "spearman_rho": 0.8316940089389118
+          },
+          {
+            "left": "123",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.9326923967756333
+          },
+          {
+            "left": "42",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.7653484998051333
+          }
+        ],
+        "rho_mean": 0.8432449685065595,
+        "rho_sample_std": 0.08426780799046812
+      },
+      "cyclic_shift": 4,
+      "paired_metric_delta_vs_observed_gars_mean_sample_std": {
+        "accuracy": {
+          "mean": -0.003610108303249112,
+          "sample_std": 6.409875621278546e-17
+        },
+        "loss": {
+          "mean": 0.0014481580328373582,
+          "sample_std": 0.0010370073005378088
+        },
+        "macro_f1": {
+          "mean": -0.003918883833805564,
+          "sample_std": 0.0002887951751342178
+        }
+      },
+      "per_seed": {
+        "123": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 8.166666666666666,
+            "modules_changed_vs_observed_gars": 16,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 9,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 5,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 17,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 15,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 23,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 9,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 18,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": -2,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": -4,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": -7,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": -13,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": -20,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": -23,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": -14,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": -15,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.15145555140217207
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0036101083032491488,
+            "loss": 0.0006071722933224111,
+            "macro_f1": -0.0037404608380710025
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8411552346570397,
+            "loss": 0.4342818765767983,
+            "macro_f1": 0.8398507305792073,
+            "num_examples": 277
+          }
+        },
+        "42": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 10.583333333333334,
+            "modules_changed_vs_observed_gars": 16,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 14,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 4,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 16,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 15,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": -19,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": -22,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": -2,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": -3,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": -19,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": -23,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": -18,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": -21,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": -0.1835887796733266
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0036101083032490378,
+            "loss": 0.0026068523526192044,
+            "macro_f1": -0.004252076025838658
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8158844765342961,
+            "loss": 0.45620205216109755,
+            "macro_f1": 0.8119634229125903,
+            "num_examples": 277
+          }
+        },
+        "999": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 6.833333333333333,
+            "modules_changed_vs_observed_gars": 16,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 12,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 20,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 6,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 11,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": -2,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": -5,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": -12,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": -17,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": -14,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": -19,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": -4,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": -9,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.3823144469322157
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0036101083032491488,
+            "loss": 0.001130449452570459,
+            "macro_f1": -0.0037641146375070322
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8267148014440433,
+            "loss": 0.45018068184810023,
+            "macro_f1": 0.8250526315789474,
+            "num_examples": 277
+          }
+        }
+      },
+      "validation_metrics_mean_sample_std_across_seeds": {
+        "accuracy": {
+          "mean": 0.8279181708784596,
+          "sample_std": 0.01267828369777702
+        },
+        "loss": {
+          "mean": 0.4468882035286654,
+          "sample_std": 0.011324920950037086
+        },
+        "macro_f1": {
+          "mean": 0.8256222616902483,
+          "sample_std": 0.013952377613543697
+        }
+      }
+    },
+    "05": {
+      "cross_seed_module_rank_stability": {
+        "pairwise": [
+          {
+            "left": "123",
+            "n": 24,
+            "right": "42",
+            "spearman_rho": 0.8551739430197814
+          },
+          {
+            "left": "123",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.9104420226564338
+          },
+          {
+            "left": "42",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.8131973679106538
+          }
+        ],
+        "rho_mean": 0.8596044445289563,
+        "rho_sample_std": 0.048773483850075655
+      },
+      "cyclic_shift": 5,
+      "paired_metric_delta_vs_observed_gars_mean_sample_std": {
+        "accuracy": {
+          "mean": -0.0024067388688327287,
+          "sample_std": 0.004168594001369134
+        },
+        "loss": {
+          "mean": 0.0008454413641066546,
+          "sample_std": 0.0025423936522004607
+        },
+        "macro_f1": {
+          "mean": -0.002496683807600338,
+          "sample_std": 0.004147553355579641
+        }
+      },
+      "per_seed": {
+        "123": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 8.166666666666666,
+            "modules_changed_vs_observed_gars": 16,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 9,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 5,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 17,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 15,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 23,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 9,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 18,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": -1,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": -1,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": -7,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": -13,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": -23,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": -23,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": -15,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": -15,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.19505261418527564
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0,
+            "loss": 0.0019726589322089927,
+            "macro_f1": -0.00020565764477764592
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8447653429602888,
+            "loss": 0.43564736321568487,
+            "macro_f1": 0.8433855337725007,
+            "num_examples": 277
+          }
+        },
+        "42": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 10.583333333333334,
+            "modules_changed_vs_observed_gars": 16,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 14,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 4,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 16,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 15,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": -20,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": -16,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": -2,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": -5,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": -22,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": -22,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": -21,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": -19,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": -0.03919422785619325
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0,
+            "loss": -0.0020656769296952815,
+            "macro_f1": 0.0
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8194945848375451,
+            "loss": 0.45152952287878306,
+            "macro_f1": 0.8162154989384289,
+            "num_examples": 277
+          }
+        },
+        "999": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 6.833333333333333,
+            "modules_changed_vs_observed_gars": 16,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 12,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 20,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 6,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 11,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": -3,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": -6,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": -11,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": -16,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": -14,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": -19,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": -5,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": -8,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.37289985613854326
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0072202166064981865,
+            "loss": 0.0026293420898062525,
+            "macro_f1": -0.007284393778023368
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8231046931407943,
+            "loss": 0.451679574485336,
+            "macro_f1": 0.821532352438431,
+            "num_examples": 277
+          }
+        }
+      },
+      "validation_metrics_mean_sample_std_across_seeds": {
+        "accuracy": {
+          "mean": 0.8291215403128761,
+          "sample_std": 0.013667649448376113
+        },
+        "loss": {
+          "mean": 0.44628548685993463,
+          "sample_std": 0.009213190808504782
+        },
+        "macro_f1": {
+          "mean": 0.8270444617164535,
+          "sample_std": 0.01439931282182642
+        }
+      }
+    },
+    "06": {
+      "cross_seed_module_rank_stability": {
+        "pairwise": [
+          {
+            "left": "123",
+            "n": 24,
+            "right": "42",
+            "spearman_rho": 0.8853326959805894
+          },
+          {
+            "left": "123",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.963701107164628
+          },
+          {
+            "left": "42",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.8491710561527118
+          }
+        ],
+        "rho_mean": 0.8994016197659764,
+        "rho_sample_std": 0.05854685395951947
+      },
+      "cyclic_shift": 6,
+      "paired_metric_delta_vs_observed_gars_mean_sample_std": {
+        "accuracy": {
+          "mean": -0.0036101083032490746,
+          "sample_std": 0.0036101083032490933
+        },
+        "loss": {
+          "mean": -0.0014142137907800316,
+          "sample_std": 0.002102397984058272
+        },
+        "macro_f1": {
+          "mean": -0.003661442518078576,
+          "sample_std": 0.003542327590955885
+        }
+      },
+      "per_seed": {
+        "123": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 8.166666666666666,
+            "modules_changed_vs_observed_gars": 16,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 9,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 5,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 17,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 15,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 23,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 9,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 18,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": -2,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": -4,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": -11,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": -12,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": -23,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": -20,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": -10,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": -16
+            },
+            "spearman_vs_observed_gars": 0.31369113567541834
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0,
+            "loss": -0.0012813829949924194,
+            "macro_f1": -0.00020565764477764592
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8447653429602888,
+            "loss": 0.43239332128848346,
+            "macro_f1": 0.8433855337725007,
+            "num_examples": 277
+          }
+        },
+        "42": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 10.583333333333334,
+            "modules_changed_vs_observed_gars": 16,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 14,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 4,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 16,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 15,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": -19,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": -23,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": -2,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": -3,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": -23,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": -20,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": -21,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": -16
+            },
+            "spearman_vs_observed_gars": 0.04122808603727838
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0036101083032490378,
+            "loss": -0.0035798776894807594,
+            "macro_f1": -0.003494276131434715
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8158844765342961,
+            "loss": 0.4500153221189976,
+            "macro_f1": 0.8127212228069942,
+            "num_examples": 277
+          }
+        },
+        "999": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 6.833333333333333,
+            "modules_changed_vs_observed_gars": 16,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 12,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 20,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 6,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 11,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": -2,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": -4,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": -11,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": -16,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": -16,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": -18,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": -7,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": -8
+            },
+            "spearman_vs_observed_gars": 0.495088420440331
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0072202166064981865,
+            "loss": 0.0006186193121330841,
+            "macro_f1": -0.007284393778023368
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8231046931407943,
+            "loss": 0.44966885170766285,
+            "macro_f1": 0.821532352438431,
+            "num_examples": 277
+          }
+        }
+      },
+      "validation_metrics_mean_sample_std_across_seeds": {
+        "accuracy": {
+          "mean": 0.8279181708784598,
+          "sample_std": 0.015030079418528016
+        },
+        "loss": {
+          "mean": 0.44402583170504795,
+          "sample_std": 0.010075538912638567
+        },
+        "macro_f1": {
+          "mean": 0.8258797030059754,
+          "sample_std": 0.015787640243721222
+        }
+      }
+    },
+    "07": {
+      "cross_seed_module_rank_stability": {
+        "pairwise": [
+          {
+            "left": "123",
+            "n": 24,
+            "right": "42",
+            "spearman_rho": 0.9579625186984545
+          },
+          {
+            "left": "123",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.9715105547626327
+          },
+          {
+            "left": "42",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.931187543869456
+          }
+        ],
+        "rho_mean": 0.953553539110181,
+        "rho_sample_std": 0.020519883713855942
+      },
+      "cyclic_shift": 7,
+      "paired_metric_delta_vs_observed_gars_mean_sample_std": {
+        "accuracy": {
+          "mean": 0.001203369434416383,
+          "sample_std": 0.005514531522209163
+        },
+        "loss": {
+          "mean": 0.00637848795879455,
+          "sample_std": 0.008308880365490559
+        },
+        "macro_f1": {
+          "mean": 0.0008098006914372124,
+          "sample_std": 0.005642642210188202
+        }
+      },
+      "per_seed": {
+        "123": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 8.166666666666666,
+            "modules_changed_vs_observed_gars": 16,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 9,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 5,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 17,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": -14,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": -13,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 15,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 23,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 9,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 18,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": -6,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": -7,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": -14,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": -15,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": -10,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": -19
+            },
+            "spearman_vs_observed_gars": 0.42337215911201825
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0072202166064981865,
+            "loss": 0.0004893371037074656,
+            "macro_f1": 0.007078736133245722
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.851985559566787,
+            "loss": 0.43416404138718334,
+            "macro_f1": 0.8506699275505241,
+            "num_examples": 277
+          }
+        },
+        "42": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 10.583333333333334,
+            "modules_changed_vs_observed_gars": 16,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 14,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 4,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": -18,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": -20,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 16,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 15,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": -22,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": -22,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": -3,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": -4,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": -22,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": -16
+            },
+            "spearman_vs_observed_gars": 0.12956546792285847
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0036101083032490378,
+            "loss": 0.0027636488101312473,
+            "macro_f1": -0.0038624405602658562
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8158844765342961,
+            "loss": 0.4563588486186096,
+            "macro_f1": 0.8123530583781631,
+            "num_examples": 277
+          }
+        },
+        "999": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 6.833333333333333,
+            "modules_changed_vs_observed_gars": 16,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": -12,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": -4,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 12,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 20,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 6,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 11,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": -4,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": -9,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": -14,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": -17,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": -9,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": -13
+            },
+            "spearman_vs_observed_gars": 0.5678695171697603
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0,
+            "loss": 0.01588247796254494,
+            "macro_f1": -0.0007868934986682286
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8303249097472925,
+            "loss": 0.4649327103580747,
+            "macro_f1": 0.8280298527177862,
+            "num_examples": 277
+          }
+        }
+      },
+      "validation_metrics_mean_sample_std_across_seeds": {
+        "accuracy": {
+          "mean": 0.8327316486161251,
+          "sample_std": 0.01817047998861791
+        },
+        "loss": {
+          "mean": 0.45181853345462253,
+          "sample_std": 0.015878872563923462
+        },
+        "macro_f1": {
+          "mean": 0.8303509462154911,
+          "sample_std": 0.01926359836743315
+        }
+      }
+    },
+    "08": {
+      "cross_seed_module_rank_stability": {
+        "pairwise": [
+          {
+            "left": "123",
+            "n": 24,
+            "right": "42",
+            "spearman_rho": 0.9631271049289277
+          },
+          {
+            "left": "123",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.9614112692390383
+          },
+          {
+            "left": "42",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.9498904579251272
+          }
+        ],
+        "rho_mean": 0.9581429440310311,
+        "rho_sample_std": 0.007198171172233769
+      },
+      "cyclic_shift": 8,
+      "paired_metric_delta_vs_observed_gars_mean_sample_std": {
+        "accuracy": {
+          "mean": -0.001203369434416383,
+          "sample_std": 0.0020842970006845992
+        },
+        "loss": {
+          "mean": -0.008248081803321835,
+          "sample_std": 0.008378120388342488
+        },
+        "macro_f1": {
+          "mean": -0.0011719900984762017,
+          "sample_std": 0.0026411207959536995
+        }
+      },
+      "per_seed": {
+        "123": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 8,
+            "modules_changed_vs_observed_gars": 15,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 7,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 5,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 17,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": -15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": -14,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": -4,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 15,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 23,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 9,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 18,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": -18,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": -17,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": -10,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": -18
+            },
+            "spearman_vs_observed_gars": 0.5293499870821344
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0036101083032491488,
+            "loss": -0.008428396071706479,
+            "macro_f1": -0.004196293673234486
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8411552346570397,
+            "loss": 0.4252463082117694,
+            "macro_f1": 0.8393948977440439,
+            "num_examples": 277
+          }
+        },
+        "42": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 10.166666666666666,
+            "modules_changed_vs_observed_gars": 15,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 13,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 17,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 4,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": -18,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": -21,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": -5,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 16,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 15,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": -23,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": -20,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": -20,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": -15
+            },
+            "spearman_vs_observed_gars": 0.29885852861977136
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0,
+            "loss": -0.01653458965676169,
+            "macro_f1": 0.0006803233778058804
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8194945848375451,
+            "loss": 0.43706061015171666,
+            "macro_f1": 0.8168958223162348,
+            "num_examples": 277
+          }
+        },
+        "999": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 6.833333333333333,
+            "modules_changed_vs_observed_gars": 15,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": -19,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": -4,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": -2,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 12,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 20,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 6,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 11,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": -16,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": -18,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": -9,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": -14
+            },
+            "spearman_vs_observed_gars": 0.6251450470145039
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0,
+            "loss": 0.00021874031850266373,
+            "macro_f1": 0.0
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8303249097472925,
+            "loss": 0.44926897271403243,
+            "macro_f1": 0.8288167462164544,
+            "num_examples": 277
+          }
+        }
+      },
+      "validation_metrics_mean_sample_std_across_seeds": {
+        "accuracy": {
+          "mean": 0.8303249097472925,
+          "sample_std": 0.01083032490974728
+        },
+        "loss": {
+          "mean": 0.4371919636925062,
+          "sample_std": 0.012011870910128055
+        },
+        "macro_f1": {
+          "mean": 0.8283691554255777,
+          "sample_std": 0.011256213924478268
+        }
+      }
+    },
+    "09": {
+      "cross_seed_module_rank_stability": {
+        "pairwise": [
+          {
+            "left": "123",
+            "n": 24,
+            "right": "42",
+            "spearman_rho": 0.9682481214755312
+          },
+          {
+            "left": "123",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.9416300473160836
+          },
+          {
+            "left": "42",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.9265392797230204
+          }
+        ],
+        "rho_mean": 0.9454724828382117,
+        "rho_sample_std": 0.021118241004882028
+      },
+      "cyclic_shift": 9,
+      "paired_metric_delta_vs_observed_gars_mean_sample_std": {
+        "accuracy": {
+          "mean": -0.004813477737665457,
+          "sample_std": 0.004168594001369134
+        },
+        "loss": {
+          "mean": 0.0038227560974302874,
+          "sample_std": 0.003467251130597023
+        },
+        "macro_f1": {
+          "mean": -0.005193395645941161,
+          "sample_std": 0.004063935608534915
+        }
+      },
+      "per_seed": {
+        "123": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 6.833333333333333,
+            "modules_changed_vs_observed_gars": 13,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": -9,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": -14,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 4,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 13,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": -15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": -13,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": -4,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 15,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 23,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 9,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 18,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": -10,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": -17
+            },
+            "spearman_vs_observed_gars": 0.5113127156388386
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0072202166064981865,
+            "loss": 0.000468110506023689,
+            "macro_f1": -0.007723129003689544
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8375451263537906,
+            "loss": 0.43414281478949956,
+            "macro_f1": 0.8358680624135888,
+            "num_examples": 277
+          }
+        },
+        "42": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 6.75,
+            "modules_changed_vs_observed_gars": 11,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 6,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": -18,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": -20,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": -5,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 16,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 15,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": -22,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": -16
+            },
+            "spearman_vs_observed_gars": 0.419932900279689
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0072202166064981865,
+            "loss": 0.0036075686237642124,
+            "macro_f1": -0.0073513800424629405
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8122743682310469,
+            "loss": 0.45720276843224256,
+            "macro_f1": 0.808864118895966,
+            "num_examples": 277
+          }
+        },
+        "999": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 6,
+            "modules_changed_vs_observed_gars": 13,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": -9,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": -15,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 15,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": -20,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": -4,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": -2,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 12,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 20,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 6,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 11,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": -9,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": -13
+            },
+            "spearman_vs_observed_gars": 0.5947437638902549
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0,
+            "loss": 0.0073925891625029605,
+            "macro_f1": -0.000505677891670997
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8303249097472925,
+            "loss": 0.45644282155803273,
+            "macro_f1": 0.8283110683247834,
+            "num_examples": 277
+          }
+        }
+      },
+      "validation_metrics_mean_sample_std_across_seeds": {
+        "accuracy": {
+          "mean": 0.8267148014440433,
+          "sample_std": 0.013016430597342938
+        },
+        "loss": {
+          "mean": 0.44926280159325827,
+          "sample_std": 0.013099804598629847
+        },
+        "macro_f1": {
+          "mean": 0.8243477498781128,
+          "sample_std": 0.013931409160886445
+        }
+      }
+    },
+    "10": {
+      "cross_seed_module_rank_stability": {
+        "pairwise": [
+          {
+            "left": "123",
+            "n": 24,
+            "right": "42",
+            "spearman_rho": 0.8996067402145834
+          },
+          {
+            "left": "123",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.9651934770804361
+          },
+          {
+            "left": "42",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.8865785207132949
+          }
+        ],
+        "rho_mean": 0.9171262460027715,
+        "rho_sample_std": 0.042134043877233594
+      },
+      "cyclic_shift": 10,
+      "paired_metric_delta_vs_observed_gars_mean_sample_std": {
+        "accuracy": {
+          "mean": -0.0036101083032491488,
+          "sample_std": 0.0072202166064981865
+        },
+        "loss": {
+          "mean": -0.0008596588458333887,
+          "sample_std": 0.012121681472140797
+        },
+        "macro_f1": {
+          "mean": -0.0038085394724295027,
+          "sample_std": 0.006746265890941196
+        }
+      },
+      "per_seed": {
+        "123": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 5.416666666666667,
+            "modules_changed_vs_observed_gars": 11,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": -10,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": -14,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": -5,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": -5,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": -14,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": -13,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": -4,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 15,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 23,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 9,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 18,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.5097523681475241
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0036101083032491488,
+            "loss": 0.0007171539323670428,
+            "macro_f1": -0.0039596124699099455
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8411552346570397,
+            "loss": 0.4343918582158429,
+            "macro_f1": 0.8396315789473684,
+            "num_examples": 277
+          }
+        },
+        "42": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 5,
+            "modules_changed_vs_observed_gars": 9,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": -8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": -8,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": -18,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": -21,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": -5,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 11,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 13,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 15,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 21,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.5651235469668091
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.010830324909747335,
+            "loss": -0.01369258298405579,
+            "macro_f1": -0.010478000096249884
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8086642599277978,
+            "loss": 0.43990261682442255,
+            "macro_f1": 0.805737498842179,
+            "num_examples": 277
+          }
+        },
+        "999": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 4.083333333333333,
+            "modules_changed_vs_observed_gars": 9,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": -10,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": -15,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": -18,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": -4,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": -2,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 12,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 20,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 6,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 11,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.6561819892246312
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0036101083032490378,
+            "loss": 0.010396452514188581,
+            "macro_f1": 0.003011994148871322
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8339350180505415,
+            "loss": 0.45944668490971835,
+            "macro_f1": 0.8318287403653257,
+            "num_examples": 277
+          }
+        }
+      },
+      "validation_metrics_mean_sample_std_across_seeds": {
+        "accuracy": {
+          "mean": 0.8279181708784596,
+          "sample_std": 0.017060706231958888
+        },
+        "loss": {
+          "mean": 0.4445803866499946,
+          "sample_std": 0.013166139641930261
+        },
+        "macro_f1": {
+          "mean": 0.8257326060516244,
+          "sample_std": 0.017750332580609957
+        }
+      }
+    },
+    "11": {
+      "cross_seed_module_rank_stability": {
+        "pairwise": [
+          {
+            "left": "123",
+            "n": 24,
+            "right": "42",
+            "spearman_rho": 0.7612816479329737
+          },
+          {
+            "left": "123",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.9247926579531329
+          },
+          {
+            "left": "42",
+            "n": 24,
+            "right": "999",
+            "spearman_rho": 0.6799659731702712
+          }
+        ],
+        "rho_mean": 0.7886800930187926,
+        "rho_sample_std": 0.12469174988860394
+      },
+      "cyclic_shift": 11,
+      "paired_metric_delta_vs_observed_gars_mean_sample_std": {
+        "accuracy": {
+          "mean": -0.0024067388688327287,
+          "sample_std": 0.002084297000684567
+        },
+        "loss": {
+          "mean": 0.0005709519521111539,
+          "sample_std": 0.0006052876930452248
+        },
+        "macro_f1": {
+          "mean": -0.0026073510100586006,
+          "sample_std": 0.002258554861464776
+        }
+      },
+      "per_seed": {
+        "123": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 2.9166666666666665,
+            "modules_changed_vs_observed_gars": 9,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": -6,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": -11,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": -8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": -6,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": -4,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 4,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 4,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 9,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 18,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.800263462987669
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0036101083032491488,
+            "loss": 0.00039488918014934926,
+            "macro_f1": -0.0039596124699099455
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8411552346570397,
+            "loss": 0.4340695934636252,
+            "macro_f1": 0.8396315789473684,
+            "num_examples": 277
+          }
+        },
+        "42": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 1.75,
+            "modules_changed_vs_observed_gars": 7,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 2,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 2,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": -8,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": -8,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": -5,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 8,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 9,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.9199391362835888
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": -0.0036101083032490378,
+            "loss": 0.0012447517365217209,
+            "macro_f1": -0.0038624405602658562
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8158844765342961,
+            "loss": 0.45483995154500007,
+            "macro_f1": 0.8123530583781631,
+            "num_examples": 277
+          }
+        },
+        "999": {
+          "achieved_parameters": 708096,
+          "allocation_change_vs_observed_gars": {
+            "mean_absolute_rank_change_vs_observed_gars": 2.3333333333333335,
+            "modules_changed_vs_observed_gars": 9,
+            "rank_change_by_module": {
+              "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": -7,
+              "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": -11,
+              "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": -3,
+              "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": -5,
+              "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": -2,
+              "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 5,
+              "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 6,
+              "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 6,
+              "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 11,
+              "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 0,
+              "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 0
+            },
+            "spearman_vs_observed_gars": 0.8520549282377854
+          },
+          "metric_delta_vs_observed_gars": {
+            "accuracy": 0.0,
+            "loss": 7.321493966239156e-05,
+            "macro_f1": 0.0
+          },
+          "reload_validation": "passed",
+          "validation": {
+            "accuracy": 0.8303249097472925,
+            "loss": 0.44912344733519216,
+            "macro_f1": 0.8288167462164544,
+            "num_examples": 277
+          }
+        }
+      },
+      "validation_metrics_mean_sample_std_across_seeds": {
+        "accuracy": {
+          "mean": 0.8291215403128761,
+          "sample_std": 0.01267828369777702
+        },
+        "loss": {
+          "mean": 0.44601099744793915,
+          "sample_std": 0.01072928012182687
+        },
+        "macro_f1": {
+          "mean": 0.8269337945139953,
+          "sample_std": 0.013736395140155394
+        }
+      }
+    }
+  },
+  "cyclic_shifts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "dataset": {
+    "config": "rte",
+    "max_length": 256,
+    "name": "nyu-mll/glue",
+    "train_split": "train",
+    "validation_split": "validation"
+  },
+  "design": {
+    "changed": "Only the assignment of gradient scores to Transformer layers.",
+    "control": "For sorted layer IDs L, destination L[i] receives the original gradient score from L[(i - shift) mod 12].",
+    "coverage": "The 11 non-identity cyclic shifts assign every source-layer score to every other destination layer exactly once across the full sweep.",
+    "held_constant": [
+      "same three trained parent adapters",
+      "same parent spectral decompositions",
+      "same beta and tau clipping bounds",
+      "same rank floor",
+      "same target physical A/B factor budget",
+      "same pinned base-model revision and RTE validation examples",
+      "same export, scaling-preservation and reload validation path"
+    ],
+    "inference_boundary": "This is a deterministic cyclic-alignment control, not a sample from all possible permutations and not a formal permutation test. Correlations and validation comparisons are descriptive.",
+    "score_distribution": "Every non-zero cyclic shift preserves the exact within-seed gradient-score multiset and mean."
+  },
+  "observed_gars_reference": {
+    "123": {
+      "ranks_by_module": {
+        "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 29,
+        "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 16,
+        "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 26,
+        "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 8,
+        "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 17,
+        "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 16,
+        "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 2,
+        "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 6,
+        "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 16,
+        "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 5,
+        "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 22,
+        "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 8,
+        "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 29,
+        "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 22,
+        "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 30,
+        "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 21,
+        "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 29,
+        "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 25,
+        "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 27,
+        "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 26,
+        "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 26,
+        "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 22,
+        "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 12,
+        "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 21
+      },
+      "reload_validation": "passed",
+      "validation": {
+        "accuracy": 0.8447653429602888,
+        "loss": 0.4336747042834759,
+        "macro_f1": 0.8435911914172783,
+        "num_examples": 277
+      }
+    },
+    "42": {
+      "ranks_by_module": {
+        "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 17,
+        "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 8,
+        "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 27,
+        "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 10,
+        "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 20,
+        "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 24,
+        "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 2,
+        "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 7,
+        "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 15,
+        "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 8,
+        "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 15,
+        "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 6,
+        "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 30,
+        "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 24,
+        "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 30,
+        "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 18,
+        "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 30,
+        "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 26,
+        "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 29,
+        "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 24,
+        "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 26,
+        "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 23,
+        "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 24,
+        "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 18
+      },
+      "reload_validation": "passed",
+      "validation": {
+        "accuracy": 0.8194945848375451,
+        "loss": 0.45359519980847834,
+        "macro_f1": 0.8162154989384289,
+        "num_examples": 277
+      }
+    },
+    "999": {
+      "ranks_by_module": {
+        "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 29,
+        "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 19,
+        "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 23,
+        "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 13,
+        "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 22,
+        "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 6,
+        "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 2,
+        "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 4,
+        "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 19,
+        "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 7,
+        "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 24,
+        "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 15,
+        "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 30,
+        "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 20,
+        "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 29,
+        "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 20,
+        "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 30,
+        "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 23,
+        "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 29,
+        "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 22,
+        "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 27,
+        "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 21,
+        "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 11,
+        "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 16
+      },
+      "reload_validation": "passed",
+      "validation": {
+        "accuracy": 0.8303249097472925,
+        "loss": 0.44905023239552977,
+        "macro_f1": 0.8288167462164544,
+        "num_examples": 277
+      }
+    }
+  },
+  "per_seed_distribution_across_cyclic_shifts": {
+    "123": {
+      "accuracy": {
+        "max": 0.851985559566787,
+        "mean": 0.8427961929766984,
+        "min": 0.8375451263537906,
+        "observed_gars": 0.8447653429602888,
+        "observed_minus_cyclic_mean": 0.0019691499835904347,
+        "sample_std": 0.0037390811601250157
+      },
+      "loss": {
+        "max": 0.43564736321568487,
+        "mean": 0.4332033629444512,
+        "min": 0.4252463082117694,
+        "observed_gars": 0.4336747042834759,
+        "observed_minus_cyclic_mean": 0.0004713413390246557,
+        "sample_std": 0.0027633074498151933
+      },
+      "macro_f1": {
+        "max": 0.8506699275505241,
+        "mean": 0.8413736814820723,
+        "min": 0.8358680624135888,
+        "observed_gars": 0.8435911914172783,
+        "observed_minus_cyclic_mean": 0.0022175099352060856,
+        "sample_std": 0.0038299875692296504
+      }
+    },
+    "42": {
+      "accuracy": {
+        "max": 0.8194945848375451,
+        "mean": 0.8165408598621595,
+        "min": 0.8086642599277978,
+        "observed_gars": 0.8194945848375451,
+        "observed_minus_cyclic_mean": 0.0029537249753855965,
+        "sample_std": 0.003543862156007379
+      },
+      "loss": {
+        "max": 0.45720276843224256,
+        "mean": 0.4512940469742208,
+        "min": 0.43706061015171666,
+        "observed_gars": 0.45359519980847834,
+        "observed_minus_cyclic_mean": 0.002301152834257525,
+        "sample_std": 0.006705973722884365
+      },
+      "macro_f1": {
+        "max": 0.8168958223162348,
+        "mean": 0.8132500180258188,
+        "min": 0.805737498842179,
+        "observed_gars": 0.8162154989384289,
+        "observed_minus_cyclic_mean": 0.0029654809126101744,
+        "sample_std": 0.003573321666823677
+      }
+    },
+    "999": {
+      "accuracy": {
+        "max": 0.8339350180505415,
+        "mean": 0.8286839514276337,
+        "min": 0.8231046931407943,
+        "observed_gars": 0.8303249097472925,
+        "observed_minus_cyclic_mean": 0.001640958319658714,
+        "sample_std": 0.0033725586028657975
+      },
+      "loss": {
+        "max": 0.4649327103580747,
+        "mean": 0.4525923903015527,
+        "min": 0.44890593167926585,
+        "observed_gars": 0.44905023239552977,
+        "observed_minus_cyclic_mean": -0.0035421579060229136,
+        "sample_std": 0.005347492577737386
+      },
+      "macro_f1": {
+        "max": 0.8318287403653257,
+        "mean": 0.8269859717105391,
+        "min": 0.821532352438431,
+        "observed_gars": 0.8288167462164544,
+        "observed_minus_cyclic_mean": 0.0018307745059152891,
+        "sample_std": 0.0032526479121470693
+      }
+    }
+  },
+  "run_count": 33,
+  "seeds": [
+    42,
+    123,
+    999
+  ],
+  "target_parameter_fraction": 0.6
+}
