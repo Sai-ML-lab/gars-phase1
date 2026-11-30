@@ -1,0 +1,169 @@
+{
+  "ablation_importance_cross_seed": {
+    "pairs": [
+      {
+        "left": "seed_123",
+        "n": 12,
+        "right": "seed_42",
+        "spearman_rho": 0.4895104895104896
+      },
+      {
+        "left": "seed_123",
+        "n": 12,
+        "right": "seed_999",
+        "spearman_rho": -0.027972027972027972
+      },
+      {
+        "left": "seed_42",
+        "n": 12,
+        "right": "seed_999",
+        "spearman_rho": 0.5804195804195805
+      }
+    ],
+    "spearman_rho": {
+      "mean": 0.3473193473193474,
+      "n": 3,
+      "sample_std": 0.3281749959679261
+    }
+  },
+  "layers_per_seed": 12,
+  "seeds": [
+    42,
+    123,
+    999
+  ],
+  "signals": {
+    "activation_input": {
+      "partial_rho_by_seed": [
+        0.06471329245578182,
+        -0.38741471782463327,
+        0.2897691745721258
+      ],
+      "partial_rho_controlling_depth": {
+        "mean": -0.010977416932241876,
+        "n": 3,
+        "sample_std": 0.34487870135187104
+      },
+      "spearman_rho": {
+        "mean": -0.009324009324009322,
+        "n": 3,
+        "sample_std": 0.34260976787854247
+      },
+      "spearman_rho_by_seed": [
+        0.06993006993006995,
+        -0.3846153846153847,
+        0.2867132867132868
+      ]
+    },
+    "activation_lora_output": {
+      "partial_rho_by_seed": [
+        0.12159207398387684,
+        -0.09256144852083172,
+        0.2267189845515712
+      ],
+      "partial_rho_controlling_depth": {
+        "mean": 0.08524987000487211,
+        "n": 3,
+        "sample_std": 0.16271313892327188
+      },
+      "spearman_rho": {
+        "mean": 0.13053613053613056,
+        "n": 3,
+        "sample_std": 0.16464534626023594
+      },
+      "spearman_rho_by_seed": [
+        0.30069930069930073,
+        -0.027972027972027972,
+        0.1188811188811189
+      ]
+    },
+    "depth": {
+      "partial_rho_by_seed": [
+        null,
+        null,
+        null
+      ],
+      "partial_rho_controlling_depth": {
+        "mean": null,
+        "n": 0,
+        "sample_std": null
+      },
+      "spearman_rho": {
+        "mean": 0.09090909090909094,
+        "n": 3,
+        "sample_std": 0.16797779230020024
+      },
+      "spearman_rho_by_seed": [
+        0.2797202797202798,
+        0.034965034965034975,
+        -0.04195804195804196
+      ]
+    },
+    "gradient": {
+      "partial_rho_by_seed": [
+        -0.000988908185102385,
+        0.006659552736356911,
+        0.42834924362176807
+      ],
+      "partial_rho_controlling_depth": {
+        "mean": 0.1446732960576742,
+        "n": 3,
+        "sample_std": 0.24570034016746226
+      },
+      "spearman_rho": {
+        "mean": 0.1421911421911422,
+        "n": 3,
+        "sample_std": 0.11624669128010896
+      },
+      "spearman_rho_by_seed": [
+        0.2657342657342658,
+        0.034965034965034975,
+        0.1258741258741259
+      ]
+    },
+    "spectral_entropy": {
+      "partial_rho_by_seed": [
+        -0.21940298898411437,
+        -0.40433625667337153,
+        -0.09594077532906053
+      ],
+      "partial_rho_controlling_depth": {
+        "mean": -0.23989334032884882,
+        "n": 3,
+        "sample_std": 0.15521544414803032
+      },
+      "spearman_rho": {
+        "mean": -0.18414918414918416,
+        "n": 3,
+        "sample_std": 0.1701950987064971
+      },
+      "spearman_rho_by_seed": [
+        -0.3356643356643357,
+        -0.21678321678321683,
+        0.0
+      ]
+    },
+    "spectral_flatness": {
+      "partial_rho_by_seed": [
+        -0.17780287322825913,
+        -0.20042092174987022,
+        0.11240999056279175
+      ],
+      "partial_rho_controlling_depth": {
+        "mean": -0.08860460147177922,
+        "n": 3,
+        "sample_std": 0.1744506912793705
+      },
+      "spearman_rho": {
+        "mean": -0.11188811188811192,
+        "n": 3,
+        "sample_std": 0.19316401841864525
+      },
+      "spearman_rho_by_seed": [
+        -0.31468531468531474,
+        -0.09090909090909093,
+        0.06993006993006995
+      ]
+    }
+  }
+}

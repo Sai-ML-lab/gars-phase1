@@ -1,0 +1,17 @@
+{
+  "matches_recorded_parent_accuracy": true,
+  "recorded_parent_validation": {
+    "accuracy": 0.8303249097472925,
+    "loss": 0.4475828063275133,
+    "macro_f1": 0.8288167462164544,
+    "num_examples": 277
+  },
+  "reload_validation": "passed",
+  "validation": {
+    "accuracy": 0.8303249097472925,
+    "loss": 0.447582809733493,
+    "macro_f1": 0.8288167462164544,
+    "mean_example_loss": 0.45205037427972833,
+    "num_examples": 277
+  }
+}
