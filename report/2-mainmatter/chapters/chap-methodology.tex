@@ -53,8 +53,12 @@ is the model used in the AdaLoRA and Act-LoRA papers
 against theirs, and because it trains in minutes on a laptop GPU, which made
 three seeds and many pruning variants affordable. DeBERTa-v3-large, with 24
 blocks and hidden size 1024, was used to test whether the findings hold at a
-second scale. Both models were loaded at a pinned Hugging Face revision so that
-every reload used the same weights.
+second scale. All pruning, reload and evaluation runs load each model at a pinned Hugging
+Face revision. The three DeBERTa-v3-base RTE parents were trained before the
+revision was written to the run metadata, so their records leave it empty. A
+later check found that the weights and configuration in the local cache at that
+time were identical to those of the pinned revision, but the exact revision
+each of those three training runs resolved was not recorded.
 
 LoRA was applied to the query and value projections of every self-attention
 block, following the original LoRA paper \citep{hu2022lora}. This gives 24

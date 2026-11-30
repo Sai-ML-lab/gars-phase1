@@ -22,8 +22,8 @@ seeds, with McNemar tests and paired bootstrap intervals. Pruning worked very
 well: a rank-32 adapter kept RTE accuracy within 0.5 points at 10\% of its
 factor parameters and beat a same-size rank-8 adapter by 6.4 points (per-seed McNemar
 $p = 0.017$ after Holm correction within that budget; 0.076 after a
-study-wide correction, so this result is exploratory). The gradient term did not help. No GARS comparison was
-significant, the depth-only control matched GARS on all but three of 831
+study-wide correction, so this result is exploratory). The gradient term did not help. No comparison of GARS
+with another allocation rule was significant, and the depth-only control matched GARS on all but three of 831
 predictions. Removing the final block's adapter raised the loss far more than
 removing any other single block; every signal found that block and none
 ranked the rest. Phase~2 will look

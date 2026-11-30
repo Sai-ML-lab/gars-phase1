@@ -4,7 +4,8 @@
 The code, configuration files, unit tests and the scripts used for the
 experiments are in the project repository; the main entry points are listed in
 Table~\ref{tab:scripts}. Each script writes JSON with the seed, configuration,
-package versions and pinned model revision.
+package versions and, for all runs after the first three base/RTE parents, the
+pinned model revision.
 
 \begin{table}[htbp]
 \centering
@@ -30,7 +31,10 @@ Script & Purpose \\
 \end{table}
 
 The pinned model revisions are \texttt{8ccc9b6f} for DeBERTa-v3-base and
-\texttt{8869586e} for DeBERTa-v3-large. The test suite runs with
+\texttt{8869586e} for DeBERTa-v3-large. The metadata of the three
+DeBERTa-v3-base RTE parent runs has no revision recorded; the cached weights
+used at the time were checked to be identical to the pinned revision, but the
+revision each run resolved cannot be confirmed from its own record. The test suite runs with
 \texttt{python -m pytest -q}.
 
 \section*{V2 result files}

@@ -58,6 +58,8 @@ The lists above record the status at the time of the original search and are kep
 - LoRA-Perturb is now peer-reviewed: Jin, Zhang, Guo, Tong, Liu and Lu, *Scientific Reports* (2026), DOI 10.1038/s41598-026-81651-2, published 27 November 2026. It moves from the preprint list to the peer-reviewed list.
 - F-AdaLoRA is added to the peer-reviewed list: Wang and Tang, *Entropy* 28(12), 1291 (2026), DOI 10.3390/e28121291, published 23 November 2026. It was found during review, after the original search.
 - PARA, LAARA, Progressive PEFT and Aletheia remain preprints as of this date.
+- Added after review as preprints (abstract pages checked, full texts not yet read): LIRA (arXiv 2611.04239, 4 November 2026), StatLoRA (arXiv 2607.20205, 22 July 2026) and RSRA, first posted as RSLoRA (arXiv 2607.09757, v2 1 August 2026).
+- The `verified_by_student` column of `paper_matrix.csv` is still Pending for every paper; bibliographic details were checked against publisher or proceedings records where available, but the student's own verification pass is not yet complete.
 
 ## Full-text reading coverage and limitations
 

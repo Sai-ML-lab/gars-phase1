@@ -18,7 +18,8 @@ The code is organised as a small Python package, \texttt{gars}, with modules
 for the spectral decomposition and truncation, the allocation rules and budget
 calibration, PEFT export, evaluation, statistics and the reliability analysis.
 Experiment scripts sit on top of the package and write every result as JSON
-with the seed, configuration, package versions and the pinned model revision.
+with the seed, configuration, package versions and model revision
+(Appendix~\ref{app:repro} notes the one exception).
 Table~\ref{tab:runs} lists what was run. In total the study trained 12 adapters
 on DeBERTa-v3-base (RTE and MRPC parents and the two small-adapter baselines),
 3 parents on DeBERTa-v3-large, and produced and reloaded 150 pruned adapters.
@@ -302,8 +303,9 @@ Kept & Comparator & Discordant & Accuracy diff.\ (points) & Loss diff.\ ($\times
 
 Summed over the three seeds, GARS and any other rule disagree on at most 20 of
 831 predictions, and every bootstrap accuracy interval contains zero or touches
-it. None of the per-seed McNemar tests is significant after Holm correction;
-the smallest adjusted $p$-value for any GARS comparison is 1.0. A few loss intervals exclude zero, but in both directions: GARS has
+it. None of the per-seed McNemar tests in Table~\ref{tab:paired} is
+significant after Holm correction; the smallest adjusted $p$-value for any
+comparison of GARS with another allocation rule is 1.0. A few loss intervals exclude zero, but in both directions: GARS has
 lower loss than uniform energy at 60\% and than the activation variant at 10\%,
 and higher loss than uniform and global at 15\%. Four of the 20 loss
 intervals exclude zero, but their signs disagree, so they do not add up to an
@@ -524,8 +526,8 @@ sizes and on MRPC. The pruned adapter is clearly better than a small adapter
 trained from scratch at the same (rank 8) or nearly the same (rank 19) size.
 This holds for every allocation rule tested.
 
-\paragraph{RQ2.} GARS does not beat simpler rules. No accuracy difference is
-significant at any budget, the loss differences change sign, the depth-only
+\paragraph{RQ2.} GARS does not beat simpler rules. No accuracy difference
+between GARS and another allocation rule is significant at any budget, the loss differences change sign, the depth-only
 control is almost identical to GARS, and rotating the gradient scores to the
 wrong blocks does as well as the correct alignment. The original hypothesis is
 not supported on these tasks.
