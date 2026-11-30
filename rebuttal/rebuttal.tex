@@ -66,8 +66,9 @@ same parameter count, rank 19 at the nearest integer rank, 1.1\% smaller), over 
 
 \emph{(c) Statistical tests.} Each comparison is tested with an exact McNemar
 test on the paired predictions of each seed, with Holm correction across all
-tests at a budget. Effect sizes are reported as 95\% paired bootstrap intervals
-pooled over the three seeds.
+tests at a budget and, separately, across all 81 tests of the sweep. Effect
+sizes are reported as 95\% paired bootstrap intervals that resample the 277
+validation examples, each averaged over the three seeds.
 
 \emph{Planned for Phase~2.} Matthews correlation, per-class F1, Brier score and
 expected calibration error will be added, computed from per-example predictions
@@ -88,7 +89,8 @@ raised the loss far more than removing any other single block; every signal
 found that block and none ranked the rest. At the same time, the pruning pipeline
 itself proved strong: a rank-32 adapter kept accuracy within 0.5 points at 10\%
 of its parameters, and beat a rank-8 adapter of the same size trained from
-scratch by 6.4 points (smallest Holm-adjusted per-seed $p = 0.017$).
+scratch by 6.4 points (per-seed $p = 0.017$ after Holm correction within the
+budget, 0.076 study-wide, so we report it as exploratory).
 
 The project is therefore framed as a controlled empirical study of when
 gradient-guided rank allocation helps. Phase~2 will first find model and task

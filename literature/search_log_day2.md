@@ -53,7 +53,12 @@ The peer-review status must be rechecked immediately before report submission; p
 
 ## Full-text reading coverage and limitations
 
-The full text of the following 14 core papers has been read through the available primary/full-text source: LoRA, AdaLoRA, DyLoRA, SoRA, ALoRA, GoRA, Act-LoRA, FlexLoRA, PARA, IGU-LoRA, LAARA, LoRA-Perturb, Progressive PEFT and Aletheia.
+Reading coverage, reconciled with `reading_notes/day2_primary_source_notes.md` and `paper_matrix.csv` (30 November 2026):
+
+- Read completely, including experiments and appendices: ALoRA, LAARA, IGU-LoRA, LoRA-Perturb (Research Square version; the Scientific Reports version of 27 November 2026 has not yet been compared) and Progressive PEFT.
+- Method sections read in the primary source, experiments read only in part: LoRA, AdaLoRA, DyLoRA, SoRA, GoRA, Act-LoRA, FlexLoRA, PARA, Aletheia and F-AdaLoRA (Entropy, 23 November 2026, added after the second review).
+
+Earlier versions of this log said all fourteen core papers had been read in full. That overstated the coverage recorded in the reading notes and has been corrected.
 
 Exceptions:
 - Sawant's short ACL workshop paper: DOI and official proceedings record verified; abstract and an accessible full-text mirror were reviewed, but the official ACL PDF's searchable full text was not available in the current session.

@@ -273,6 +273,8 @@ The paper studies RoBERTa-base/GLUE and Llama-2-7B/GSM8K/MT-Bench. It reports fi
 
 **Status.** Research Square preprint, not peer-reviewed in the reviewed record. The posting date shown in the Scite record is 9 November 2026; re-check its version and status before report submission.
 
+**Update (30 November 2026).** Now published: Zhang, Jin, Liu, Tong, Guo and Lu, *Scientific Reports* (2026), DOI 10.1038/s41598-026-81651-2, published 27 November 2026. Author order differs from the preprint record. The published text has not yet been compared with the preprint that was read.
+
 ### 7.5 LaRA — Zhou et al. (Information Processing & Management, 2026)
 Primary source: [ScienceDirect article](https://www.sciencedirect.com/science/article/pii/S0306457325004790) · DOI: 10.1016/j.ipm.2025.104538
 
@@ -498,3 +500,12 @@ MedQuAD is a reasonable second domain if its pair-construction/split leakage is 
 ## 12. Clarification about the GLUE reference
 
 The seed matrix lists the ICLR 2019 version of the GLUE overview, which is the version to cite as the main benchmark paper. A shorter workshop version with the same title was also published at BlackboxNLP@EMNLP 2018 (ACL Anthology W18-5446, DOI 10.18653/v1/W18-5446). These are separate proceedings records; do not accidentally cite the workshop record as the ICLR version or vice versa.
+
+## 13. F-AdaLoRA — Wang and Tang (Entropy, 2026)
+Primary source: [MDPI article](https://www.mdpi.com/1099-4300/28/12/1291) · DOI: 10.3390/e28121291 · published 23 November 2026
+
+Keeps AdaLoRA's SVD-like parameterisation and replaces its sensitivity score with a composite of the squared coefficient gradient accumulated across mini-batches (a diagonal Fisher proxy), the coefficient magnitude and historical statistics. Components from all adapted matrices compete for one shared budget under a staged schedule (exploration, dynamic allocation, stabilisation). Evaluated on BART-large / XSum with the public AdaLoRA configuration (initial average rank 12, target 8), plus a three-seed reduced-data ablation against first-order and micro-batch-gradient scores. The authors describe the result as configuration-dependent rather than a general advantage.
+
+**Relation to GARS.** Closest published use of squared gradients for rank allocation. It differs from GARS in unit (singular component vs layer), timing (during training vs post hoc) and parameterisation (P-Lambda-Q vs ordinary LoRA factors).
+
+**Reading status:** Abstract, introduction and method read; experiments and score formula details still to be checked against the full PDF.

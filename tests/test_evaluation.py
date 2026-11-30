@@ -40,3 +40,18 @@ def test_loss_is_weighted_by_batch_size() -> None:
     assert metrics["mean_batch_loss"] == pytest.approx(float(torch.stack(batch_means).mean()))
     assert metrics["loss"] != pytest.approx(metrics["mean_batch_loss"])
     assert records["example_loss"] == pytest.approx(per_example.tolist())
+
+
+def test_loss_delta_uses_batch_mean_for_old_parent_records() -> None:
+    from gars.evaluation import loss_delta_vs_recorded
+
+    new = {"loss": 0.50, "mean_batch_loss": 0.47}
+    old_parent = {"loss": 0.45}  # older record: "loss" is the batch mean
+    delta, definition = loss_delta_vs_recorded(new, old_parent)
+    assert definition == "mean_batch"
+    assert delta == pytest.approx(0.02)
+
+    new_parent = {"loss": 0.46, "mean_batch_loss": 0.44}
+    delta, definition = loss_delta_vs_recorded(new, new_parent)
+    assert definition == "per_example"
+    assert delta == pytest.approx(0.04)

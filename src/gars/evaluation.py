@@ -1,6 +1,7 @@
 """Validation evaluation that also keeps per-example records for paired tests."""
 from __future__ import annotations
 
+from collections.abc import Mapping
 from typing import Any
 
 import numpy as np
@@ -67,3 +68,23 @@ def evaluate_sequence_classifier(
     if positive_probabilities:
         records["positive_probability"] = [float(x) for x in positive_probabilities]
     return metrics, records
+
+
+def loss_delta_vs_recorded(
+    validation: Mapping[str, Any],
+    recorded: Mapping[str, Any],
+) -> tuple[float, str]:
+    """Return ``validation`` loss minus a recorded reference loss, like for like.
+
+    Records written before the per-example change store the unweighted mean of
+    batch means under ``"loss"`` and have no ``"mean_batch_loss"`` field. For
+    those, the new run's ``mean_batch_loss`` is compared instead, so the two
+    loss definitions are never mixed. The second element names the definition
+    that was used: ``"per_example"`` or ``"mean_batch"``.
+    """
+    if "mean_batch_loss" in recorded:
+        return float(validation["loss"]) - float(recorded["loss"]), "per_example"
+    if "mean_batch_loss" not in validation:
+        # Both records are old-style: "loss" is the batch mean on both sides.
+        return float(validation["loss"]) - float(recorded["loss"]), "mean_batch"
+    return float(validation["mean_batch_loss"]) - float(recorded["loss"]), "mean_batch"

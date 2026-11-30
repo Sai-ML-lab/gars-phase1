@@ -257,7 +257,8 @@ rule.
 \caption[Paired comparisons of GARS with each rule on base/RTE]{GARS minus each comparator on base/RTE. Discordant is the number of
 examples on which exactly one of the two is correct, summed over the three
 seeds. Differences and brackets are means and 95\% paired bootstrap intervals
-over the 831 pooled predictions; they describe effect size. Significance comes
+in which the 277 validation examples, each averaged over the three seeds, are
+resampled; they describe effect size. Significance comes
 from exact McNemar tests run separately for each seed (277 predictions) with
 Holm adjustment; no adjusted $p$-value in this table is below 1.0.}
 \label{tab:paired}
@@ -300,7 +301,7 @@ Kept & Comparator & Discordant & Accuracy diff.\ (points) & Loss diff.\ ($\times
 \end{table}
 
 Summed over the three seeds, GARS and any other rule disagree on at most 20 of
-831 predictions, and every pooled accuracy interval contains zero or touches
+831 predictions, and every bootstrap accuracy interval contains zero or touches
 it. None of the per-seed McNemar tests is significant after Holm correction;
 the smallest adjusted $p$-value for any GARS comparison is 1.0. A few loss intervals exclude zero, but in both directions: GARS has
 lower loss than uniform energy at 60\% and than the activation variant at 10\%,
@@ -323,8 +324,10 @@ smaller adapter. Table~\ref{tab:small} tests this at two budgets.
 matched or near-matched size (base/RTE). Rank 8 matches the 25\% budget
 exactly; rank 19 has 1.1\% fewer parameters than the 60\% budget. The
 difference is GARS minus the small adapter, with a 95\% paired bootstrap
-interval over the 831 pooled predictions. Holm $p$ is the smallest adjusted
-per-seed McNemar $p$-value.}
+interval that resamples the 277 validation examples, each averaged over the
+three seeds. Holm $p$ is the smallest per-seed McNemar $p$-value after Holm
+adjustment within that budget; the study-wide adjustment is discussed in the
+text.}
 \label{tab:small}
 \small
 \begin{tabular}{@{}lrccc@{}}
@@ -350,8 +353,13 @@ adapter loses 0.2 points against its parent while the rank-8 adapter loses
 6.6. The per-seed McNemar tests point the same way in all three seeds: the rank-8
 adapter is the only one correct on 6, 10 and 12 examples, against 19, 32 and 30
 for GARS (seeds 42, 123 and 999). After Holm correction only seed 123 is
-significant ($p = 0.017$; the other two give 0.234 and 0.135), and this is the
-only significant comparison in the whole study. One caveat is that the small
+significant ($p = 0.017$; the other two give 0.234 and 0.135), and it is the
+only comparison in the sweep that is significant under the per-budget
+correction. Under a study-wide Holm correction over all 81 tests of the five
+budgets the same seed gives $p = 0.076$, so the rank-8 result should be read
+as exploratory. Its direction is consistent across the three seeds and the
+bootstrap interval for the accuracy gap, $[+3.25, +9.51]$ points, is well clear
+of zero, but it does not pass a correction for the whole study. One caveat is that the small
 adapters used the learning rate and epochs chosen for rank 32, with $\alpha=2r$;
 a separately tuned rank-8 run might close some of the gap. Even so, the result
 supports the train-large-then-prune strategy that GARS and its baselines share.
@@ -548,7 +556,8 @@ example the lower, middle and upper thirds) to check whether blocks that look
 unimportant alone matter together.
 
 \paragraph{Threats to validity.} All V2 results come from one model and one
-task, with three seeds and 277 validation examples; with 831 paired predictions,
+task, with three seeds and 277 validation examples. Because the bootstrap
+resamples those 277 examples and the McNemar tests use 277 pairs per seed,
 a true accuracy difference smaller than about one point would be hard to detect.
 The study is post-hoc, so it says nothing about pruning during training, where
 the gradient might behave differently. Validation sets were used for evaluation
