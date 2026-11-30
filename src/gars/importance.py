@@ -82,6 +82,56 @@ def cyclically_shift_importance(
     }
 
 
+def depth_monotone_importance(
+    importance_by_layer: dict[int, float],
+) -> tuple[dict[int, float], str]:
+    """Reassign the observed scores so they are monotone in Transformer depth.
+
+    This is the depth-only control: it keeps the exact score multiset (like the
+    cyclic-shift control) but discards every layer-specific detail except the
+    overall depth trend. The direction follows the sign of the observed
+    Spearman correlation between layer index and score (ties default to
+    increasing with depth). Returns the reassigned scores and the direction.
+    """
+    if not importance_by_layer:
+        raise ValueError("importance_by_layer must not be empty.")
+    original = {int(layer_id): float(value) for layer_id, value in importance_by_layer.items()}
+    if len(original) != len(importance_by_layer):
+        raise ValueError("Layer IDs must be unique after integer conversion.")
+    if any(not math.isfinite(value) or value < 0.0 for value in original.values()):
+        raise ValueError("Importance values must be finite and non-negative.")
+
+    layer_ids = sorted(original)
+    scores = [original[layer_id] for layer_id in layer_ids]
+    n = len(layer_ids)
+    direction = "increasing_with_depth"
+    if n > 1:
+        def ranks(values: list[float]) -> list[float]:
+            order = sorted(range(n), key=lambda i: values[i])
+            out = [0.0] * n
+            i = 0
+            while i < n:
+                j = i
+                while j + 1 < n and values[order[j + 1]] == values[order[i]]:
+                    j += 1
+                average = (i + j) / 2.0
+                for k in range(i, j + 1):
+                    out[order[k]] = average
+                i = j + 1
+            return out
+
+        score_ranks = ranks(scores)
+        mean_rank = (n - 1) / 2.0
+        covariance = sum(
+            (index - mean_rank) * (score_ranks[index] - mean_rank) for index in range(n)
+        )
+        if covariance < 0:
+            direction = "decreasing_with_depth"
+
+    ordered_scores = sorted(scores, reverse=direction == "decreasing_with_depth")
+    return dict(zip(layer_ids, ordered_scores, strict=True)), direction
+
+
 class GradientImportanceAccumulator:
     """Accumulate per-step layer gradient norms over a fixed measurement window.
 

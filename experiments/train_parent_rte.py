@@ -35,6 +35,7 @@ from transformers import (
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
+from gars.evaluation import evaluate_sequence_classifier
 from gars.importance import GradientImportanceAccumulator
 
 
@@ -402,6 +403,12 @@ def train_seed(
         )
 
     final_metrics = _evaluate(model, validation_loader, device)
+    # Per-example records for the paired tests in scripts/analyze_paired_statistics.py.
+    _, final_records = evaluate_sequence_classifier(model, validation_loader, device)
+    _write_json(
+        seed_dir / "validation_predictions.json",
+        {"seed": seed, "method": "trained_parent", "metrics": final_metrics, **final_records},
+    )
     model.save_pretrained(adapter_dir, safe_serialization=True)
     tokenizer.save_pretrained(adapter_dir)
 

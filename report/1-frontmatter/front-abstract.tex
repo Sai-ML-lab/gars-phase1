@@ -1,0 +1,30 @@
+\chapter{Abstract}
+\begin{tabular}{@{} >{\bfseries}p{0.2\textwidth} p{0.77\textwidth} @{}}
+\MakeUppercase{Keywords} &
+Low-rank adaptation; parameter-efficient fine-tuning; adaptive rank allocation;
+adapter pruning; gradient importance; singular value decomposition;
+DeBERTa-v3; GLUE\\
+\end{tabular}
+\par
+
+\begin{doublespacing}
+Low-Rank Adaptation (LoRA) fine-tunes a large model by training small low-rank
+updates, but it gives every adapted layer the same rank. Many adaptive methods
+use the gradient to decide which layers should keep more rank, yet recent work
+suggests the gradient can mislead. This project studies GARS, a post-hoc scheme
+that turns each layer's gradient norm into a spectral-energy threshold and
+truncates the adapter by SVD to a matched parameter budget. Phase~1 tests
+whether the gradient term actually helps. On DeBERTa-v3-base and
+DeBERTa-v3-large with the GLUE RTE and MRPC tasks, GARS was compared with
+spectrum-only rules, a depth-only control, shuffled gradient scores, an
+activation-guided variant and small adapters trained from scratch, over three
+seeds, with McNemar tests and paired bootstrap intervals. Pruning worked very
+well: a rank-32 adapter kept RTE accuracy within 0.5 points at 10\% of its
+factor parameters and beat a same-size rank-8 adapter by 6.4 points
+($p = 0.017$). The gradient term did not help. No GARS comparison was
+significant, the depth-only control matched GARS on all but three of 831
+predictions, and a layer-ablation study showed that only the final block
+mattered, which every signal found and none could go beyond. Phase~2 will look
+for settings where importance is spread across layers and add AdaLoRA, DyLoRA
+and calibration metrics.
+\end{doublespacing}

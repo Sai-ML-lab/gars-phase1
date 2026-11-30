@@ -1,0 +1,95 @@
+\chapter{Problem Definition}
+\label{chap:problem}
+
+\section{Setting}
+
+Consider a pretrained Transformer with $L$ blocks, fine-tuned on a
+classification task with LoRA. In each block $l$ a set $\mathcal{M}(l)$ of
+projection matrices is adapted; in this project these are the query and value
+projections of self-attention, so $|\mathcal{M}(l)| = 2$. Every adapted module
+$(l,m)$ carries factors $B_{l,m} \in \mathbb{R}^{d_\mathrm{out}\times r_0}$ and
+$A_{l,m} \in \mathbb{R}^{r_0\times d_\mathrm{in}}$ with a common initial rank
+$r_0$. After training we call this adapter the \emph{parent}.
+
+A rank allocation $\mathbf{k} = \{k_{l,m}\}$ assigns each module a new rank
+$k_{l,m} \le r_0$. Storing the truncated factors costs
+\begin{equation}
+  P(\mathbf{k}) = \sum_{l=1}^{L} \sum_{m \in \mathcal{M}(l)}
+  k_{l,m}\,\bigl(d_{\mathrm{in},l,m} + d_{\mathrm{out},l,m}\bigr)
+  \label{eq:budget}
+\end{equation}
+parameters. This is the physical size of the adapter factors, and it is the
+quantity that the budget constraint fixes. Classifier-head parameters are the
+same for all allocations and are reported separately.
+
+\section{Problem statement}
+
+Given a trained parent adapter and a target fraction $\rho \in (0,1)$, find an
+allocation $\mathbf{k}$ with $P(\mathbf{k}) \approx \rho\, P(r_0)$ that keeps the
+pruned model's validation performance as close as possible to the parent's. An
+allocation rule is a procedure that maps information about the parent (its
+singular spectra, and possibly a per-layer importance score) to such a
+$\mathbf{k}$. GARS is one rule; it uses gradient norms recorded during training
+as the importance score. The question this project asks is narrower than
+``which rule is best''. It asks whether the gradient information in GARS
+improves allocation beyond what rules without it achieve, and whether the
+gradient is a reliable measure of how much each layer matters.
+
+\section{Research questions}
+
+The Phase~1 work is organised around four questions.
+
+\paragraph{RQ1 (compression).} How far can a trained LoRA adapter be reduced
+after training, measured in physical factor parameters, before validation
+accuracy and loss degrade, and is pruning a large adapter better than training
+a small adapter of the same size from the start?
+
+\paragraph{RQ2 (value of the gradient).} At matched physical budgets, does GARS
+produce better accuracy, macro-F1 or loss than allocation rules that use only
+the singular spectrum, than a control that uses only layer depth, and than a
+variant that uses activation norms? Does any advantage hold across seeds,
+budgets, model sizes and tasks?
+
+\paragraph{RQ3 (reliability of the signal).} How well do the gradient norm,
+activation norms and spectral measures predict the true importance of each
+layer, measured by the rise in validation loss when that layer's adapter is
+removed? Are these signals stable across seeds, and how much of what they
+contain is explained by depth alone?
+
+\paragraph{RQ4 (deployment).} Do the parameter savings translate into smaller
+adapter files and lower inference latency, in both merged and unmerged
+deployment?
+
+\section{Hypotheses}
+
+Before the experiments the working hypothesis was that GARS would beat the
+spectrum-only rules at matched budgets because the gradient identifies layers
+that are still learning. The null hypothesis for RQ2 is that GARS and each
+comparator make the same errors, tested by McNemar's test on the paired
+predictions. For RQ3 the null is that a signal's rank correlation with the
+ablation reference is zero. These are tested at the 5\% level after Holm
+correction, with paired bootstrap intervals reported for effect sizes.
+
+\section{Scope and assumptions}
+
+Phase~1 is limited to encoder models of the DeBERTa-v3 family
+\citep{he2023debertav3} and to two sentence-pair tasks from GLUE, RTE and MRPC
+\citep{wang2019glue}. Pruning is post-hoc: the parent is trained once per seed
+with a fixed rank of 32, and every rule prunes the same parent. This isolates
+the allocation rule from training noise. In-training pruning, larger decoder
+models and the MedQuAD and CUAD domains from the proposal are deferred to
+Phase~2. Results are reported on the official GLUE validation splits because
+the test labels are hidden; no hyperparameter was tuned on these splits, and
+the $\beta$ sweep in Section~\ref{sec:res-beta} is reported as a sensitivity
+analysis, not as a tuning step.
+
+\section{End use}
+
+The intended user is a team that serves many task-specific adapters on one base
+model, for example one adapter per customer or per document type. In that
+setting the adapters are stored, loaded and swapped often, and their size
+matters for memory and storage more than for compute. A rule that cuts adapter
+size by an order of magnitude after training, with no retraining and no loss of
+accuracy, is useful even if it does not change latency. This is why the report
+measures physical parameters and file size alongside accuracy, and why it
+measures latency separately for merged and unmerged deployment.

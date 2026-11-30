@@ -1,0 +1,35 @@
+\chapter{Reproducibility}
+\label{app:repro}
+
+All code, configuration files and summary results are in the project
+repository. The main entry points are listed in Table~\ref{tab:scripts}. Each
+script writes JSON with the seed, configuration, package versions and pinned
+model revision, so every number in Chapter~\ref{chap:results} can be traced to
+a file.
+
+\begin{table}[htbp]
+\centering
+\caption[Scripts used to produce the Phase 1 results]{Scripts used to produce the Phase~1 results.}
+\label{tab:scripts}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+Script & Purpose \\
+\midrule
+\path{experiments/train_parent_rte.py} & Train a parent adapter and record block gradients \\
+\path{scripts/run_pruning_comparison.py} & Prune, export, reload and evaluate one seed under all rules \\
+\path{scripts/run_gars_beta_sweep.py} & $\beta$ sensitivity sweep \\
+\path{scripts/run_gars_gradient_permutation.py} & Cyclic-shift control \\
+\path{scripts/benchmark_gars_inference.py} & Latency benchmark \\
+\path{scripts/run_budget_sweep.py} & V2 sweep over five budgets \\
+\path{scripts/analyze_signal_reliability.py} & Layer ablation and signal correlations \\
+\path{scripts/analyze_paired_statistics.py} & McNemar tests and paired bootstrap \\
+\path{scripts/eda_glue.py} & Exploratory data analysis \\
+\path{scripts/make_v2_figures.py}, \path{make_report_figures.py} & Figures in this report \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pinned model revisions are \texttt{8ccc9b6f} for DeBERTa-v3-base and
+\texttt{8869586e} for DeBERTa-v3-large. The test suite runs with
+\texttt{python -m pytest -q}.

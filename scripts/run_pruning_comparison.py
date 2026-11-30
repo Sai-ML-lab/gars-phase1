@@ -1,10 +1,16 @@
 """Build and evaluate post-hoc physical LoRA rank-pruned adapters.
 
-For one trained seed, this script creates three PEFT-compatible exports:
-uniform local squared-energy, global singular-value cutoff, and GARS. It keeps
-the original LoRA scaling multiplier constant through per-module alpha_pattern.
-Each export is reloaded on a fresh FP32 base model and evaluated on the same
-configured GLUE validation split as the parent run.
+For one trained seed, this script creates PEFT-compatible exports for the
+requested policies. By default these are the three V1 policies: uniform local
+squared-energy, global singular-value cutoff, and GARS. Two optional controls
+use the same GARS threshold mapper with a different layer score:
+``depth_monotone_gars`` (observed gradient scores reassigned to be monotone in
+depth) and ``activation_gars`` (layer activation scores from
+``scripts/analyze_signal_reliability.py``). It keeps the original LoRA scaling
+multiplier constant through per-module alpha_pattern. Each export is reloaded
+on a fresh FP32 base model and evaluated on the same configured GLUE
+validation split as the parent run; per-example predictions are saved for the
+paired statistics in ``scripts/analyze_paired_statistics.py``.
 """
 from __future__ import annotations
 
@@ -16,13 +22,11 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-import numpy as np
 import torch
 import transformers
 from datasets import load_dataset
 from peft import PeftModel
 from safetensors.torch import load_file, save_file
-from sklearn.metrics import accuracy_score, f1_score
 from torch.utils.data import DataLoader
 from transformers import (
     AutoModelForSequenceClassification,
@@ -30,8 +34,13 @@ from transformers import (
     DataCollatorWithPadding,
 )
 
+from gars.evaluation import evaluate_sequence_classifier
 from gars.export import alpha_for_preserved_scaling, peft_module_pattern_key
-from gars.importance import cyclically_shift_importance, transformer_layer_index
+from gars.importance import (
+    cyclically_shift_importance,
+    depth_monotone_importance,
+    transformer_layer_index,
+)
 from gars.policy import (
     AdapterSpectrum,
     BudgetCalibration,
@@ -54,6 +63,10 @@ _FACTOR_PATTERN = re.compile(
     r"^(?P<module>.+)\.lora_(?P<factor>[AB])(?:\.[^.]+)?\.weight$"
 )
 _SAVED_MODEL_PREFIX = "base_model.model."
+
+V1_METHODS = ("uniform_local_energy", "global_singular_value", "gars")
+GARS_FAMILY = ("gars", "depth_monotone_gars", "activation_gars")
+ALL_METHODS = (*V1_METHODS, "depth_monotone_gars", "activation_gars")
 
 
 def _model_load_dtype_kwargs() -> dict[str, torch.dtype]:
@@ -200,74 +213,79 @@ def _load_validation(
     )
 
 
-def _evaluate(
-    model: torch.nn.Module,
-    loader: DataLoader,
-    device: torch.device,
-) -> dict[str, float | int]:
-    model.eval()
-    batch_losses: list[float] = []
-    predictions: list[int] = []
-    references: list[int] = []
-    with torch.no_grad():
-        for batch in loader:
-            labels = batch["labels"].to(device)
-            inputs = {
-                key: value.to(device)
-                for key, value in batch.items()
-                if key != "labels"
-            }
-            outputs = model(**inputs, labels=labels)
-            if not bool(torch.isfinite(outputs.logits).all().item()):
-                raise RuntimeError("Non-finite validation logits in pruned adapter.")
-            if not bool(torch.isfinite(outputs.loss).all().item()):
-                raise RuntimeError("Non-finite validation loss in pruned adapter.")
-            batch_losses.append(float(outputs.loss.detach().float().cpu().item()))
-            predictions.extend(outputs.logits.argmax(dim=-1).cpu().tolist())
-            references.extend(labels.cpu().tolist())
-    if not references:
-        raise RuntimeError("Validation loader produced no examples.")
-    return {
-        "loss": float(np.mean(batch_losses)),
-        "accuracy": float(accuracy_score(references, predictions)),
-        "macro_f1": float(f1_score(references, predictions, average="macro")),
-        "num_examples": len(references),
-    }
-
-
 def _make_policy_allocations(
     spectra: list[AdapterSpectrum],
-    importance: dict[int, float],
+    importance_by_method: dict[str, dict[int, float]],
     target_parameters: int,
     gars_cfg: dict[str, Any],
+    methods: list[str],
 ) -> dict[str, BudgetCalibration]:
     min_rank = int(gars_cfg["min_rank"])
     tau_min = float(gars_cfg["tau_min"])
     tau_max = float(gars_cfg["tau_max"])
     beta = float(gars_cfg["beta"])
-    return {
-        "uniform_local_energy": calibrate_uniform_energy_budget(
-            spectra,
-            target_parameters=target_parameters,
-            min_rank=min_rank,
-            tau_min=tau_min,
-            tau_max=tau_max,
-        ),
-        "global_singular_value": calibrate_global_singular_value_budget(
-            spectra,
-            target_parameters=target_parameters,
-            min_rank=min_rank,
-        ),
-        "gars": calibrate_gars_budget(
-            spectra,
-            importance_by_layer=importance,
-            target_parameters=target_parameters,
-            beta=beta,
-            min_rank=min_rank,
-            tau_min=tau_min,
-            tau_max=tau_max,
-        ),
-    }
+    allocations: dict[str, BudgetCalibration] = {}
+    for method in methods:
+        if method == "uniform_local_energy":
+            allocations[method] = calibrate_uniform_energy_budget(
+                spectra,
+                target_parameters=target_parameters,
+                min_rank=min_rank,
+                tau_min=tau_min,
+                tau_max=tau_max,
+            )
+        elif method == "global_singular_value":
+            allocations[method] = calibrate_global_singular_value_budget(
+                spectra,
+                target_parameters=target_parameters,
+                min_rank=min_rank,
+            )
+        elif method in GARS_FAMILY:
+            allocations[method] = calibrate_gars_budget(
+                spectra,
+                importance_by_layer=importance_by_method[method],
+                target_parameters=target_parameters,
+                beta=beta,
+                min_rank=min_rank,
+                tau_min=tau_min,
+                tau_max=tau_max,
+            )
+        else:
+            raise ValueError(f"Unknown method {method!r}.")
+    return allocations
+
+
+def _check_budget_match(
+    allocations: dict[str, BudgetCalibration],
+    max_relative_error: float,
+) -> dict[str, dict[str, Any]]:
+    """Refuse to compare policies whose realized budgets are not matched."""
+    report: dict[str, dict[str, Any]] = {}
+    problems: list[str] = []
+    for method, allocation in allocations.items():
+        report[method] = {
+            "achieved_parameters": allocation.achieved_parameters,
+            "target_parameters": allocation.target_parameters,
+            "relative_error": allocation.relative_error,
+            "target_in_reachable_range": allocation.target_in_reachable_range,
+            "reachable_range": [allocation.minimum_parameters, allocation.maximum_parameters],
+        }
+        if not allocation.target_in_reachable_range:
+            problems.append(
+                f"{method}: target {allocation.target_parameters} outside reachable range "
+                f"[{allocation.minimum_parameters}, {allocation.maximum_parameters}]"
+            )
+        elif allocation.relative_error > max_relative_error:
+            problems.append(
+                f"{method}: realized {allocation.achieved_parameters} differs from target "
+                f"{allocation.target_parameters} by {allocation.relative_error:.3%}"
+            )
+    if problems:
+        raise RuntimeError(
+            "Policies are not budget-matched; widen tau bounds (--tau-min/--tau-max) "
+            "or change the target fraction. " + "; ".join(problems)
+        )
+    return report
 
 
 def _make_truncated_pair(
@@ -360,7 +378,7 @@ def _build_variant(
             use_rslora=use_rslora,
         )
 
-        if method == "gars":
+        if method in GARS_FAMILY:
             threshold = allocation.thresholds_by_layer[spec.layer_id]
         elif method == "uniform_local_energy":
             threshold = allocation.threshold_parameter
@@ -421,7 +439,7 @@ def _build_variant(
             f"allocation={allocation.achieved_parameters}."
         )
 
-    if method == "gars":
+    if method in GARS_FAMILY:
         thresholds_by_layer = {
             str(layer_id): float(value)
             for layer_id, value in allocation.thresholds_by_layer.items()
@@ -525,6 +543,76 @@ def _check_loaded_ranks_and_scaling(
             )
 
 
+def _write_predictions(
+    path: Path,
+    seed: int,
+    method: str,
+    records: dict[str, list[Any]],
+) -> None:
+    payload = {
+        "seed": seed,
+        "method": method,
+        "note": "Example i is validation row i in dataset order (loader not shuffled).",
+        **records,
+    }
+    path.write_text(json.dumps(payload) + "\n", encoding="utf-8")
+
+
+def _evaluate_parent(
+    config: dict[str, Any],
+    model_revision: str,
+    parent_adapter_dir: Path,
+    spectra: list[AdapterSpectrum],
+    parent_rank: int,
+    expected_scaling: float,
+    validation_loader: DataLoader,
+    device: torch.device,
+    output_dir: Path,
+    seed: int,
+    parent_validation: dict[str, Any],
+) -> dict[str, Any]:
+    """Reload the unpruned parent and save its per-example predictions."""
+    output_dir.mkdir(parents=True, exist_ok=False)
+    base_model = AutoModelForSequenceClassification.from_pretrained(
+        config["model"]["id"],
+        revision=model_revision,
+        num_labels=int(config["model"].get("num_labels", 2)),
+        **_model_load_dtype_kwargs(),
+    )
+    base_model.config.problem_type = "single_label_classification"
+    model = PeftModel.from_pretrained(base_model, parent_adapter_dir, is_trainable=False)
+    model.to(device)
+    model.eval()
+    _check_loaded_ranks_and_scaling(
+        model,
+        expected_ranks={
+            spec.module_name.removeprefix(_SAVED_MODEL_PREFIX): parent_rank for spec in spectra
+        },
+        expected_scaling=expected_scaling,
+    )
+    validation, records = evaluate_sequence_classifier(model, validation_loader, device)
+    _write_predictions(output_dir / "predictions.json", seed, "parent", records)
+    accuracy_gap = abs(float(validation["accuracy"]) - float(parent_validation["accuracy"]))
+    summary = {
+        "validation": validation,
+        "recorded_parent_validation": parent_validation,
+        "matches_recorded_parent_accuracy": accuracy_gap < 1e-9,
+        "reload_validation": "passed",
+    }
+    (output_dir / "parent_evaluation.json").write_text(
+        json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    print(
+        f"parent: accuracy={validation['accuracy']:.5f}, loss={validation['loss']:.5f}, "
+        f"matches recorded accuracy={summary['matches_recorded_parent_accuracy']}",
+        flush=True,
+    )
+    del model, base_model
+    if device.type == "mps":
+        torch.mps.empty_cache()
+    return summary
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -556,9 +644,58 @@ def main() -> None:
     parser.add_argument(
         "--methods",
         nargs="+",
-        choices=["uniform_local_energy", "global_singular_value", "gars"],
+        choices=list(ALL_METHODS),
         default=None,
-        help="Optional subset of policies to export; default runs all three.",
+        help="Policies to export; default runs the three V1 policies.",
+    )
+    parser.add_argument(
+        "--target-fraction",
+        type=float,
+        default=None,
+        help="Override the config's target_parameter_fraction (fraction of parent A/B kept).",
+    )
+    parser.add_argument(
+        "--tau-min",
+        type=float,
+        default=None,
+        help="Override the energy-threshold lower bound (uniform and GARS-family policies).",
+    )
+    parser.add_argument(
+        "--tau-max",
+        type=float,
+        default=None,
+        help="Override the energy-threshold upper bound (uniform and GARS-family policies).",
+    )
+    parser.add_argument(
+        "--activation-importance",
+        type=Path,
+        default=None,
+        help=(
+            "activation_importance.json for this seed, written by "
+            "scripts/analyze_signal_reliability.py; required for activation_gars."
+        ),
+    )
+    parser.add_argument(
+        "--activation-signal",
+        choices=["lora_output", "input"],
+        default="lora_output",
+        help="Which activation layer score drives activation_gars.",
+    )
+    parser.add_argument(
+        "--evaluate-parent",
+        action="store_true",
+        help="Also reload and evaluate the unpruned parent, saving its per-example predictions.",
+    )
+    parser.add_argument(
+        "--max-budget-relative-error",
+        type=float,
+        default=0.02,
+        help="Fail if any policy's realized budget differs from the target by more than this.",
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Only compute and print allocations and budgets; load no model.",
     )
     parser.add_argument("--overwrite", action="store_true")
     parser.add_argument(
@@ -689,19 +826,72 @@ def main() -> None:
             f"metadata={metadata['lora_A_B_factor_parameter_count']}."
         )
 
-    target_fraction = float(config["gars"]["target_parameter_fraction"])
+    gars_cfg = dict(config["gars"])
+    if args.tau_min is not None:
+        gars_cfg["tau_min"] = float(args.tau_min)
+    if args.tau_max is not None:
+        gars_cfg["tau_max"] = float(args.tau_max)
+    target_fraction = (
+        float(args.target_fraction)
+        if args.target_fraction is not None
+        else float(config["gars"]["target_parameter_fraction"])
+    )
+    if not 0.0 < target_fraction < 1.0:
+        raise ValueError("The target parameter fraction must be in (0, 1).")
     target_parameters = round(parent_factor_parameters * target_fraction)
+
+    methods = list(args.methods) if args.methods is not None else list(V1_METHODS)
+    importance_by_method: dict[str, dict[int, float]] = {"gars": importance}
+    control_metadata: dict[str, Any] = {}
+    if "depth_monotone_gars" in methods:
+        depth_scores, direction = depth_monotone_importance(importance)
+        importance_by_method["depth_monotone_gars"] = depth_scores
+        control_metadata["depth_monotone_gars"] = {
+            "direction": direction,
+            "source": "observed gradient scores reassigned monotonically by layer index",
+        }
+    if "activation_gars" in methods:
+        if args.activation_importance is None:
+            raise ValueError("activation_gars requires --activation-importance.")
+        activation_data = _load_json(args.activation_importance)
+        if int(activation_data.get("seed", -1)) != args.seed:
+            raise RuntimeError("Activation importance file is for a different seed.")
+        key = f"{args.activation_signal}_by_layer"
+        activation_scores = {
+            int(layer): float(value) for layer, value in activation_data[key].items()
+        }
+        if set(activation_scores) != set(importance):
+            raise RuntimeError("Activation layers do not match the adapted layers.")
+        importance_by_method["activation_gars"] = activation_scores
+        control_metadata["activation_gars"] = {
+            "signal": args.activation_signal,
+            "source_file": str(args.activation_importance),
+            "capture_split": activation_data.get("capture_split"),
+        }
+
     allocations = _make_policy_allocations(
         spectra,
-        importance,
+        importance_by_method,
         target_parameters,
-        config["gars"],
+        gars_cfg,
+        methods,
     )
-    if args.methods is not None:
-        allocations = {
-            method: allocations[method]
-            for method in args.methods
-        }
+    budget_report = _check_budget_match(allocations, args.max_budget_relative_error)
+    print(
+        f"Seed {args.seed}: target fraction {target_fraction:.4f}, "
+        f"target {target_parameters}/{parent_factor_parameters} A/B parameters, "
+        f"tau bounds [{gars_cfg['tau_min']}, {gars_cfg['tau_max']}]",
+        flush=True,
+    )
+    for method, entry in budget_report.items():
+        print(
+            f"  {method}: achieved {entry['achieved_parameters']} "
+            f"(error {entry['relative_error']:.3%})",
+            flush=True,
+        )
+    if args.dry_run:
+        return
+
     output_seed_dir = args.output_root / f"seed_{args.seed}"
     if output_seed_dir.exists() and any(output_seed_dir.iterdir()) and not args.overwrite:
         raise FileExistsError(
@@ -750,7 +940,7 @@ def main() -> None:
             parent_factor_parameters=parent_factor_parameters,
             target_parameters=target_parameters,
             target_fraction=target_fraction,
-            importance=importance,
+            importance=importance_by_method.get(method, importance),
         )
 
         base_model = AutoModelForSequenceClassification.from_pretrained(
@@ -784,13 +974,16 @@ def main() -> None:
             expected_ranks=expected_ranks,
             expected_scaling=original_scaling,
         )
-        validation = _evaluate(model, validation_loader, device)
+        validation, records = evaluate_sequence_classifier(model, validation_loader, device)
+        _write_predictions(method_dir / "predictions.json", args.seed, method, records)
         parent_validation = metadata["final_validation"]
         differences = {
             key: float(validation[key]) - float(parent_validation[key])
             for key in ("accuracy", "macro_f1", "loss")
         }
         report["importance_assignment"] = importance_assignment
+        report["control"] = control_metadata.get(method)
+        report["tau_bounds"] = [gars_cfg["tau_min"], gars_cfg["tau_max"]]
         report["validation"] = validation
         report["parent_validation"] = parent_validation
         report["validation_delta_vs_parent"] = differences
@@ -824,6 +1017,21 @@ def main() -> None:
         if device.type == "mps":
             torch.mps.empty_cache()
 
+    if args.evaluate_parent:
+        summaries["parent"] = _evaluate_parent(
+            config=config,
+            model_revision=model_revision,
+            parent_adapter_dir=parent_adapter_dir,
+            spectra=spectra,
+            parent_rank=parent_rank,
+            expected_scaling=original_scaling,
+            validation_loader=validation_loader,
+            device=device,
+            output_dir=output_seed_dir / "parent",
+            seed=args.seed,
+            parent_validation=metadata["final_validation"],
+        )
+
     comparison = {
         "seed": args.seed,
         "base_model": config["model"]["id"],
@@ -832,6 +1040,9 @@ def main() -> None:
         "target_parameter_fraction": target_fraction,
         "parent_lora_A_B_parameters": parent_factor_parameters,
         "target_parameters": target_parameters,
+        "tau_bounds": [gars_cfg["tau_min"], gars_cfg["tau_max"]],
+        "budget_check": budget_report,
+        "controls": control_metadata,
         "parent_validation": metadata["final_validation"],
         "importance_assignment": importance_assignment,
         "policies": summaries,

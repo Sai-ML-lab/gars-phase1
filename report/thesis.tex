@@ -1,0 +1,73 @@
+%% See 'tutorial.pdf'
+\documentclass
+    [mtech,
+     smplmath]
+    {iitmdissertation}
+
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{xurl}
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{pgfgantt}
+\usepackage[ruled, linesnumbered]{algorithm2e}
+\graphicspath{{figures/}{images/}}
+\makeatletter
+% Newer LaTeX kernels clash with microtype when \MakeUppercase is expanded
+% into the table of contents; keeping \textupper robust avoids the error.
+\DeclareRobustCommand\textupper[1]{\MakeUppercase{#1}}
+\makeatother
+
+\dissertationDepartment      {Department of Data Science and Artificial Intelligence}%{Department of Chemical Engineering}
+\dissertationAuthorName      {SaiKrishna Kowda}
+\dissertationRollNumber      {DA25M579}
+\dissertationDateOfBirth     {}
+\dissertationDegree          {Master Of Technology in Industrial Artificial Intelligence}
+\dissertationTitle           {Gradient-Aware Per-Layer Adaptive Rank Scheduling (GARS): When and How Gradient Dynamics Should Guide LoRA Pruning}
+\dissertationMonth           {December}
+\dissertationYear            {2026}
+\dissertationCertificateDate {December 2026}
+\dissertationType            {Project Report}
+\dissertationGuides          {Daria Glushkova}
+\dissertationCommitteeName   {Project Committee}
+\dissertationImage           {}
+
+\setupGlossaryAbbreviationsDefinitions
+\begin{document}
+  \prematter
+      %\input 0-prematter/pre-quote
+      %\input 0-prematter/pre-dedication
+      \printCertificate
+      %\input 0-prematter/pre-list-of-publications
+%%
+%%
+%%
+  \begin{FrontMatter}
+      % enable this if you have abbrevations in your report
+      \printGlossaryAndAbbreviations
+      % use this  if you have notations in your report
+      \printNotation
+  \end{FrontMatter}
+%%
+%%
+%%
+  \begin{MainMatter}
+      \input 2-mainmatter/chapters/chap-introduction
+      \input 2-mainmatter/chapters/chap-literature
+      \input 2-mainmatter/chapters/chap-problem
+      \input 2-mainmatter/chapters/chap-methodology
+      \input 2-mainmatter/chapters/chap-dataset
+      \input 2-mainmatter/chapters/chap-results
+      \input 2-mainmatter/chapters/chap-timeline
+
+      \appendix
+      \input 2-mainmatter/appendices/appn-reproducibility
+  \end{MainMatter}
+%%
+%%
+%%
+  \begin{BackMatter}
+      \printBibliographyReferences{references.bib}      
+  \end{BackMatter}
+\end{document}

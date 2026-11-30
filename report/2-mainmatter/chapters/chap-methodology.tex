@@ -1,0 +1,322 @@
+\chapter{Methodology}
+\label{chap:methodology}
+
+This chapter describes the full experimental pipeline. The overall workflow is
+shown in Figure~\ref{fig:workflow}. A LoRA parent adapter is trained once for
+each seed, and the gradient norm of every block is recorded over the last 50
+optimiser updates. The parent's factors are then decomposed, every allocation
+rule is calibrated to the same physical budget, each pruned adapter is exported
+in standard PEFT format, reloaded and checked, and finally all models are
+evaluated on the same validation examples so that their predictions can be
+compared pair by pair. The sections below follow the boxes in the figure from
+left to right and give the reason for each design choice.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=8mm and 7mm,
+  box/.style={draw, rounded corners=2pt, align=center,
+              font=\small\linespread{1.0}\selectfont,
+              minimum height=15mm, text width=31mm, fill=#1},
+  box/.default={white},
+  arr/.style={-{Stealth[length=2.2mm]}, thick}]
+  \node[box=blue!8] (data) {GLUE RTE, MRPC\\tokenise to\\256 tokens};
+  \node[box=blue!8, right=of data] (train) {Train rank-32\\LoRA parent\\(3 seeds)};
+  \node[box=blue!8, right=of train] (grad) {Record block\\gradient norms\\(last 50 steps)};
+  \node[box=orange!12, below=of grad] (svd) {QR-SVD of each\\$B A$ factor pair};
+  \node[box=orange!12, left=of svd] (rules) {Allocation rules\\GARS and controls};
+  \node[box=orange!12, left=of rules] (calib) {Calibrate each rule\\to budget $\rho P(r_0)$};
+  \node[box=green!10, below=of calib] (export) {Truncate and export\\PEFT rank/alpha\\patterns};
+  \node[box=green!10, right=of export] (check) {Reload on fresh base,\\check shapes\\and scaling};
+  \node[box=green!10, right=of check] (eval) {Evaluate; paired\\tests, ablation,\\latency};
+  \draw[arr] (data) -- (train);
+  \draw[arr] (train) -- (grad);
+  \draw[arr] (grad) -- (svd);
+  \draw[arr] (svd) -- (rules);
+  \draw[arr] (rules) -- (calib);
+  \draw[arr] (calib) -- (export);
+  \draw[arr] (export) -- (check);
+  \draw[arr] (check) -- (eval);
+\end{tikzpicture}
+\caption[Workflow of the Phase 1 study]{Workflow of the Phase~1 study. Blue boxes run once per seed during
+training, orange boxes are the post-hoc allocation stage that every rule shares,
+and green boxes are export, validation and evaluation.}
+\label{fig:workflow}
+\end{figure}
+
+\section{Base models and adapter configuration}
+
+The main model is DeBERTa-v3-base \citep{he2023debertav3}, a 12-block encoder
+with hidden size 768 and about 184 million parameters. It was chosen because it
+is the model used in the AdaLoRA and Act-LoRA papers
+\citep{zhang2023adalora, dawadikar2026actlora}, so our numbers can be read
+against theirs, and because it trains in minutes on a laptop GPU, which made
+three seeds and many pruning variants affordable. DeBERTa-v3-large, with 24
+blocks and hidden size 1024, was used to test whether the findings hold at a
+second scale. Both models were loaded at a pinned Hugging Face revision so that
+every reload used the same weights.
+
+LoRA was applied to the query and value projections of every self-attention
+block, following the original LoRA paper \citep{hu2022lora}. This gives 24
+adapted modules for the base model and 48 for the large model. The initial rank
+was $r_0 = 32$ with $\alpha = 64$ and dropout 0.05. A rank of 32 is higher than
+LoRA usually needs on GLUE; it was chosen on purpose so that the parent has
+spare capacity and the pruning rules have something to remove. The classifier
+head and pooler were trained in full and kept unchanged by every pruning rule.
+For the base model the parent adapter holds 1{,}179{,}648 LoRA factor
+parameters, and 1{,}771{,}778 trainable parameters in total once the head is
+included.
+
+\section{Parent training}
+
+Each parent was trained for three epochs with AdamW \citep{loshchilov2019adamw},
+learning rate $2\times10^{-4}$, weight decay 0.01, a linear schedule with 10\%
+warm-up, gradient clipping at 1.0 and an effective batch size of 16 (per-device
+batch 8 with two accumulation steps for the base model, and 4 with four steps
+for the large model). These settings follow common LoRA practice on GLUE and
+were fixed before any pruning experiment; they were not tuned on the validation
+set. Three seeds (42, 123 and 999) were used for every experiment, because
+fine-tuning on RTE and MRPC is known to vary strongly with the seed
+\citep{dodge2020finetuning, mosbach2021stability}.
+
+\section{Gradient importance}
+
+The importance of block $l$ at optimiser step $t$ is the joint Frobenius norm of
+all LoRA factor gradients in that block,
+\begin{equation}
+  g_l^{(t)} = \Bigl( \sum_{m \in \mathcal{M}(l)}
+  \bigl\| \nabla A_{l,m}^{(t)} \bigr\|_F^2 +
+  \bigl\| \nabla B_{l,m}^{(t)} \bigr\|_F^2 \Bigr)^{1/2}.
+  \label{eq:grad-norm}
+\end{equation}
+It is captured after gradient accumulation and before the optimiser step, so it
+is exactly the gradient that the update uses. A single step is noisy, so GARS
+uses the mean over the final $T = 50$ updates,
+$g_l = \frac{1}{T}\sum_{t} g_l^{(t)}$. The final window was chosen because the
+pruning happens after training and the signal should describe the adapter as it
+ends up, not as it started. All 50 step-level values are also stored, which
+allows the stability of the ranking over time to be measured.
+
+\section{Spectral decomposition of the adapters}
+
+Pruning works on the singular values of each update $\Delta W = BA$. Forming
+$\Delta W$ explicitly would create a $768\times768$ matrix per module for the
+base model, and much larger ones for bigger models. Because $B$ and $A$ are
+thin, a reduced QR factorisation gives the same singular values far more
+cheaply \citep{halko2011randomized}. With $B = Q_B R_B$ and $A^\top = Q_A R_A$,
+\begin{equation}
+  BA = Q_B \bigl(R_B R_A^\top\bigr) Q_A^\top,
+  \qquad R_B R_A^\top = U_R \Sigma V_R^\top,
+\end{equation}
+so only an $r_0 \times r_0$ SVD is needed. Truncating to rank $k$ gives new
+factors
+\begin{equation}
+  B' = Q_B U_R[:, {:}k]\, \Sigma_k^{1/2},
+  \qquad
+  A' = \Sigma_k^{1/2}\, V_R^\top[{:}k, :]\, Q_A^\top,
+  \label{eq:truncate}
+\end{equation}
+which have physical shapes $d_\mathrm{out}\times k$ and $k\times d_\mathrm{in}$.
+By the Eckart--Young theorem this is the best rank-$k$ approximation of
+$\Delta W$ in Frobenius norm \citep{eckart1936approximation}. The unit tests
+check that the full-rank reconstruction matches $BA$ and that the rank-$k$
+result matches a dense truncated SVD on small matrices.
+
+\section{The GARS allocation rule}
+
+For module $(l,m)$ with singular values $\sigma_1 \ge \dots \ge \sigma_{r_0}$,
+the retained squared energy at rank $k$ is
+\begin{equation}
+  E_{l,m}(k) = \frac{\sum_{i=1}^{k} \sigma_i^2}{\sum_{i=1}^{r_0} \sigma_i^2},
+  \label{eq:energy}
+\end{equation}
+which equals the fraction of $\|\Delta W\|_F^2$ that the truncated update keeps.
+GARS gives each block its own threshold,
+\begin{equation}
+  \tau_l = \operatorname{clamp}\!\Bigl(\tau_\mathrm{base}
+  \bigl(g_l / \bar{g}\bigr)^{\beta},\; \tau_\mathrm{min},\; \tau_\mathrm{max}\Bigr),
+  \qquad \bar g = \frac{1}{L}\sum_{l} g_l,
+  \label{eq:gars-threshold}
+\end{equation}
+and each module in the block keeps the smallest rank that meets it,
+$k_{l,m} = \max\bigl(r_\mathrm{min},\, \min\{k : E_{l,m}(k) \ge \tau_l\}\bigr)$,
+with a floor $r_\mathrm{min} = 2$. A block with a gradient above the mean gets a
+higher threshold and therefore keeps more rank. The exponent $\beta$ controls
+how strongly the gradient moves the threshold; $\beta = 0$ gives every block the
+same threshold. The frozen setting is $\beta = 0.5$, $\tau_\mathrm{min}=0.80$ and
+$\tau_\mathrm{max}=0.99$. In the budget sweep the lower clamp was relaxed to
+0.30 so that small budgets could be reached.
+
+Squared energy was chosen over the sum of singular values because it has a
+direct meaning: it is the share of the update's Frobenius norm that survives.
+The clamp keeps thresholds in a range where no module is cut to nothing and no
+module is forced to keep its full rank. The floor stops a module from being cut to rank 0 or 1
+at small budgets, where a single remaining direction would make the module's
+update fragile.
+
+\subsection{Budget calibration}
+
+The rules would not be comparable if they produced adapters of different sizes.
+Each rule has one free parameter: $\tau_\mathrm{base}$ for GARS, the shared
+threshold for uniform energy, and the cutoff for the global rule. This
+parameter is found by bisection (64 steps) so that $P(\mathbf{k})$ in
+Equation~\eqref{eq:budget} is as close as possible to $\rho P(r_0)$. Because
+ranks are integers the target is not always reachable exactly. The achieved
+count is recorded, and in the V2 runs the script stops with an error if any
+rule lands more than 2\% away from the target. In practice all rules reached the
+same count to the parameter at every budget (Table~\ref{tab:budget-sweep}).
+
+Algorithm~\ref{alg:gars} summarises the procedure.
+
+\begin{algorithm}[htbp]
+\caption{Post-hoc GARS pruning to a matched physical budget}
+\label{alg:gars}
+\KwIn{parent factors $\{A_{l,m}, B_{l,m}\}$, block gradients $\{g_l\}$, target fraction $\rho$, $\beta$, $\tau_\mathrm{min}$, $\tau_\mathrm{max}$, $r_\mathrm{min}$}
+\KwOut{truncated factors $\{A'_{l,m}, B'_{l,m}\}$ and ranks $\{k_{l,m}\}$}
+\ForEach{module $(l,m)$}{
+  compute singular values and vectors of $B_{l,m}A_{l,m}$ by reduced QR and an $r_0\times r_0$ SVD\;
+}
+$P^\star \leftarrow \rho \sum_{l,m} r_0 (d_\mathrm{in} + d_\mathrm{out})$\;
+\Repeat{64 bisection steps are done}{
+  pick $\tau_\mathrm{base}$ at the midpoint of the current bracket\;
+  set $\tau_l$ by Equation~\eqref{eq:gars-threshold} and $k_{l,m}$ by the energy rule with floor $r_\mathrm{min}$\;
+  move the bracket according to whether $P(\mathbf{k}) < P^\star$\;
+}
+keep the $\tau_\mathrm{base}$ whose $P(\mathbf{k})$ is closest to $P^\star$\;
+truncate every module with Equation~\eqref{eq:truncate}\;
+set $\alpha_{l,m} \leftarrow \alpha\, k_{l,m}/r_0$ so that the LoRA scale $\alpha/r$ is unchanged\;
+\end{algorithm}
+
+\section{Export and reload checks}
+
+A pruned adapter is only useful if it loads in standard tooling. The exporter
+writes the truncated factors with PEFT's per-module \texttt{rank\_pattern} and
+\texttt{alpha\_pattern} \citep{mangrulkar2022peft}. Since PEFT scales the update by
+$\alpha/r$, lowering $r$ without changing $\alpha$ would silently scale the
+update up. The exporter therefore sets $\alpha_{l,m} = \alpha\,k_{l,m}/r_0$,
+which keeps the scale at its parent value. Each export is then reloaded on a
+fresh copy of the base model, and the script checks the instantiated shape of
+every factor and the runtime scale of every module before computing any metric.
+Every export reported in this document passed these checks.
+
+\section{Baselines and controls}
+
+Every rule prunes the same parent and is held to the same budget, so any
+difference between them comes from where the rank is placed.
+
+\paragraph{Unpruned parent.} The rank-32 adapter itself, the upper reference
+for accuracy.
+
+\paragraph{Uniform local energy.} One threshold $\tau$ for every module,
+calibrated to the budget. This is GARS with $\beta = 0$, and it isolates the
+effect of the gradient term exactly.
+
+\paragraph{Global singular value.} One absolute cutoff on $\sigma$ across all
+modules, as in PARA \citep{kumaravelu2026para}. Modules with large singular
+values keep more rank. This uses the spectrum alone and needs no gradient.
+
+\paragraph{Depth-only control.} The observed gradient scores are reassigned to
+blocks so that they rise (or fall) monotonically with depth, following the sign
+of their correlation with the block index. The set of values and its mean are
+unchanged, so the thresholds have the same spread as in GARS, but all
+block-specific detail is gone. If GARS does no better than this control, the
+gradient is doing no more than tracking depth.
+
+\paragraph{Cyclic-shift control.} In V1 the scores were rotated across blocks by
+each of the 11 non-trivial cyclic shifts. Each rotation keeps the exact set of
+values but assigns them to the wrong blocks.
+
+\paragraph{Activation-guided GARS.} The same rule as GARS, but with $g_l$
+replaced by the root-mean-square norm of the LoRA branch output in block $l$,
+measured over the non-padding tokens of the training split. Using training
+data keeps the signal free of the validation labels that are later used for
+evaluation. This tests the
+suggestion of \citet{dawadikar2026actlora} that activation norms are a better
+signal.
+
+\paragraph{Small LoRA from scratch.} Adapters of rank 19 and rank 8, trained
+directly with the same recipe and $\alpha = 2r$. Their factor counts
+(700{,}416 and 294{,}912) match the 60\% and 25\% budgets, so they answer
+whether training large and pruning is better than training small.
+
+\section{Ablation-based reference for layer importance}
+
+To judge any importance signal one needs to know the true importance of each
+block. Following the head-ablation method of \citet{michel2019sixteen}, the
+LoRA update of block $l$ is switched off by setting its scale to zero, the
+validation loss is measured, and the scale is restored. The rise in loss,
+$\Delta\mathcal{L}_l = \mathcal{L}_{\setminus l} - \mathcal{L}$, is the
+reference importance of the block. Each signal (gradient norm, LoRA output
+norm, input norm, spectral entropy, spectral flatness and plain depth) is then
+compared with $\Delta\mathcal{L}_l$ by Spearman rank correlation within each
+seed. Because many of these signals trend with depth, a partial Spearman
+correlation that removes the linear effect of the block index is also reported.
+
+The two spectral measures are the normalised entropy of the squared spectrum,
+\begin{equation}
+  H = -\frac{1}{\log r_0}\sum_{i} p_i \log p_i,
+  \qquad p_i = \frac{\sigma_i^2}{\sum_j \sigma_j^2},
+\end{equation}
+which is 0 when all energy sits in one direction and 1 when it is spread evenly
+\citep{roy2007effective}, and the spectral flatness, the ratio of the geometric
+to the arithmetic mean of the $\sigma_i^2$.
+
+\section{Evaluation metrics}
+
+Several metrics are reported because each answers a different question, and
+because the examiners asked for a broader comparison than accuracy alone.
+
+\paragraph{Accuracy} is the standard GLUE metric for RTE and MRPC
+\citep{wang2019glue}. On the RTE validation split one example is worth 0.36
+points, which sets the resolution of every accuracy difference.
+
+\paragraph{Macro-F1} averages the F1 score of the two classes. It matters for
+MRPC, where about two thirds of the pairs are paraphrases
+(Chapter~\ref{chap:dataset}) and accuracy alone would favour the majority class.
+
+\paragraph{Validation cross-entropy loss} is sensitive to changes in confidence
+that do not flip any prediction. Pruning often leaves every prediction intact
+while making the model slightly less certain, and loss is the metric that
+shows this.
+
+\paragraph{Physical factor parameters and file size.} The count from
+Equation~\eqref{eq:budget}, and the size in bytes of the saved
+\texttt{adapter\_model.safetensors}, which also includes the classifier head.
+
+\paragraph{Inference latency.} Median time per forward pass at batch sizes 1, 8
+and 32, measured separately for the unmerged adapter (LoRA branch computed at
+run time) and the merged model (update added into $W_0$), with ten warm-up
+passes and 30 timed passes per batch, on fixed validation batches.
+
+\paragraph{Allocation stability.} The Spearman correlation between the 24
+module ranks chosen for two different seeds, averaged over seed pairs. A rule
+whose allocation changes a lot from seed to seed is harder to trust.
+
+\section{Statistical analysis}
+
+All models are evaluated on the same validation examples, so comparisons are
+paired. For two classifiers the exact McNemar test uses only the examples on
+which exactly one of them is right \citep{mcnemar1947note}. With $n_{01}$ and
+$n_{10}$ such examples, the two-sided $p$-value comes from a binomial test of
+$n_{01}$ out of $n_{01}+n_{10}$ trials with probability one half. This test has
+good type~I error control for comparing classifiers on one test set
+\citep{dietterich1998approximate}. The test is run for each seed, and the $p$-values
+within each budget are adjusted with Holm's procedure \citep{holm1979simple}.
+
+For effect sizes, the per-example differences in correctness and in loss are
+resampled with a paired bootstrap \citep{efron1993bootstrap}: 10{,}000
+resamples, the same example indices for all seeds in a resample, and 95\%
+percentile intervals. Pooling over seeds this way keeps the pairing and gives
+intervals for the mean difference over $3 \times 277 = 831$ paired predictions on
+RTE. Correlations between signals are descriptive: with 12 blocks per seed and
+three seeds they do not support significance claims, and none are made.
+
+\section{Software and hardware}
+
+The code is written in Python with PyTorch \citep{paszke2019pytorch},
+Hugging Face Transformers \citep{wolf2020transformers}, PEFT and Datasets, with
+SciPy for the statistical tests. All experiments ran on an Apple M5~Max laptop
+using the Metal (MPS) backend in 32-bit floating point. The repository contains
+89 unit tests covering the SVD truncation, budget calibration, threshold rule,
+export patterns, statistics and reliability code, and an offline smoke test
+that runs the whole V2 pipeline on a tiny model.

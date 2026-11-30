@@ -166,6 +166,28 @@ def normalized_squared_spectral_entropy(
     return float(torch.clamp(normalized, min=0.0, max=1.0).item())
 
 
+def squared_spectral_flatness(
+    singular_values: torch.Tensor,
+    eps: float = 1e-12,
+) -> float:
+    """Spectral flatness of the squared singular values (Wiener entropy).
+
+    The ratio of the geometric mean to the arithmetic mean of sigma_i^2. It is
+    1 for a perfectly flat spectrum and approaches 0 as energy concentrates in
+    few directions. This is the flatness ratio named in the proposal; it is
+    reported alongside (not instead of) the normalized squared entropy.
+    """
+    values = _validate_singular_values(singular_values).to(device="cpu", dtype=torch.float64)
+    if values.numel() <= 1:
+        return 1.0
+    energy = values.square()
+    arithmetic = float(energy.mean().item())
+    if arithmetic <= eps:
+        return 0.0
+    geometric = float(torch.exp(torch.log(energy + eps).mean()).item())
+    return float(min(1.0, max(0.0, geometric / arithmetic)))
+
+
 def truncate_lora_factors(
     A: torch.Tensor,
     B: torch.Tensor,

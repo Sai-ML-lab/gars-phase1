@@ -1,0 +1,125 @@
+\chapter{Dataset Understanding}
+\label{chap:dataset}
+
+Phase~1 uses two sentence-pair classification tasks from the GLUE benchmark
+\citep{wang2019glue}: Recognising Textual Entailment (RTE) and the Microsoft
+Research Paraphrase Corpus (MRPC). Both are public and were loaded through the
+Hugging Face \texttt{datasets} library with the official GLUE splits. This
+chapter describes what each task asks, how the data were prepared, and what an
+exploratory analysis showed about them. The analysis was produced by
+\texttt{scripts/eda\_glue.py} in the project repository.
+
+\section{Why these two tasks}
+
+Both tasks are small, which is useful and awkward at the same time. They are
+useful because a rank-32 adapter on DeBERTa-v3-base trains in a few minutes, so
+three seeds, five budgets and six allocation rules could all be run on one
+laptop. They are awkward because small validation sets make differences between
+methods hard to see, which is why the study relies on paired tests rather than
+on raw means. RTE was chosen as the main task because it is part of the GLUE
+evaluation in both the LoRA and AdaLoRA papers
+\citep{hu2022lora, zhang2023adalora}, and because it is hard enough that a
+damaged adapter shows up in accuracy. MRPC was added as a second task with a different input
+style and an imbalanced label distribution, to see whether the RTE conclusions
+carry over.
+
+\section{Recognising Textual Entailment}
+
+RTE combines the data of several annual textual-entailment challenges, starting
+with \citet{dagan2006rte}. Each example is a premise, usually a sentence or a
+short paragraph from news or Wikipedia, and a shorter hypothesis. The label says
+whether a reader of the premise would conclude that the hypothesis is true
+(\emph{entailment}) or not (\emph{not entailment}). The task mixes lexical
+overlap, world knowledge and reasoning about numbers, dates and negation, and
+it is known as one of the hardest GLUE tasks for its size.
+
+\section{Microsoft Research Paraphrase Corpus}
+
+MRPC contains sentence pairs taken from online news, each labelled by human
+annotators as \emph{equivalent} if the two sentences mean the same thing and
+\emph{not equivalent} otherwise \citep{dolan2005mrpc}. The pairs were selected
+by a heuristic that favoured lexical overlap, so many negative pairs share most
+of their words and differ only in a detail such as a number or a name. Both
+sentences are single news sentences, which makes MRPC inputs shorter and more
+uniform than RTE inputs.
+
+\section{Preprocessing}
+
+Each pair was tokenised with the DeBERTa-v3 SentencePiece tokenizer as a single
+sequence of the form \texttt{[CLS] premise [SEP] hypothesis [SEP]}. Sequences
+longer than 256 tokens were truncated, and shorter ones were padded dynamically
+to the longest sequence in each batch. No other cleaning was applied. The text
+is already well formed, and normalising it further would change the task. The
+official validation split was used for all evaluation, since GLUE test labels
+are not public. The validation sets were never used to choose a training
+setting.
+
+\section{Exploratory analysis}
+
+Table~\ref{tab:eda} summarises the size, label balance and tokenised length of
+each split, and Figure~\ref{fig:eda} shows the same information graphically.
+
+\begin{table}[htbp]
+\centering
+\caption[Size, label balance and length of the GLUE splits]{Size, label balance and tokenised pair length (including special
+tokens, before truncation) of the GLUE splits used. Positive means entailment
+for RTE and equivalent for MRPC.}
+\label{tab:eda}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Task & Split & Examples & Positive (\%) & Median & 95th pct. & Max & Truncated \\
+\midrule
+RTE  & Train      & 2{,}490 & 50.2 & 53 & 151 & 286 & 1 (0.04\%) \\
+RTE  & Validation & 277     & 52.7 & 51 & 152 & 243 & 0 \\
+MRPC & Train      & 3{,}668 & 67.4 & 51 & 71  & 102 & 0 \\
+MRPC & Validation & 408     & 68.4 & 52 & 70  & 81  & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/eda_overview}
+\caption[Label balance and tokenised length of the GLUE splits]{Label balance (left) and tokenised pair length (right) for the four
+splits. The dashed red line marks the 256-token truncation limit.}
+\label{fig:eda}
+\end{figure}
+
+\paragraph{Size.} Both tasks are small. RTE has 2{,}490 training pairs and only
+277 validation pairs, so a single validation example moves accuracy by 0.36
+points. MRPC is somewhat larger, with 408 validation pairs, or 0.25 points per
+example. Any accuracy difference smaller than one or two examples should be
+read as noise, and the results chapter reports the number of differing
+predictions next to each accuracy difference for this reason.
+
+\paragraph{Label balance.} RTE is close to balanced in both splits, so accuracy
+is a fair summary for it. MRPC is not: about two thirds of its pairs are
+paraphrases. A model that always predicted ``equivalent'' would score 68.4\%
+on validation. This is why macro-F1 is reported alongside accuracy, and why
+the MRPC accuracy of about 90\% in Chapter~\ref{chap:results} should be read
+against a 68\% floor rather than a 50\% one.
+
+\paragraph{Length.} The median pair is about 52 tokens long in both tasks. RTE
+has a long tail, because some premises are multi-sentence paragraphs; its
+95th percentile is about 150 tokens and its longest training pair is 286
+tokens. MRPC pairs are short and uniform, never exceeding 102 tokens. With the
+256-token limit, one RTE training pair is truncated and no validation pair is,
+so truncation has no practical effect on the results. The limit could have been
+set lower for MRPC, but a single setting was kept for both tasks to avoid one
+more difference between them.
+
+\paragraph{Overlap between splits.} No pair appears verbatim in both the training
+and validation split of either task, so validation scores are not inflated by
+exact duplicates. Near-duplicates were not searched for.
+
+\section{Suitability for the research questions}
+
+The two tasks are suitable for a controlled comparison of allocation rules,
+because they are standard, public and cheap to run many times, and because
+published LoRA and AdaLoRA results exist for them on the same model. They are
+less suitable for judging deployment value: they are English, short-input and
+binary. The proposal's medical (MedQuAD, \citealp{abacha2019medquad}) and legal
+(CUAD, \citealp{hendrycks2021cuad}) tasks were meant to fill that gap. The
+Phase~1 results change what those tasks should be used for, as discussed in
+Chapter~\ref{chap:timeline}.
