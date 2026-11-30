@@ -290,13 +290,16 @@ MRPC, where about two thirds of the pairs are paraphrases
 that do not flip any prediction. Pruning often leaves every prediction intact
 while making the model slightly less certain, and loss is the metric that
 shows this. Two definitions of the average loss appear in this report, and they
-should not be mixed. The V1 runs and the aggregate V2 tables report the mean of
+should not be mixed. The V1 runs report the mean of
 the per-batch mean losses, which gives the examples in a short final batch more
 weight than the others. With 277 RTE validation examples the last batch holds 5
 examples at batch size 8 (base model) and a single example at batch size 4
-(large model). MRPC is not affected, because 408 is a multiple of 8. The V2 paired loss
-differences, their bootstrap intervals and the layer-ablation reference use the
-per-example mean instead. The evaluation code now reports the
+(large model). MRPC is not affected, because 408 is a multiple of 8. All V2 losses (the
+budget-sweep means, the paired differences and their bootstrap intervals, and
+the layer-ablation reference) use the per-example mean instead. On the base/RTE
+parents the two definitions differ by about 0.003 (0.4444 against 0.4473), which
+is larger than several of the differences between allocation rules, so V1 and
+V2 losses should not be compared directly. The evaluation code now reports the
 per-example mean by default and keeps the batch mean as a separate field.
 Comparisons within one table always use a single definition.
 

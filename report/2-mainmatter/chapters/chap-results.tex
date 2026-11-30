@@ -241,14 +241,14 @@ Kept & Parameters & GARS & Uniform & Global $\sigma$ & Depth-only & Activation \
 \caption[Accuracy and loss against the share of parameters kept]{Accuracy (left) and loss (right) against the share of factor
 parameters kept, for all five rules, with small adapters trained from scratch
 (black crosses) and the unpruned parent (grey band, $\pm$ one standard deviation). Points are slightly offset horizontally for legibility. Loss is the
-mean of per-batch means (Section~\ref{sec:metrics}).}
+per-example mean (Section~\ref{sec:metrics}).}
 \label{fig:budget}
 \end{figure}
 
 The answer to RQ1 is clear. Every rule keeps accuracy within half a point of
 the parent all the way down to 10\% of the factor parameters, a 90\% cut. The
-loss rises a little, from 0.444 to between 0.445 and 0.453, but no rule
-collapses. The answer to RQ2 is equally clear in the other direction:
+per-example loss rises a little, from 0.447 for the parent to between 0.448
+and 0.458, but no rule collapses. The answer to RQ2 is equally clear in the other direction:
 Table~\ref{tab:paired} shows the paired comparisons of GARS with each other
 rule.
 
@@ -347,9 +347,11 @@ lands on 708{,}096 parameters, and rank 19 has 7{,}680 fewer, so part of its
 change in parameters is small next to the effects in
 Figure~\ref{fig:budget}. The rank-8 comparison is exact. At 25\% the pruned
 adapter loses 0.2 points against its parent while the rank-8 adapter loses
-6.6. In at least one seed this difference is significant after Holm correction
-(smallest adjusted $p = 0.017$), and it is the only significant comparison in the whole
-study. One caveat is that the small
+6.6. The per-seed McNemar tests point the same way in all three seeds: the rank-8
+adapter is the only one correct on 6, 10 and 12 examples, against 19, 32 and 30
+for GARS (seeds 42, 123 and 999). After Holm correction only seed 123 is
+significant ($p = 0.017$; the other two give 0.234 and 0.135), and this is the
+only significant comparison in the whole study. One caveat is that the small
 adapters used the learning rate and epochs chosen for rank 32, with $\alpha=2r$;
 a separately tuned rank-8 run might close some of the gap. Even so, the result
 supports the train-large-then-prune strategy that GARS and its baselines share.
@@ -482,7 +484,8 @@ every metric was measured.
 \centering
 \caption[All metrics for the three V1 rules at the 60\% budget]{All metrics for the three rules on base/RTE at the 60\% budget.
 Allocation stability is the mean cross-seed Spearman correlation of module
-ranks. Speed-up is unmerged, batch 8.}
+ranks. Speed-up is unmerged, batch 8. Loss is the V1 mean of per-batch
+means; it is not comparable with the per-example V2 losses.}
 \label{tab:scorecard}
 \small
 \begin{tabular}{@{}lccc@{}}
