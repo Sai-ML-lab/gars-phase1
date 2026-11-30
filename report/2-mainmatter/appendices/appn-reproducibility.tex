@@ -35,9 +35,16 @@ The pinned model revisions are \texttt{8ccc9b6f} for DeBERTa-v3-base and
 
 \section*{V2 result files}
 
-The per-seed results of the V2 experiments are kept in the repository under
-\path{results/}, and the V2 tables in Chapter~\ref{chap:results} can be
-checked against them. Table~\ref{tab:manifest} lists these files.
+The per-seed results of the V2 experiments, including the per-example
+predictions, are kept in the repository under \path{results/}.
+Table~\ref{tab:manifest} lists these files. The paired tests and bootstrap
+intervals in Chapter~\ref{chap:results} can be recomputed from the prediction
+files with \path{scripts/analyze_paired_statistics.py}, which also writes the
+study-wide Holm table. In the stored prediction files the per-example losses are
+rounded to five significant figures, so a recomputed loss interval can differ
+from the reported one in the fifth decimal place; accuracy, McNemar counts and
+$p$-values are reproduced exactly. Trained adapter weights are not included
+because of their size.
 
 \begin{table}[htbp]
 \centering
@@ -51,8 +58,9 @@ Path & Files & Content \\
 \path{v2_budget_sweep/rte/frac_*/seed_*/comparison_summary.json} & 15 & Metrics of every rule at one budget and seed \\
 \path{v2_budget_sweep/rte/frac_*/seed_*/<rule>/allocation.json} & 75 & Per-module ranks, thresholds and metrics \\
 \path{v2_budget_sweep/rte/frac_*/seed_*/parent/parent_evaluation.json} & 15 & Reloaded parent check \\
-\path{v2_budget_sweep/rte/analysis/} & 4 & Aggregates, paired tests, study-wide Holm \\
-\path{v2_small_lora_rte_r8/seed_*/}, \path{v2_small_lora_rte_r19/seed_*/} & 12 & Run metadata and gradient profiles \\
+\path{v2_budget_sweep/rte/frac_*/seed_*/<rule or parent>/predictions.json} & 90 & Per-example labels, predictions, correctness and loss \\
+\path{v2_budget_sweep/rte/analysis/}, \path{sweep_manifest.json} & 5 & Sweep settings, aggregates, paired tests, study-wide Holm \\
+\path{v2_small_lora_rte_r8/seed_*/}, \path{v2_small_lora_rte_r19/seed_*/} & 18 & Run metadata, gradient profiles and per-example predictions \\
 \path{v2_signal_reliability/rte/} & 9 & Ablation, signals and correlations \\
 \bottomrule
 \end{tabular}
