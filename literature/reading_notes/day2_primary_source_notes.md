@@ -54,6 +54,7 @@ Primary source: [ACL Anthology PDF](https://aclanthology.org/2024.naacl-long.35.
 - Its contribution is rank-importance estimation and budget reallocation. It is not the same as a gradient-derived energy threshold for each layer.
 - **Implication for GARS:** Include a mechanism-level comparison and check the exact AB-LoRA ablation procedure and matched-budget conditions.
 - **Reading status:** Abstract, introduction and framework description inspected. Need read AB-LoRA scoring equations, rank-transfer policy, experiments and ablations.
+- **Status update (30 November 2026):** the scoring equation, rank-transfer workflow and stated limitations were later read (section 7.1). The experiments and ablations have not yet been read in full, so ALoRA is recorded as partially read in the matrix, the search log and the report.
 
 ### 1.6 GoRA (He et al., NeurIPS 2025)
 Primary source: [NeurIPS 2025 proceedings](https://papers.nips.cc/paper_files/paper/2025/hash/a5e4907a40c0dcb8433a35c714ba9d79-Abstract-Conference.html) · [arXiv full text](https://arxiv.org/abs/2502.12171)
@@ -227,7 +228,7 @@ A component is considered important if its removal damages the full network and 
 
 **Interpretation.** ALoRA is prior art for adaptive rank pruning and budget reallocation across Transformer modules, including actual rank-wise ablation scoring. It is *not* a gradient-based importance method and does not use singular-value energy retention. It also does not need an oversized initial rank; rank budget is already met at initialization. Its ranking signal is validation-set ablation of individual rank units, so the number of candidate ranks and repeated forward evaluations introduce a measurement cost.
 
-**Limitations stated by the authors.** They do not evaluate 13B/70B backbones due to compute limits and do not study information extraction. This was full-text read from the ACL Anthology PDF, not only the abstract.
+**Limitations stated by the authors.** They do not evaluate 13B/70B backbones due to compute limits and do not study information extraction. The method and limitations sections were read from the ACL Anthology PDF, not only the abstract; the experiments and ablations are still to be read in full.
 
 ### 7.2 LAARA — Tripathi et al. (2026 preprint)
 Primary source: [arXiv full text](https://arxiv.org/abs/2607.19391)
@@ -272,6 +273,8 @@ The paper studies RoBERTa-base/GLUE and Llama-2-7B/GSM8K/MT-Bench. It reports fi
 **Implication.** This paper does not duplicate GARS, but it demonstrates that activation/perturbation-based layer importance is an active 2026 direction. It can inform the activation/sensitivity comparator and underscores the need to distinguish a one-time warm-start rank schedule from live training-time pruning.
 
 **Status.** Research Square preprint, not peer-reviewed in the reviewed record. The posting date shown in the Scite record is 9 November 2026; re-check its version and status before report submission.
+
+**Update (30 November 2026).** Now published: Jin, Zhang, Guo, Tong, Liu and Lu, *Scientific Reports* (2026), DOI 10.1038/s41598-026-81651-2, published 27 November 2026. The preprint was read; the published text has not yet been compared with it.
 
 ### 7.5 LaRA — Zhou et al. (Information Processing & Management, 2026)
 Primary source: [ScienceDirect article](https://www.sciencedirect.com/science/article/pii/S0306457325004790) · DOI: 10.1016/j.ipm.2025.104538
@@ -498,3 +501,12 @@ MedQuAD is a reasonable second domain if its pair-construction/split leakage is 
 ## 12. Clarification about the GLUE reference
 
 The seed matrix lists the ICLR 2019 version of the GLUE overview, which is the version to cite as the main benchmark paper. A shorter workshop version with the same title was also published at BlackboxNLP@EMNLP 2018 (ACL Anthology W18-5446, DOI 10.18653/v1/W18-5446). These are separate proceedings records; do not accidentally cite the workshop record as the ICLR version or vice versa.
+
+## 13. F-AdaLoRA — Wang and Tang (Entropy, 2026)
+Primary source: [MDPI article](https://www.mdpi.com/1099-4300/28/12/1291) · DOI: 10.3390/e28121291 · published 23 November 2026
+
+Keeps AdaLoRA's SVD-like parameterisation and replaces its sensitivity score with a composite of the squared coefficient gradient accumulated across mini-batches (a diagonal Fisher proxy), the coefficient magnitude and historical statistics. Components from all adapted matrices compete for one shared budget under a staged schedule (exploration, dynamic allocation, stabilisation). Evaluated on BART-large / XSum with the public AdaLoRA configuration (initial average rank 12, target 8), plus a three-seed reduced-data ablation against first-order and micro-batch-gradient scores. The authors describe the result as configuration-dependent rather than a general advantage.
+
+**Relation to GARS.** Closest published use of squared gradients for rank allocation. It differs from GARS in unit (singular component vs layer), timing (during training vs post hoc) and parameterisation (P-Lambda-Q vs ordinary LoRA factors).
+
+**Reading status:** Abstract, introduction and method read; experiments and score formula details still to be checked against the full PDF.

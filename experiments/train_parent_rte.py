@@ -21,7 +21,6 @@ import torch
 import transformers
 from datasets import load_dataset
 from peft import LoraConfig, TaskType, get_peft_model
-from sklearn.metrics import accuracy_score, f1_score
 from torch.utils.data import DataLoader
 from transformers import (
     AutoModelForSequenceClassification,
@@ -122,33 +121,9 @@ def _evaluate(
     dataloader: DataLoader,
     device: torch.device,
 ) -> dict[str, float]:
-    model.eval()
-    losses: list[float] = []
-    predictions: list[int] = []
-    references: list[int] = []
-
-    with torch.no_grad():
-        for batch in dataloader:
-            labels = batch["labels"].to(device)
-            model_inputs = {
-                key: value.to(device)
-                for key, value in batch.items()
-                if key != "labels"
-            }
-            outputs = model(**model_inputs, labels=labels)
-            losses.append(float(outputs.loss.detach().float().cpu().item()))
-            predictions.extend(outputs.logits.argmax(dim=-1).cpu().tolist())
-            references.extend(labels.cpu().tolist())
-
-    if not references:
-        raise RuntimeError("Validation dataloader produced no examples.")
-
-    return {
-        "loss": float(np.mean(losses)),
-        "accuracy": float(accuracy_score(references, predictions)),
-        "macro_f1": float(f1_score(references, predictions, average="macro")),
-        "num_examples": len(references),
-    }
+    """Summary metrics only; ``loss`` is the per-example (size-weighted) mean."""
+    metrics, _ = evaluate_sequence_classifier(model, dataloader, device)
+    return metrics
 
 
 def _write_json(path: Path, value: Any) -> None:

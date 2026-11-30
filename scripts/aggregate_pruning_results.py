@@ -4,10 +4,14 @@ from __future__ import annotations
 import argparse
 import json
 import statistics
+import sys
 from pathlib import Path
 from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT_ROOT / "src"))
+
+from gars.evaluation import loss_delta_vs_recorded  # noqa: E402
 METHODS = ("gars", "global_singular_value", "uniform_local_energy")
 METRICS = ("accuracy", "macro_f1", "loss")
 
@@ -62,7 +66,11 @@ def _metric_values(
     values = []
     for seed in summaries:
         policy = summaries[seed]["policies"][method]
-        if delta_vs_parent:
+        if delta_vs_parent and metric == "loss":
+            value, _ = loss_delta_vs_recorded(
+                policy["validation"], summaries[seed]["parent_validation"]
+            )
+        elif delta_vs_parent:
             value = float(policy["validation"][metric]) - float(
                 summaries[seed]["parent_validation"][metric]
             )
@@ -137,10 +145,17 @@ def build_report(
             str(seed): {
                 "validation": summaries[seed]["policies"][method]["validation"],
                 "delta_vs_parent": {
-                    metric: float(
-                        summaries[seed]["policies"][method]["validation"][metric]
+                    metric: (
+                        loss_delta_vs_recorded(
+                            summaries[seed]["policies"][method]["validation"],
+                            summaries[seed]["parent_validation"],
+                        )[0]
+                        if metric == "loss"
+                        else float(
+                            summaries[seed]["policies"][method]["validation"][metric]
+                        )
+                        - float(summaries[seed]["parent_validation"][metric])
                     )
-                    - float(summaries[seed]["parent_validation"][metric])
                     for metric in METRICS
                 },
                 "reload_validation": summaries[seed]["policies"][method][

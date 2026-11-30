@@ -1,0 +1,128 @@
+{
+  "base_model": "microsoft/deberta-v3-base",
+  "base_model_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+  "dataset": {
+    "config": "rte",
+    "max_length": 256,
+    "name": "nyu-mll/glue",
+    "train_split": "train",
+    "validation_split": "validation"
+  },
+  "note": "Post-hoc SVD truncation of the same parent adapter. Physical ranks are read back from the reloaded PEFT modules and LoRA scaling is checked against the original parent multiplier.",
+  "parent_lora_A_B_parameters": 1179648,
+  "parent_validation": {
+    "accuracy": 0.8194945848375451,
+    "loss": 0.45190566916550906,
+    "macro_f1": 0.8162154989384289,
+    "num_examples": 277
+  },
+  "policies": {
+    "gars": {
+      "achieved_parameters": 708096,
+      "adapter_weight_file_bytes": 5208424,
+      "parameter_reduction_fraction": 0.39973958333333337,
+      "rank_histogram": {
+        "10": 1,
+        "15": 2,
+        "17": 1,
+        "18": 2,
+        "2": 1,
+        "20": 1,
+        "23": 1,
+        "24": 4,
+        "26": 2,
+        "27": 1,
+        "29": 1,
+        "30": 3,
+        "6": 1,
+        "7": 1,
+        "8": 2
+      },
+      "reload_validation": "passed",
+      "validation": {
+        "accuracy": 0.8194945848375451,
+        "loss": 0.45359519980847834,
+        "macro_f1": 0.8162154989384289,
+        "num_examples": 277
+      },
+      "validation_delta_vs_parent": {
+        "accuracy": 0.0,
+        "loss": 0.0016895306429692836,
+        "macro_f1": 0.0
+      }
+    },
+    "global_singular_value": {
+      "achieved_parameters": 708096,
+      "adapter_weight_file_bytes": 5208448,
+      "parameter_reduction_fraction": 0.39973958333333337,
+      "rank_histogram": {
+        "11": 1,
+        "12": 1,
+        "13": 1,
+        "14": 1,
+        "15": 1,
+        "16": 1,
+        "17": 3,
+        "2": 1,
+        "20": 3,
+        "24": 2,
+        "27": 2,
+        "28": 2,
+        "29": 1,
+        "31": 2,
+        "9": 2
+      },
+      "reload_validation": "passed",
+      "validation": {
+        "accuracy": 0.8158844765342961,
+        "loss": 0.4551152879638331,
+        "macro_f1": 0.8123530583781631,
+        "num_examples": 277
+      },
+      "validation_delta_vs_parent": {
+        "accuracy": -0.0036101083032490378,
+        "loss": 0.003209618798324043,
+        "macro_f1": -0.0038624405602658562
+      }
+    },
+    "uniform_local_energy": {
+      "achieved_parameters": 708096,
+      "adapter_weight_file_bytes": 5208440,
+      "parameter_reduction_fraction": 0.39973958333333337,
+      "rank_histogram": {
+        "10": 1,
+        "12": 1,
+        "16": 4,
+        "17": 1,
+        "18": 1,
+        "19": 1,
+        "2": 1,
+        "20": 1,
+        "22": 1,
+        "24": 2,
+        "25": 1,
+        "26": 2,
+        "27": 2,
+        "28": 1,
+        "29": 2,
+        "3": 1,
+        "9": 1
+      },
+      "reload_validation": "passed",
+      "validation": {
+        "accuracy": 0.8194945848375451,
+        "loss": 0.4601263964814799,
+        "macro_f1": 0.8158440591426444,
+        "num_examples": 277
+      },
+      "validation_delta_vs_parent": {
+        "accuracy": 0.0,
+        "loss": 0.008220727315970844,
+        "macro_f1": -0.0003714397957845783
+      }
+    }
+  },
+  "seed": 42,
+  "target_parameter_fraction": 0.6,
+  "target_parameters": 707789
+}

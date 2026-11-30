@@ -64,11 +64,16 @@ deployment?
 
 Before the experiments the working hypothesis was that GARS would beat the
 spectrum-only rules at matched budgets because the gradient identifies layers
-that are still learning. The null hypothesis for RQ2 is that GARS and each
-comparator make the same errors, tested by McNemar's test on the paired
-predictions. For RQ3 the null is that a signal's rank correlation with the
-ablation reference is zero. These are tested at the 5\% level after Holm
-correction, with paired bootstrap intervals reported for effect sizes.
+that are still learning. The null hypothesis for RQ2 is that GARS and a
+comparator are equally accurate. On the paired predictions this means that the
+two kinds of disagreement, examples only GARS gets right and examples only the
+comparator gets right, are equally likely, which is what McNemar's test checks.
+These tests are run at the 5\% level after Holm correction, and paired
+bootstrap intervals are reported for effect sizes. RQ3 is treated as
+exploratory. Its rank correlations between each signal and the ablation
+reference are reported descriptively, with no hypothesis test and no Holm
+correction, because 12 blocks per seed and three seeds are too few for a
+meaningful test.
 
 \section{Scope and assumptions}
 

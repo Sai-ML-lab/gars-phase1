@@ -1,0 +1,180 @@
+{
+  "capture_max_examples": null,
+  "capture_split": "train",
+  "definition": "Root of the summed per-module mean squared token L2 norm over non-padding tokens, in eval mode. lora_output = scaling * B(A(x)); input = x.",
+  "input_by_layer": {
+    "0": 14.521904511193643,
+    "1": 19.805489348520194,
+    "10": 18.637743395457488,
+    "11": 17.657731812562883,
+    "2": 18.153716414274953,
+    "3": 17.688150087728225,
+    "4": 17.400058508137594,
+    "5": 17.37408819963847,
+    "6": 17.000929093242814,
+    "7": 17.64206780917532,
+    "8": 18.729653049050615,
+    "9": 16.16330656121033
+  },
+  "lora_output_by_layer": {
+    "0": 0.9193889898676274,
+    "1": 1.4781120825575538,
+    "10": 3.368153384840825,
+    "11": 6.462524902063803,
+    "2": 1.7130977432369963,
+    "3": 1.6075341055996144,
+    "4": 1.5803972339416423,
+    "5": 1.3679159623902974,
+    "6": 1.4244691064393995,
+    "7": 1.8058493247362324,
+    "8": 2.393874316666026,
+    "9": 3.7007738636009804
+  },
+  "per_module": {
+    "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": {
+      "input_mean_squared_norm": 79.09143982605379,
+      "layer_id": 0,
+      "lora_output_mean_squared_norm": 0.09376687040906455,
+      "tokens": 327533
+    },
+    "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": {
+      "input_mean_squared_norm": 131.79427080617248,
+      "layer_id": 0,
+      "lora_output_mean_squared_norm": 0.7515092442807517,
+      "tokens": 167789
+    },
+    "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": {
+      "input_mean_squared_norm": 140.5306163329344,
+      "layer_id": 1,
+      "lora_output_mean_squared_norm": 0.2276563245187466,
+      "tokens": 327533
+    },
+    "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": {
+      "input_mean_squared_norm": 251.7267920014125,
+      "layer_id": 1,
+      "lora_output_mean_squared_norm": 1.957159004083882,
+      "tokens": 167789
+    },
+    "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": {
+      "input_mean_squared_norm": 125.32359554228124,
+      "layer_id": 10,
+      "lora_output_mean_squared_norm": 5.653786366892563,
+      "tokens": 327533
+    },
+    "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": {
+      "input_mean_squared_norm": 222.041883332638,
+      "layer_id": 10,
+      "lora_output_mean_squared_norm": 5.690670856922143,
+      "tokens": 167789
+    },
+    "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": {
+      "input_mean_squared_norm": 113.27435807756395,
+      "layer_id": 11,
+      "lora_output_mean_squared_norm": 33.26324548666661,
+      "tokens": 327533
+    },
+    "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": {
+      "input_mean_squared_norm": 198.52113468683137,
+      "layer_id": 11,
+      "lora_output_mean_squared_norm": 8.50098262312816,
+      "tokens": 167789
+    },
+    "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": {
+      "input_mean_squared_norm": 119.29116320674176,
+      "layer_id": 2,
+      "lora_output_mean_squared_norm": 0.20430519414343393,
+      "tokens": 327533
+    },
+    "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": {
+      "input_mean_squared_norm": 210.26625644317417,
+      "layer_id": 2,
+      "lora_output_mean_squared_norm": 2.7303986837402556,
+      "tokens": 167789
+    },
+    "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": {
+      "input_mean_squared_norm": 113.63856590404632,
+      "layer_id": 3,
+      "lora_output_mean_squared_norm": 0.2111716390189998,
+      "tokens": 327533
+    },
+    "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": {
+      "input_mean_squared_norm": 199.23208762195375,
+      "layer_id": 3,
+      "lora_output_mean_squared_norm": 2.3729942616469524,
+      "tokens": 167789
+    },
+    "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": {
+      "input_mean_squared_norm": 110.21429883830407,
+      "layer_id": 4,
+      "lora_output_mean_squared_norm": 0.6550800550726205,
+      "tokens": 327533
+    },
+    "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": {
+      "input_mean_squared_norm": 192.54773724830739,
+      "layer_id": 4,
+      "lora_output_mean_squared_norm": 1.8425753619777736,
+      "tokens": 167789
+    },
+    "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": {
+      "input_mean_squared_norm": 109.90837771976412,
+      "layer_id": 5,
+      "lora_output_mean_squared_norm": 0.39145546325064356,
+      "tokens": 327533
+    },
+    "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": {
+      "input_mean_squared_norm": 191.95056304905268,
+      "layer_id": 5,
+      "lora_output_mean_squared_norm": 1.4797386169115303,
+      "tokens": 167789
+    },
+    "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": {
+      "input_mean_squared_norm": 105.56314703642457,
+      "layer_id": 6,
+      "lora_output_mean_squared_norm": 0.967186891769079,
+      "tokens": 327533
+    },
+    "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": {
+      "input_mean_squared_norm": 183.4684429970454,
+      "layer_id": 6,
+      "lora_output_mean_squared_norm": 1.0619253434311822,
+      "tokens": 167789
+    },
+    "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": {
+      "input_mean_squared_norm": 113.08705242820952,
+      "layer_id": 7,
+      "lora_output_mean_squared_norm": 1.462290569170702,
+      "tokens": 327533
+    },
+    "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": {
+      "input_mean_squared_norm": 198.1555041553305,
+      "layer_id": 7,
+      "lora_output_mean_squared_norm": 1.7988012144796044,
+      "tokens": 167789
+    },
+    "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": {
+      "input_mean_squared_norm": 126.48699762457142,
+      "layer_id": 8,
+      "lora_output_mean_squared_norm": 3.324406264651434,
+      "tokens": 327533
+    },
+    "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": {
+      "input_mean_squared_norm": 224.31290571323956,
+      "layer_id": 8,
+      "lora_output_mean_squared_norm": 2.4062279793418,
+      "tokens": 167789
+    },
+    "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": {
+      "input_mean_squared_norm": 96.15304762110803,
+      "layer_id": 9,
+      "lora_output_mean_squared_norm": 11.332352710929127,
+      "tokens": 327533
+    },
+    "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": {
+      "input_mean_squared_norm": 165.0994313705569,
+      "layer_id": 9,
+      "lora_output_mean_squared_norm": 2.3633744785829993,
+      "tokens": 167789
+    }
+  },
+  "seed": 123
+}

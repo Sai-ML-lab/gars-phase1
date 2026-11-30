@@ -51,9 +51,24 @@
 
 The peer-review status must be rechecked immediately before report submission; preprint status is not a permanent property and may change.
 
+### Current status update (30 November 2026)
+
+The lists above record the status at the time of the original search and are kept as history. Changes since then:
+
+- LoRA-Perturb is now peer-reviewed: Jin, Zhang, Guo, Tong, Liu and Lu, *Scientific Reports* (2026), DOI 10.1038/s41598-026-81651-2, published 27 November 2026. It moves from the preprint list to the peer-reviewed list.
+- F-AdaLoRA is added to the peer-reviewed list: Wang and Tang, *Entropy* 28(12), 1291 (2026), DOI 10.3390/e28121291, published 23 November 2026. It was found during review, after the original search.
+- PARA, LAARA, Progressive PEFT and Aletheia remain preprints as of this date.
+- Added after review as preprints (abstract pages checked, full texts not yet read): LIRA (arXiv 2611.04239, 4 November 2026), StatLoRA (arXiv 2607.20205, 22 July 2026) and RSRA, first posted as RSLoRA (arXiv 2607.09757, v2 1 August 2026).
+- The `verified_by_student` column of `paper_matrix.csv` is still Pending for every paper; bibliographic details were checked against publisher or proceedings records where available, but the student's own verification pass is not yet complete.
+
 ## Full-text reading coverage and limitations
 
-The full text of the following 14 core papers has been read through the available primary/full-text source: LoRA, AdaLoRA, DyLoRA, SoRA, ALoRA, GoRA, Act-LoRA, FlexLoRA, PARA, IGU-LoRA, LAARA, LoRA-Perturb, Progressive PEFT and Aletheia.
+Reading coverage, reconciled with `reading_notes/day2_primary_source_notes.md` and `paper_matrix.csv` (30 November 2026):
+
+- Read completely, including experiments and appendices: LAARA, IGU-LoRA, LoRA-Perturb (Research Square version; the Scientific Reports version of 27 November 2026 has not yet been compared) and Progressive PEFT.
+- Method sections read in the primary source, experiments read only in part: ALoRA, LoRA, AdaLoRA, DyLoRA, SoRA, GoRA, Act-LoRA, FlexLoRA, PARA, Aletheia and F-AdaLoRA (Entropy, 23 November 2026, added after the second review).
+
+Earlier versions of this log said all fourteen core papers had been read in full. That overstated the coverage recorded in the reading notes and has been corrected.
 
 Exceptions:
 - Sawant's short ACL workshop paper: DOI and official proceedings record verified; abstract and an accessible full-text mirror were reviewed, but the official ACL PDF's searchable full text was not available in the current session.

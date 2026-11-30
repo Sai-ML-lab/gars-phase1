@@ -1,0 +1,1114 @@
+{
+  "absolute_budget_error": 819,
+  "achieved_parameters": 1888256,
+  "adapter_directory": "results/v1_pruned_deberta_large_rte_stepwise/seed_123/gars/adapter",
+  "adapter_directory_bytes_including_tokenizer": 20128479,
+  "base_model_revision": "8869586e1c6f5654a9a2a5c517fe710e24a488d0",
+  "device": "mps",
+  "importance_assignment": {
+    "assigned_importance_by_layer": {
+      "0": 0.20061129411695447,
+      "1": 0.22444994897248524,
+      "10": 0.564351502096581,
+      "11": 0.6168294987625622,
+      "12": 0.5956357310386662,
+      "13": 0.6238656882963324,
+      "14": 0.7413239054580646,
+      "15": 0.6378047196862682,
+      "16": 0.9219117608603737,
+      "17": 0.7466830564898926,
+      "18": 0.6661738954489816,
+      "19": 0.818052510955529,
+      "2": 0.41075915521984163,
+      "20": 0.9641215159938716,
+      "21": 0.6963732011429474,
+      "22": 0.43576699053699597,
+      "23": 0.6809509757811935,
+      "3": 0.3260953833472563,
+      "4": 0.33749035448165704,
+      "5": 0.31867181410902834,
+      "6": 0.4215430784351319,
+      "7": 0.43025636618947677,
+      "8": 0.4270857630338623,
+      "9": 0.44786355825366564
+    },
+    "cyclic_shift": 0,
+    "kind": "observed_gradient_layer_alignment",
+    "original_importance_by_layer": {
+      "0": 0.20061129411695447,
+      "1": 0.22444994897248524,
+      "10": 0.564351502096581,
+      "11": 0.6168294987625622,
+      "12": 0.5956357310386662,
+      "13": 0.6238656882963324,
+      "14": 0.7413239054580646,
+      "15": 0.6378047196862682,
+      "16": 0.9219117608603737,
+      "17": 0.7466830564898926,
+      "18": 0.6661738954489816,
+      "19": 0.818052510955529,
+      "2": 0.41075915521984163,
+      "20": 0.9641215159938716,
+      "21": 0.6963732011429474,
+      "22": 0.43576699053699597,
+      "23": 0.6809509757811935,
+      "3": 0.3260953833472563,
+      "4": 0.33749035448165704,
+      "5": 0.31867181410902834,
+      "6": 0.4215430784351319,
+      "7": 0.43025636618947677,
+      "8": 0.4270857630338623,
+      "9": 0.44786355825366564
+    },
+    "source_layer_by_destination_layer": {
+      "0": "0",
+      "1": "1",
+      "10": "10",
+      "11": "11",
+      "12": "12",
+      "13": "13",
+      "14": "14",
+      "15": "15",
+      "16": "16",
+      "17": "17",
+      "18": "18",
+      "19": "19",
+      "2": "2",
+      "20": "20",
+      "21": "21",
+      "22": "22",
+      "23": "23",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9"
+    }
+  },
+  "importance_by_layer": {
+    "0": 0.20061129411695447,
+    "1": 0.22444994897248524,
+    "10": 0.564351502096581,
+    "11": 0.6168294987625622,
+    "12": 0.5956357310386662,
+    "13": 0.6238656882963324,
+    "14": 0.7413239054580646,
+    "15": 0.6378047196862682,
+    "16": 0.9219117608603737,
+    "17": 0.7466830564898926,
+    "18": 0.6661738954489816,
+    "19": 0.818052510955529,
+    "2": 0.41075915521984163,
+    "20": 0.9641215159938716,
+    "21": 0.6963732011429474,
+    "22": 0.43576699053699597,
+    "23": 0.6809509757811935,
+    "3": 0.3260953833472563,
+    "4": 0.33749035448165704,
+    "5": 0.31867181410902834,
+    "6": 0.4215430784351319,
+    "7": 0.43025636618947677,
+    "8": 0.4270857630338623,
+    "9": 0.44786355825366564
+  },
+  "lora_weight_file_size_reduction_fraction": 0.2993230830167104,
+  "method": "gars",
+  "model_parameter_dtype": "float32",
+  "parameter_reduction_fraction": 0.39973958333333337,
+  "parent_alpha": 64.0,
+  "parent_lora_weight_file_bytes": 16804424,
+  "parent_rank": 32,
+  "parent_scaling": 2.0,
+  "parent_validation": {
+    "accuracy": 0.9061371841155235,
+    "loss": 0.3223852140030691,
+    "macro_f1": 0.9055945889261745,
+    "num_examples": 277
+  },
+  "per_module": {
+    "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": {
+      "A_shape": [
+        18,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        18
+      ],
+      "energy_threshold": 0.8,
+      "global_singular_value_cutoff": null,
+      "layer_id": 0,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.0.attention.self.query_proj",
+      "physical_factor_parameters": 36864,
+      "retained_rank": 18,
+      "squared_energy_retained": 0.8080294241447661,
+      "squared_spectral_entropy": 0.9240537121891044
+    },
+    "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": {
+      "A_shape": [
+        14,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        14
+      ],
+      "energy_threshold": 0.8,
+      "global_singular_value_cutoff": null,
+      "layer_id": 0,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.0.attention.self.value_proj",
+      "physical_factor_parameters": 28672,
+      "retained_rank": 14,
+      "squared_energy_retained": 0.8056285473903456,
+      "squared_spectral_entropy": 0.7733334732053877
+    },
+    "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": {
+      "A_shape": [
+        17,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        17
+      ],
+      "energy_threshold": 0.8,
+      "global_singular_value_cutoff": null,
+      "layer_id": 1,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.1.attention.self.query_proj",
+      "physical_factor_parameters": 34816,
+      "retained_rank": 17,
+      "squared_energy_retained": 0.8015654224844955,
+      "squared_spectral_entropy": 0.9005548856419219
+    },
+    "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": {
+      "A_shape": [
+        6,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        6
+      ],
+      "energy_threshold": 0.8,
+      "global_singular_value_cutoff": null,
+      "layer_id": 1,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.1.attention.self.value_proj",
+      "physical_factor_parameters": 12288,
+      "retained_rank": 6,
+      "squared_energy_retained": 0.8021202125542652,
+      "squared_spectral_entropy": 0.5673432173025375
+    },
+    "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": {
+      "A_shape": [
+        25,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        25
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 10,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.10.attention.self.query_proj",
+      "physical_factor_parameters": 51200,
+      "retained_rank": 25,
+      "squared_energy_retained": 0.9901626529917773,
+      "squared_spectral_entropy": 0.3294337002026794
+    },
+    "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": {
+      "A_shape": [
+        23,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        23
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 10,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.10.attention.self.value_proj",
+      "physical_factor_parameters": 47104,
+      "retained_rank": 23,
+      "squared_energy_retained": 0.9901334626973739,
+      "squared_spectral_entropy": 0.42744548801075727
+    },
+    "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": {
+      "A_shape": [
+        29,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        29
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 11,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.11.attention.self.query_proj",
+      "physical_factor_parameters": 59392,
+      "retained_rank": 29,
+      "squared_energy_retained": 0.9913542815120826,
+      "squared_spectral_entropy": 0.6337697952433774
+    },
+    "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": {
+      "A_shape": [
+        25,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        25
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 11,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.11.attention.self.value_proj",
+      "physical_factor_parameters": 51200,
+      "retained_rank": 25,
+      "squared_energy_retained": 0.9911232683447915,
+      "squared_spectral_entropy": 0.41500136479500355
+    },
+    "base_model.model.deberta.encoder.layer.12.attention.self.query_proj": {
+      "A_shape": [
+        30,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        30
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 12,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.12.attention.self.query_proj",
+      "physical_factor_parameters": 61440,
+      "retained_rank": 30,
+      "squared_energy_retained": 0.9923052998444708,
+      "squared_spectral_entropy": 0.7392003934020156
+    },
+    "base_model.model.deberta.encoder.layer.12.attention.self.value_proj": {
+      "A_shape": [
+        25,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        25
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 12,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.12.attention.self.value_proj",
+      "physical_factor_parameters": 51200,
+      "retained_rank": 25,
+      "squared_energy_retained": 0.990846878926731,
+      "squared_spectral_entropy": 0.4072029685575616
+    },
+    "base_model.model.deberta.encoder.layer.13.attention.self.query_proj": {
+      "A_shape": [
+        25,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        25
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 13,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.13.attention.self.query_proj",
+      "physical_factor_parameters": 51200,
+      "retained_rank": 25,
+      "squared_energy_retained": 0.9905510641881837,
+      "squared_spectral_entropy": 0.3324114855945035
+    },
+    "base_model.model.deberta.encoder.layer.13.attention.self.value_proj": {
+      "A_shape": [
+        26,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        26
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 13,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.13.attention.self.value_proj",
+      "physical_factor_parameters": 53248,
+      "retained_rank": 26,
+      "squared_energy_retained": 0.9916931890614333,
+      "squared_spectral_entropy": 0.3988534373477003
+    },
+    "base_model.model.deberta.encoder.layer.14.attention.self.query_proj": {
+      "A_shape": [
+        26,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        26
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 14,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.14.attention.self.query_proj",
+      "physical_factor_parameters": 53248,
+      "retained_rank": 26,
+      "squared_energy_retained": 0.9902666962114779,
+      "squared_spectral_entropy": 0.4105537757764783
+    },
+    "base_model.model.deberta.encoder.layer.14.attention.self.value_proj": {
+      "A_shape": [
+        26,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        26
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 14,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.14.attention.self.value_proj",
+      "physical_factor_parameters": 53248,
+      "retained_rank": 26,
+      "squared_energy_retained": 0.9915587963860482,
+      "squared_spectral_entropy": 0.4621670129502117
+    },
+    "base_model.model.deberta.encoder.layer.15.attention.self.query_proj": {
+      "A_shape": [
+        27,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        27
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 15,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.15.attention.self.query_proj",
+      "physical_factor_parameters": 55296,
+      "retained_rank": 27,
+      "squared_energy_retained": 0.9910259432399569,
+      "squared_spectral_entropy": 0.43743087390822444
+    },
+    "base_model.model.deberta.encoder.layer.15.attention.self.value_proj": {
+      "A_shape": [
+        24,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        24
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 15,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.15.attention.self.value_proj",
+      "physical_factor_parameters": 49152,
+      "retained_rank": 24,
+      "squared_energy_retained": 0.9903331964935632,
+      "squared_spectral_entropy": 0.4036926214018412
+    },
+    "base_model.model.deberta.encoder.layer.16.attention.self.query_proj": {
+      "A_shape": [
+        24,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        24
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 16,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.16.attention.self.query_proj",
+      "physical_factor_parameters": 49152,
+      "retained_rank": 24,
+      "squared_energy_retained": 0.9916157506975871,
+      "squared_spectral_entropy": 0.2878593076397362
+    },
+    "base_model.model.deberta.encoder.layer.16.attention.self.value_proj": {
+      "A_shape": [
+        22,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        22
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 16,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.16.attention.self.value_proj",
+      "physical_factor_parameters": 45056,
+      "retained_rank": 22,
+      "squared_energy_retained": 0.9908067778079526,
+      "squared_spectral_entropy": 0.2932863744602917
+    },
+    "base_model.model.deberta.encoder.layer.17.attention.self.query_proj": {
+      "A_shape": [
+        28,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        28
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 17,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.17.attention.self.query_proj",
+      "physical_factor_parameters": 57344,
+      "retained_rank": 28,
+      "squared_energy_retained": 0.9907335586077046,
+      "squared_spectral_entropy": 0.5834904533147228
+    },
+    "base_model.model.deberta.encoder.layer.17.attention.self.value_proj": {
+      "A_shape": [
+        28,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        28
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 17,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.17.attention.self.value_proj",
+      "physical_factor_parameters": 57344,
+      "retained_rank": 28,
+      "squared_energy_retained": 0.9923537834938383,
+      "squared_spectral_entropy": 0.6164426121075237
+    },
+    "base_model.model.deberta.encoder.layer.18.attention.self.query_proj": {
+      "A_shape": [
+        29,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        29
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 18,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.18.attention.self.query_proj",
+      "physical_factor_parameters": 59392,
+      "retained_rank": 29,
+      "squared_energy_retained": 0.9917210142733512,
+      "squared_spectral_entropy": 0.6094956841769241
+    },
+    "base_model.model.deberta.encoder.layer.18.attention.self.value_proj": {
+      "A_shape": [
+        26,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        26
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 18,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.18.attention.self.value_proj",
+      "physical_factor_parameters": 53248,
+      "retained_rank": 26,
+      "squared_energy_retained": 0.9919331854620864,
+      "squared_spectral_entropy": 0.5220996012947763
+    },
+    "base_model.model.deberta.encoder.layer.19.attention.self.query_proj": {
+      "A_shape": [
+        19,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        19
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 19,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.19.attention.self.query_proj",
+      "physical_factor_parameters": 38912,
+      "retained_rank": 19,
+      "squared_energy_retained": 0.9911158683756728,
+      "squared_spectral_entropy": 0.1835307308831757
+    },
+    "base_model.model.deberta.encoder.layer.19.attention.self.value_proj": {
+      "A_shape": [
+        27,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        27
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 19,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.19.attention.self.value_proj",
+      "physical_factor_parameters": 55296,
+      "retained_rank": 27,
+      "squared_energy_retained": 0.990277243155439,
+      "squared_spectral_entropy": 0.6126378731099222
+    },
+    "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": {
+      "A_shape": [
+        26,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        26
+      ],
+      "energy_threshold": 0.946987935360014,
+      "global_singular_value_cutoff": null,
+      "layer_id": 2,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.2.attention.self.query_proj",
+      "physical_factor_parameters": 53248,
+      "retained_rank": 26,
+      "squared_energy_retained": 0.9504367758478613,
+      "squared_spectral_entropy": 0.8558860940969435
+    },
+    "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": {
+      "A_shape": [
+        10,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        10
+      ],
+      "energy_threshold": 0.946987935360014,
+      "global_singular_value_cutoff": null,
+      "layer_id": 2,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.2.attention.self.value_proj",
+      "physical_factor_parameters": 20480,
+      "retained_rank": 10,
+      "squared_energy_retained": 0.9512379094127024,
+      "squared_spectral_entropy": 0.26773819284755607
+    },
+    "base_model.model.deberta.encoder.layer.20.attention.self.query_proj": {
+      "A_shape": [
+        16,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        16
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 20,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.20.attention.self.query_proj",
+      "physical_factor_parameters": 32768,
+      "retained_rank": 16,
+      "squared_energy_retained": 0.9907730941997688,
+      "squared_spectral_entropy": 0.12999745859553896
+    },
+    "base_model.model.deberta.encoder.layer.20.attention.self.value_proj": {
+      "A_shape": [
+        16,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        16
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 20,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.20.attention.self.value_proj",
+      "physical_factor_parameters": 32768,
+      "retained_rank": 16,
+      "squared_energy_retained": 0.9909393465551368,
+      "squared_spectral_entropy": 0.21430266995187594
+    },
+    "base_model.model.deberta.encoder.layer.21.attention.self.query_proj": {
+      "A_shape": [
+        14,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        14
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 21,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.21.attention.self.query_proj",
+      "physical_factor_parameters": 28672,
+      "retained_rank": 14,
+      "squared_energy_retained": 0.9907432486562507,
+      "squared_spectral_entropy": 0.17198863341923035
+    },
+    "base_model.model.deberta.encoder.layer.21.attention.self.value_proj": {
+      "A_shape": [
+        17,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        17
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 21,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.21.attention.self.value_proj",
+      "physical_factor_parameters": 34816,
+      "retained_rank": 17,
+      "squared_energy_retained": 0.9904956347858775,
+      "squared_spectral_entropy": 0.3325144727380582
+    },
+    "base_model.model.deberta.encoder.layer.22.attention.self.query_proj": {
+      "A_shape": [
+        8,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        8
+      ],
+      "energy_threshold": 0.9753892947373866,
+      "global_singular_value_cutoff": null,
+      "layer_id": 22,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.22.attention.self.query_proj",
+      "physical_factor_parameters": 16384,
+      "retained_rank": 8,
+      "squared_energy_retained": 0.9761416494657851,
+      "squared_spectral_entropy": 0.19931263583164194
+    },
+    "base_model.model.deberta.encoder.layer.22.attention.self.value_proj": {
+      "A_shape": [
+        10,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        10
+      ],
+      "energy_threshold": 0.9753892947373866,
+      "global_singular_value_cutoff": null,
+      "layer_id": 22,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.22.attention.self.value_proj",
+      "physical_factor_parameters": 20480,
+      "retained_rank": 10,
+      "squared_energy_retained": 0.9777464370738236,
+      "squared_spectral_entropy": 0.2927935543460736
+    },
+    "base_model.model.deberta.encoder.layer.23.attention.self.query_proj": {
+      "A_shape": [
+        2,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        2
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 23,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.23.attention.self.query_proj",
+      "physical_factor_parameters": 4096,
+      "retained_rank": 2,
+      "squared_energy_retained": 0.9967978745346284,
+      "squared_spectral_entropy": 0.013910410520231006
+    },
+    "base_model.model.deberta.encoder.layer.23.attention.self.value_proj": {
+      "A_shape": [
+        8,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        8
+      ],
+      "energy_threshold": 0.99,
+      "global_singular_value_cutoff": null,
+      "layer_id": 23,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.23.attention.self.value_proj",
+      "physical_factor_parameters": 16384,
+      "retained_rank": 8,
+      "squared_energy_retained": 0.9913221235552344,
+      "squared_spectral_entropy": 0.13522354704697018
+    },
+    "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": {
+      "A_shape": [
+        18,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        18
+      ],
+      "energy_threshold": 0.843768183834253,
+      "global_singular_value_cutoff": null,
+      "layer_id": 3,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.3.attention.self.query_proj",
+      "physical_factor_parameters": 36864,
+      "retained_rank": 18,
+      "squared_energy_retained": 0.8496653568126681,
+      "squared_spectral_entropy": 0.8481350249927968
+    },
+    "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": {
+      "A_shape": [
+        7,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        7
+      ],
+      "energy_threshold": 0.843768183834253,
+      "global_singular_value_cutoff": null,
+      "layer_id": 3,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.3.attention.self.value_proj",
+      "physical_factor_parameters": 14336,
+      "retained_rank": 7,
+      "squared_energy_retained": 0.8442206457532766,
+      "squared_spectral_entropy": 0.5406050396235743
+    },
+    "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": {
+      "A_shape": [
+        19,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        19
+      ],
+      "energy_threshold": 0.8583837801540217,
+      "global_singular_value_cutoff": null,
+      "layer_id": 4,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.4.attention.self.query_proj",
+      "physical_factor_parameters": 38912,
+      "retained_rank": 19,
+      "squared_energy_retained": 0.8690673911568854,
+      "squared_spectral_entropy": 0.8168928516359024
+    },
+    "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": {
+      "A_shape": [
+        10,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        10
+      ],
+      "energy_threshold": 0.8583837801540217,
+      "global_singular_value_cutoff": null,
+      "layer_id": 4,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.4.attention.self.value_proj",
+      "physical_factor_parameters": 20480,
+      "retained_rank": 10,
+      "squared_energy_retained": 0.8655310568527639,
+      "squared_spectral_entropy": 0.5888258223952016
+    },
+    "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": {
+      "A_shape": [
+        13,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        13
+      ],
+      "energy_threshold": 0.8341086912105541,
+      "global_singular_value_cutoff": null,
+      "layer_id": 5,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.5.attention.self.query_proj",
+      "physical_factor_parameters": 26624,
+      "retained_rank": 13,
+      "squared_energy_retained": 0.8351570020759971,
+      "squared_spectral_entropy": 0.7088364720617231
+    },
+    "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": {
+      "A_shape": [
+        4,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        4
+      ],
+      "energy_threshold": 0.8341086912105541,
+      "global_singular_value_cutoff": null,
+      "layer_id": 5,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.5.attention.self.value_proj",
+      "physical_factor_parameters": 8192,
+      "retained_rank": 4,
+      "squared_energy_retained": 0.8378832707581017,
+      "squared_spectral_entropy": 0.40536745091713294
+    },
+    "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": {
+      "A_shape": [
+        18,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        18
+      ],
+      "energy_threshold": 0.9593383401833032,
+      "global_singular_value_cutoff": null,
+      "layer_id": 6,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.6.attention.self.query_proj",
+      "physical_factor_parameters": 36864,
+      "retained_rank": 18,
+      "squared_energy_retained": 0.9593498930805904,
+      "squared_spectral_entropy": 0.4415082781876079
+    },
+    "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": {
+      "A_shape": [
+        15,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        15
+      ],
+      "energy_threshold": 0.9593383401833032,
+      "global_singular_value_cutoff": null,
+      "layer_id": 6,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.6.attention.self.value_proj",
+      "physical_factor_parameters": 30720,
+      "retained_rank": 15,
+      "squared_energy_retained": 0.9630703543296759,
+      "squared_spectral_entropy": 0.356680945662149
+    },
+    "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": {
+      "A_shape": [
+        23,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        23
+      ],
+      "energy_threshold": 0.969202381516967,
+      "global_singular_value_cutoff": null,
+      "layer_id": 7,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.7.attention.self.query_proj",
+      "physical_factor_parameters": 47104,
+      "retained_rank": 23,
+      "squared_energy_retained": 0.9733299050389568,
+      "squared_spectral_entropy": 0.4937623553564115
+    },
+    "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": {
+      "A_shape": [
+        17,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        17
+      ],
+      "energy_threshold": 0.969202381516967,
+      "global_singular_value_cutoff": null,
+      "layer_id": 7,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.7.attention.self.value_proj",
+      "physical_factor_parameters": 34816,
+      "retained_rank": 17,
+      "squared_energy_retained": 0.9705292403052671,
+      "squared_spectral_entropy": 0.414737160328616
+    },
+    "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": {
+      "A_shape": [
+        18,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        18
+      ],
+      "energy_threshold": 0.9656247025343403,
+      "global_singular_value_cutoff": null,
+      "layer_id": 8,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.8.attention.self.query_proj",
+      "physical_factor_parameters": 36864,
+      "retained_rank": 18,
+      "squared_energy_retained": 0.9694733938291564,
+      "squared_spectral_entropy": 0.3570042825168005
+    },
+    "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": {
+      "A_shape": [
+        17,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        17
+      ],
+      "energy_threshold": 0.9656247025343403,
+      "global_singular_value_cutoff": null,
+      "layer_id": 8,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.8.attention.self.value_proj",
+      "physical_factor_parameters": 34816,
+      "retained_rank": 17,
+      "squared_energy_retained": 0.9667234645203236,
+      "squared_spectral_entropy": 0.42699194128309237
+    },
+    "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": {
+      "A_shape": [
+        26,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        26
+      ],
+      "energy_threshold": 0.9888346659364449,
+      "global_singular_value_cutoff": null,
+      "layer_id": 9,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.9.attention.self.query_proj",
+      "physical_factor_parameters": 53248,
+      "retained_rank": 26,
+      "squared_energy_retained": 0.9890162955350017,
+      "squared_spectral_entropy": 0.3943761778019357
+    },
+    "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": {
+      "A_shape": [
+        21,
+        1024
+      ],
+      "B_shape": [
+        1024,
+        21
+      ],
+      "energy_threshold": 0.9888346659364449,
+      "global_singular_value_cutoff": null,
+      "layer_id": 9,
+      "parent_rank": 32,
+      "peft_module_name": "deberta.encoder.layer.9.attention.self.value_proj",
+      "physical_factor_parameters": 43008,
+      "retained_rank": 21,
+      "squared_energy_retained": 0.9890768154243931,
+      "squared_spectral_entropy": 0.33012111870581917
+    }
+  },
+  "pruned_lora_weight_file_bytes": 11774472,
+  "rank_histogram": {
+    "10": 3,
+    "13": 1,
+    "14": 2,
+    "15": 1,
+    "16": 2,
+    "17": 4,
+    "18": 4,
+    "19": 2,
+    "2": 1,
+    "21": 1,
+    "22": 1,
+    "23": 2,
+    "24": 2,
+    "25": 4,
+    "26": 6,
+    "27": 2,
+    "28": 2,
+    "29": 2,
+    "30": 1,
+    "4": 1,
+    "6": 1,
+    "7": 1,
+    "8": 2
+  },
+  "relative_budget_error": 0.0004339217679848387,
+  "reload_validation": "passed",
+  "target_in_reachable_range": true,
+  "target_parameter_fraction": 0.6,
+  "target_parameters": 1887437,
+  "threshold_parameter": 1.0980691401410925,
+  "thresholds_by_layer": {
+    "0": 0.8,
+    "1": 0.8,
+    "10": 0.99,
+    "11": 0.99,
+    "12": 0.99,
+    "13": 0.99,
+    "14": 0.99,
+    "15": 0.99,
+    "16": 0.99,
+    "17": 0.99,
+    "18": 0.99,
+    "19": 0.99,
+    "2": 0.946987935360014,
+    "20": 0.99,
+    "21": 0.99,
+    "22": 0.9753892947373866,
+    "23": 0.99,
+    "3": 0.843768183834253,
+    "4": 0.8583837801540217,
+    "5": 0.8341086912105541,
+    "6": 0.9593383401833032,
+    "7": 0.969202381516967,
+    "8": 0.9656247025343403,
+    "9": 0.9888346659364449
+  },
+  "use_rslora": false,
+  "validation": {
+    "accuracy": 0.9061371841155235,
+    "loss": 0.32216284583721844,
+    "macro_f1": 0.9055945889261745,
+    "num_examples": 277
+  },
+  "validation_delta_vs_parent": {
+    "accuracy": 0.0,
+    "loss": -0.00022236816585063934,
+    "macro_f1": 0.0
+  }
+}

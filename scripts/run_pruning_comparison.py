@@ -34,7 +34,7 @@ from transformers import (
     DataCollatorWithPadding,
 )
 
-from gars.evaluation import evaluate_sequence_classifier
+from gars.evaluation import evaluate_sequence_classifier, loss_delta_vs_recorded
 from gars.export import alpha_for_preserved_scaling, peft_module_pattern_key
 from gars.importance import (
     cyclically_shift_importance,
@@ -979,8 +979,13 @@ def main() -> None:
         parent_validation = metadata["final_validation"]
         differences = {
             key: float(validation[key]) - float(parent_validation[key])
-            for key in ("accuracy", "macro_f1", "loss")
+            for key in ("accuracy", "macro_f1")
         }
+        # Older parent records hold the mean of batch means as "loss"; compare
+        # like with like instead of mixing the two definitions.
+        differences["loss"], differences["loss_definition"] = loss_delta_vs_recorded(
+            validation, parent_validation
+        )
         report["importance_assignment"] = importance_assignment
         report["control"] = control_metadata.get(method)
         report["tau_bounds"] = [gars_cfg["tau_min"], gars_cfg["tau_max"]]

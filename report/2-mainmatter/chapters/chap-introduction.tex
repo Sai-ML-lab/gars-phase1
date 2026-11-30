@@ -88,12 +88,13 @@ The pruning pipeline itself works well. On RTE, a rank-32 adapter could be cut
 to 10\% of its LoRA factor parameters after training while losing at most half a
 point of accuracy, and the pruned adapter beat a rank-8 adapter of identical
 size trained from scratch by 6.4 points. The gradient signal, on the other hand,
-added little. Across five budgets and three seeds, no GARS comparison against
-another rule was statistically significant, and a control that replaced the
+added little. Across five budgets and three seeds, no comparison of GARS with
+another allocation rule was statistically significant, and a control that replaced the
 gradient profile with plain layer depth made almost the same predictions as
-GARS. A layer-ablation study showed why: only the last Transformer block
-mattered when its adapter was removed, every signal identified that block, and
-none of them could rank the remaining blocks. These findings shape the Phase~2
+GARS. A layer-ablation study suggests why. Removing the last Transformer block's
+adapter raised the validation loss far more than removing any other single
+block; every signal identified that block, and none of them could rank the
+remaining blocks. These findings shape the Phase~2
 plan described in Chapter~\ref{chap:timeline}.
 
 \section{Organisation of the report}

@@ -1,11 +1,11 @@
 \chapter{Reproducibility}
 \label{app:repro}
 
-All code, configuration files and summary results are in the project
-repository. The main entry points are listed in Table~\ref{tab:scripts}. Each
-script writes JSON with the seed, configuration, package versions and pinned
-model revision, so every number in Chapter~\ref{chap:results} can be traced to
-a file.
+The code, configuration files, unit tests and the scripts used for the
+experiments are in the project repository; the main entry points are listed in
+Table~\ref{tab:scripts}. Each script writes JSON with the seed, configuration,
+package versions and, for all runs after the first three base/RTE parents, the
+pinned model revision.
 
 \begin{table}[htbp]
 \centering
@@ -31,5 +31,73 @@ Script & Purpose \\
 \end{table}
 
 The pinned model revisions are \texttt{8ccc9b6f} for DeBERTa-v3-base and
-\texttt{8869586e} for DeBERTa-v3-large. The test suite runs with
+\texttt{8869586e} for DeBERTa-v3-large. The metadata of the three
+DeBERTa-v3-base RTE parent runs has no revision recorded; the cached weights
+used at the time were checked to be identical to the pinned revision, but the
+revision each run resolved cannot be confirmed from its own record. The test suite runs with
 \texttt{python -m pytest -q}.
+
+\section*{V2 result files}
+
+The per-seed results of the V2 experiments, including the per-example
+predictions, are kept in the repository under \path{results/}.
+Table~\ref{tab:manifest} lists these files. The paired tests and bootstrap
+intervals in Chapter~\ref{chap:results} can be recomputed from the prediction
+files with \path{scripts/analyze_paired_statistics.py}, which also writes the
+study-wide Holm table. In the stored prediction files the per-example losses are
+rounded to five significant figures, so a recomputed loss interval can differ
+from the reported one in the fifth decimal place; accuracy, McNemar counts and
+$p$-values are reproduced exactly. Trained adapter weights are not included
+because of their size.
+
+\begin{table}[htbp]
+\centering
+\caption[V2 result files in the repository]{V2 result files in the repository. ``Per seed'' files exist for seeds 42, 123 and 999; sweep files also exist for each of the five budgets.}
+\label{tab:manifest}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.56\textwidth}r>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+Path & Files & Content \\
+\midrule
+\path{v2_budget_sweep/rte/frac_*/seed_*/comparison_summary.json} & 15 & Metrics of every rule at one budget and seed \\
+\path{v2_budget_sweep/rte/frac_*/seed_*/<rule>/allocation.json} & 75 & Per-module ranks, thresholds and metrics \\
+\path{v2_budget_sweep/rte/frac_*/seed_*/parent/parent_evaluation.json} & 15 & Reloaded parent check \\
+\path{v2_budget_sweep/rte/frac_*/seed_*/<rule or parent>/predictions.json} & 90 & Per-example labels, predictions, correctness and loss \\
+\path{v2_budget_sweep/rte/analysis/}, \path{sweep_manifest.json} & 5 & Sweep settings, aggregates, paired tests, study-wide Holm \\
+\path{v2_small_lora_rte_r8/seed_*/}, \path{v2_small_lora_rte_r19/seed_*/} & 18 & Run metadata, gradient profiles and per-example predictions \\
+\path{v2_signal_reliability/rte/} & 9 & Ablation, signals and correlations \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{V1 result files}
+
+The V1 summaries are kept in the same way, without per-example predictions.
+Table~\ref{tab:manifest-v1} lists them. The V1 tables in
+Chapter~\ref{chap:results} can be checked against the per-seed comparison
+summaries and the aggregate files. For the DeBERTa-v3-large parents, the reload
+check file is present for two of the three seeds.
+
+\begin{table}[htbp]
+\centering
+\caption[V1 result files in the repository]{V1 result files in the repository under \path{results/}, for seeds 42, 123 and 999.}
+\label{tab:manifest-v1}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\textwidth}r>{\raggedright\arraybackslash}p{0.40\textwidth}@{}}
+\toprule
+Path & Files & Content \\
+\midrule
+\path{v1_parent_rte/}, \path{v1_parent_mrpc/} & 18 & Parent run metadata, block gradients, reload checks \\
+\path{v1_parent_deberta_large_rte/} & 8 & Large parent metadata, block gradients, two reload checks \\
+\path{v1_parent_deberta_large_rte_stepwise/} & 6 & Large parents with the 50-step gradient profile \\
+\path{v1_pruned/} & 14 & Base/RTE comparison summaries, allocations, aggregate and mechanism analysis \\
+\path{v1_pruned_mrpc/} & 15 & MRPC comparison summaries, allocations, aggregate, mechanism and temporal analysis \\
+\path{v1_pruned_deberta_large_rte/} & 13 & Large/RTE comparison summaries, allocations and aggregate \\
+\path{v1_pruned_deberta_large_rte_stepwise/} & 7 & Large/RTE stepwise comparisons and temporal analysis \\
+\path{v1_beta_sweep/} & 36 & $\beta$ sweep configurations, per-seed results and summary \\
+\path{v1_gradient_permutation/} & 68 & Cyclic-shift control, per shift and seed, with summary \\
+\path{v1_latency/} & 14 & Latency measurements per adapter and seed, with summary \\
+\bottomrule
+\end{tabular}
+\end{table}
+

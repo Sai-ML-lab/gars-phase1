@@ -1,0 +1,68 @@
+{
+  "absolute_metric_differences": {
+    "accuracy": 0.0,
+    "loss": 3.4059797204832876e-09,
+    "macro_f1": 0.0
+  },
+  "base_model": "microsoft/deberta-v3-base",
+  "base_model_parameter_dtype": "torch.float32",
+  "base_model_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+  "device": "mps",
+  "loss_tolerance": 0.0001,
+  "reference_validation": {
+    "accuracy": 0.8303249097472925,
+    "loss": 0.4475828063275133,
+    "macro_f1": 0.8288167462164544,
+    "num_examples": 277
+  },
+  "reload_validation": "passed",
+  "reloaded_model_parameter_dtype": "torch.float32",
+  "reloaded_validation": {
+    "accuracy": 0.8303249097472925,
+    "loss": 0.447582809733493,
+    "macro_f1": 0.8288167462164544,
+    "num_examples": 277
+  },
+  "seed": 999,
+  "tensor_inventory": {
+    "adapter_tensor_count": 52,
+    "classifier_tensor_count": 2,
+    "lora_factor_parameter_count": 1179648,
+    "lora_module_count": 24,
+    "lora_modules": {
+      "base_model.model.deberta.encoder.layer.0.attention.self.query_proj": 32,
+      "base_model.model.deberta.encoder.layer.0.attention.self.value_proj": 32,
+      "base_model.model.deberta.encoder.layer.1.attention.self.query_proj": 32,
+      "base_model.model.deberta.encoder.layer.1.attention.self.value_proj": 32,
+      "base_model.model.deberta.encoder.layer.10.attention.self.query_proj": 32,
+      "base_model.model.deberta.encoder.layer.10.attention.self.value_proj": 32,
+      "base_model.model.deberta.encoder.layer.11.attention.self.query_proj": 32,
+      "base_model.model.deberta.encoder.layer.11.attention.self.value_proj": 32,
+      "base_model.model.deberta.encoder.layer.2.attention.self.query_proj": 32,
+      "base_model.model.deberta.encoder.layer.2.attention.self.value_proj": 32,
+      "base_model.model.deberta.encoder.layer.3.attention.self.query_proj": 32,
+      "base_model.model.deberta.encoder.layer.3.attention.self.value_proj": 32,
+      "base_model.model.deberta.encoder.layer.4.attention.self.query_proj": 32,
+      "base_model.model.deberta.encoder.layer.4.attention.self.value_proj": 32,
+      "base_model.model.deberta.encoder.layer.5.attention.self.query_proj": 32,
+      "base_model.model.deberta.encoder.layer.5.attention.self.value_proj": 32,
+      "base_model.model.deberta.encoder.layer.6.attention.self.query_proj": 32,
+      "base_model.model.deberta.encoder.layer.6.attention.self.value_proj": 32,
+      "base_model.model.deberta.encoder.layer.7.attention.self.query_proj": 32,
+      "base_model.model.deberta.encoder.layer.7.attention.self.value_proj": 32,
+      "base_model.model.deberta.encoder.layer.8.attention.self.query_proj": 32,
+      "base_model.model.deberta.encoder.layer.8.attention.self.value_proj": 32,
+      "base_model.model.deberta.encoder.layer.9.attention.self.query_proj": 32,
+      "base_model.model.deberta.encoder.layer.9.attention.self.value_proj": 32
+    },
+    "lora_rank_histogram": {
+      "32": 24
+    },
+    "pooler_tensor_count": 2,
+    "tensor_dtypes": [
+      "torch.float32"
+    ],
+    "weights_file": "results/v1_parent_rte/seed_999/parent_adapter/adapter_model.safetensors",
+    "weights_file_bytes": 7094672
+  }
+}

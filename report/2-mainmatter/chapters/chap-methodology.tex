@@ -53,8 +53,12 @@ is the model used in the AdaLoRA and Act-LoRA papers
 against theirs, and because it trains in minutes on a laptop GPU, which made
 three seeds and many pruning variants affordable. DeBERTa-v3-large, with 24
 blocks and hidden size 1024, was used to test whether the findings hold at a
-second scale. Both models were loaded at a pinned Hugging Face revision so that
-every reload used the same weights.
+second scale. All pruning, reload and evaluation runs load each model at a pinned Hugging
+Face revision. The three DeBERTa-v3-base RTE parents were trained before the
+revision was written to the run metadata, so their records leave it empty. A
+later check found that the weights and configuration in the local cache at that
+time were identical to those of the pinned revision, but the exact revision
+each of those three training runs resolved was not recorded.
 
 LoRA was applied to the query and value projections of every self-attention
 block, following the original LoRA paper \citep{hu2022lora}. This gives 24
@@ -79,6 +83,18 @@ set. Three seeds (42, 123 and 999) were used for every experiment, because
 fine-tuning on RTE and MRPC is known to vary strongly with the seed
 \citep{dodge2020finetuning, mosbach2021stability}.
 
+One detail of the accumulation affects the RTE parents. Each micro-batch loss
+is divided by the number of micro-batches in its accumulation group, so all
+micro-batches in a group have equal weight. RTE has 2{,}490 training examples,
+which leaves a short last micro-batch in every epoch: 2 examples at batch size
+8 for the base model, grouped with one full micro-batch, and 2 examples at
+batch size 4 for the large model, grouped with two full ones. In the last
+update of each epoch those 2 examples therefore count as much as a full
+micro-batch, instead of in proportion to their number. This touches three of
+the 468 updates of each run, one of which falls in the 50-step gradient
+window, and the runs were kept as trained rather than retrained. MRPC is not
+affected, because its last accumulation group contains a single micro-batch.
+
 \section{Gradient importance}
 
 The importance of block $l$ at optimiser step $t$ is the joint Frobenius norm of
@@ -89,13 +105,20 @@ all LoRA factor gradients in that block,
   \bigl\| \nabla B_{l,m}^{(t)} \bigr\|_F^2 \Bigr)^{1/2}.
   \label{eq:grad-norm}
 \end{equation}
-It is captured after gradient accumulation and before the optimiser step, so it
-is exactly the gradient that the update uses. A single step is noisy, so GARS
+It is captured after gradient accumulation but before global-norm clipping.
+Clipping multiplies every layer's gradient by the same factor, so the ranking of
+layers and the ratios $g_l/\bar{g}$ that GARS uses are unchanged, but the
+recorded absolute norm is not the clipped gradient that the optimiser applies
+on steps where clipping is active. A single step is noisy, so GARS
 uses the mean over the final $T = 50$ updates,
 $g_l = \frac{1}{T}\sum_{t} g_l^{(t)}$. The final window was chosen because the
 pruning happens after training and the signal should describe the adapter as it
-ends up, not as it started. All 50 step-level values are also stored, which
-allows the stability of the ranking over time to be measured.
+ends up, not as it started. The amount of gradient history kept changed during
+the project. The first base/RTE parents stored only this 50-step mean, so their
+ranking cannot be followed step by step. The trainer was then extended to store
+all 50 step-level profiles as well, and the large/RTE and base/MRPC parents
+were trained with that version. The temporal stability analysis in
+Chapter~\ref{chap:results} is therefore limited to those two settings.
 
 \section{Spectral decomposition of the adapters}
 
@@ -235,9 +258,12 @@ suggestion of \citet{dawadikar2026actlora} that activation norms are a better
 signal.
 
 \paragraph{Small LoRA from scratch.} Adapters of rank 19 and rank 8, trained
-directly with the same recipe and $\alpha = 2r$. Their factor counts
-(700{,}416 and 294{,}912) match the 60\% and 25\% budgets, so they answer
-whether training large and pruning is better than training small.
+directly with the same recipe and $\alpha = 2r$. The rank-8 adapter has
+294{,}912 factor parameters, exactly the 25\% budget. No integer rank gives
+exactly the 60\% budget of 708{,}096; rank 19 is the closest, with 700{,}416
+parameters, or 1.1\% fewer than the pruned adapters it is compared with. The
+two adapters answer whether training large and then pruning is better than
+training small from the start.
 
 \section{Ablation-based reference for layer importance}
 
@@ -246,7 +272,11 @@ block. Following the head-ablation method of \citet{michel2019sixteen}, the
 LoRA update of block $l$ is switched off by setting its scale to zero, the
 validation loss is measured, and the scale is restored. The rise in loss,
 $\Delta\mathcal{L}_l = \mathcal{L}_{\setminus l} - \mathcal{L}$, is the
-reference importance of the block. Each signal (gradient norm, LoRA output
+reference importance of the block. This is a single-block measure: it shows
+what happens when one block's update is removed while all others stay, and it
+cannot see interactions. Two blocks that each look unimportant on their own may
+matter together, and a block may look unimportant because another block can
+make up for it. Each signal (gradient norm, LoRA output
 norm, input norm, spectral entropy, spectral flatness and plain depth) is then
 compared with $\Delta\mathcal{L}_l$ by Spearman rank correlation within each
 seed. Because many of these signals trend with depth, a partial Spearman
@@ -262,6 +292,7 @@ which is 0 when all energy sits in one direction and 1 when it is spread evenly
 to the arithmetic mean of the $\sigma_i^2$.
 
 \section{Evaluation metrics}
+\label{sec:metrics}
 
 Several metrics are reported because each answers a different question, and
 because the examiners asked for a broader comparison than accuracy alone.
@@ -277,7 +308,19 @@ MRPC, where about two thirds of the pairs are paraphrases
 \paragraph{Validation cross-entropy loss} is sensitive to changes in confidence
 that do not flip any prediction. Pruning often leaves every prediction intact
 while making the model slightly less certain, and loss is the metric that
-shows this.
+shows this. Two definitions of the average loss appear in this report, and they
+should not be mixed. The V1 runs report the mean of
+the per-batch mean losses, which gives the examples in a short final batch more
+weight than the others. With 277 RTE validation examples the last batch holds 5
+examples at batch size 8 (base model) and a single example at batch size 4
+(large model). MRPC is not affected, because 408 is a multiple of 8. All V2 losses (the
+budget-sweep means, the paired differences and their bootstrap intervals, and
+the layer-ablation reference) use the per-example mean instead. On the base/RTE
+parents the two definitions differ by about 0.003 (0.4444 against 0.4473), which
+is larger than several of the differences between allocation rules, so V1 and
+V2 losses should not be compared directly. The evaluation code now reports the
+per-example mean by default and keeps the batch mean as a separate field.
+Comparisons within one table always use a single definition.
 
 \paragraph{Physical factor parameters and file size.} The count from
 Equation~\eqref{eq:budget}, and the size in bytes of the saved
@@ -300,15 +343,34 @@ which exactly one of them is right \citep{mcnemar1947note}. With $n_{01}$ and
 $n_{10}$ such examples, the two-sided $p$-value comes from a binomial test of
 $n_{01}$ out of $n_{01}+n_{10}$ trials with probability one half. This test has
 good type~I error control for comparing classifiers on one test set
-\citep{dietterich1998approximate}. The test is run for each seed, and the $p$-values
-within each budget are adjusted with Holm's procedure \citep{holm1979simple}.
+\citep{dietterich1998approximate}.
 
-For effect sizes, the per-example differences in correctness and in loss are
-resampled with a paired bootstrap \citep{efron1993bootstrap}: 10{,}000
-resamples, the same example indices for all seeds in a resample, and 95\%
-percentile intervals. Pooling over seeds this way keeps the pairing and gives
-intervals for the mean difference over $3 \times 277 = 831$ paired predictions on
-RTE. Correlations between signals are descriptive: with 12 blocks per seed and
+Hypothesis tests and effect sizes are computed at two different levels, and the
+report keeps them apart. The McNemar test is run separately for each seed, on
+the 277 paired predictions of that seed, because predictions from different
+seeds share the same examples and are not independent draws. At a given budget
+every comparison of GARS with another rule (and with the parent or a small
+adapter where present) is tested for each of the three seeds, and all of these
+$p$-values together are adjusted with Holm's procedure \citep{holm1979simple}.
+A comparison is called significant only if at least one seed's adjusted
+$p$-value is below 0.05; the tables report the smallest adjusted $p$-value
+across seeds. This family is defined per budget, so it does not correct for
+the five budgets having been tested separately. For that reason the
+analysis also reports a study-wide Holm adjustment over all 81 comparator,
+seed and budget tests of the V2 sweep, and any result that is significant only
+under the per-budget correction is treated as exploratory. The counts of discordant predictions in the tables are summed over
+the three seeds and are descriptive.
+
+For effect sizes, a paired bootstrap \citep{efron1993bootstrap} is used with
+the validation example as the resampling unit. For each of the 277 RTE
+examples the difference in correctness (or in loss) between the two rules is
+first averaged over the three seeds, so that each example carries its three
+seed results together. The 277 example-level differences are then resampled
+with replacement 10{,}000 times, and the 95\% percentile interval of the
+resampled means is reported. The interval is therefore over 277 paired example
+units, not over 831 independent observations; the three seeds of an example are
+never separated. These intervals describe the size of an effect averaged over seeds;
+they are not a fourth test, and no $p$-value is computed from them. Correlations between signals are descriptive: with 12 blocks per seed and
 three seeds they do not support significance claims, and none are made.
 
 \section{Software and hardware}
@@ -317,6 +379,6 @@ The code is written in Python with PyTorch \citep{paszke2019pytorch},
 Hugging Face Transformers \citep{wolf2020transformers}, PEFT and Datasets, with
 SciPy for the statistical tests. All experiments ran on an Apple M5~Max laptop
 using the Metal (MPS) backend in 32-bit floating point. The repository contains
-89 unit tests covering the SVD truncation, budget calibration, threshold rule,
+96 unit tests covering the SVD truncation, budget calibration, threshold rule,
 export patterns, statistics and reliability code, and an offline smoke test
 that runs the whole V2 pipeline on a tiny model.

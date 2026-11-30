@@ -1,0 +1,60 @@
+{
+  "base_model": "microsoft/deberta-v3-base",
+  "base_model_revision": "8ccc9b6f36199bec6961081d44eb72fb3f7353f3",
+  "dataset": {
+    "config": "rte",
+    "max_length": 256,
+    "name": "nyu-mll/glue",
+    "train_split": "train",
+    "validation_split": "validation"
+  },
+  "note": "Post-hoc SVD truncation of the same parent adapter. Physical ranks are read back from the reloaded PEFT modules and LoRA scaling is checked against the original parent multiplier.",
+  "parent_lora_A_B_parameters": 1179648,
+  "parent_validation": {
+    "accuracy": 0.8447653429602888,
+    "loss": 0.43382309483630316,
+    "macro_f1": 0.8435911914172783,
+    "num_examples": 277
+  },
+  "policies": {
+    "gars": {
+      "achieved_parameters": 708096,
+      "adapter_weight_file_bytes": 5208432,
+      "parameter_reduction_fraction": 0.39973958333333337,
+      "rank_histogram": {
+        "12": 2,
+        "16": 1,
+        "17": 1,
+        "18": 1,
+        "2": 1,
+        "21": 2,
+        "22": 2,
+        "23": 1,
+        "25": 1,
+        "26": 3,
+        "27": 2,
+        "29": 2,
+        "30": 1,
+        "6": 1,
+        "7": 1,
+        "8": 1,
+        "9": 1
+      },
+      "reload_validation": "passed",
+      "validation": {
+        "accuracy": 0.8447653429602888,
+        "loss": 0.43363595977425573,
+        "macro_f1": 0.8435911914172783,
+        "num_examples": 277
+      },
+      "validation_delta_vs_parent": {
+        "accuracy": 0.0,
+        "loss": -0.0001871350620474277,
+        "macro_f1": 0.0
+      }
+    }
+  },
+  "seed": 123,
+  "target_parameter_fraction": 0.6,
+  "target_parameters": 707789
+}

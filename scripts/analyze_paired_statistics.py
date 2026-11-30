@@ -111,6 +111,7 @@ def analyze(
     n_resamples: int,
 ) -> dict[str, Any]:
     output: dict[str, Any] = {"reference": reference, "fractions": {}}
+    study_p_values: dict[str, float] = {}
     for fraction in sorted(sweep, reverse=True):
         seeds = sorted(sweep[fraction])
         methods = sorted({m for s in seeds for m in sweep[fraction][s]})
@@ -129,6 +130,22 @@ def analyze(
                     )
                     for key in ("accuracy", "macro_f1", "loss", "mean_example_loss")
                 },
+                # New records store the batch mean as "mean_batch_loss" and the
+                # per-example mean as "loss"; older ones only have "loss", which
+                # then holds the batch mean.
+                "batch_mean_loss": descriptive_stats([
+                    float(row["mean_batch_loss"] if "mean_batch_loss" in row else row["loss"])
+                    for row in metric_rows
+                    if "mean_batch_loss" in row or "loss" in row
+                ]),
+                # Recomputed from the saved per-example losses, so it is the
+                # size-weighted mean even for runs whose "loss" field holds the
+                # older unweighted mean of batch means.
+                "per_example_loss": descriptive_stats([
+                    float(np.mean(sweep[fraction][s][method]["predictions"]["example_loss"]))
+                    for s in present
+                    if "example_loss" in sweep[fraction][s][method]["predictions"]
+                ]),
             }
 
         comparisons: dict[str, Any] = {}
@@ -176,10 +193,18 @@ def analyze(
         for key, value in adjusted.items():
             comparator, seed = key.split("|")
             comparisons[comparator]["mcnemar_by_seed"][seed]["holm_adjusted_p"] = value
+            study_p_values[f"{fraction:.2f}|{key}"] = p_values[key]
         output["fractions"][f"{fraction:.2f}"] = {
             "aggregate": aggregate,
             "comparisons_vs_reference": comparisons,
         }
+    # Study-wide family: every comparator x seed test at every budget.
+    study_adjusted = holm_bonferroni(study_p_values)
+    for key, value in study_adjusted.items():
+        fraction_label, comparator, seed = key.split("|")
+        block = output["fractions"][fraction_label]["comparisons_vs_reference"]
+        block[comparator]["mcnemar_by_seed"][seed]["holm_adjusted_p_study"] = value
+    output["n_mcnemar_tests_study"] = len(study_p_values)
     return output
 
 
@@ -203,39 +228,46 @@ def write_outputs(result: dict[str, Any], output_dir: Path) -> None:
         writer.writerow([
             "fraction", "method", "n_seeds", "achieved_parameters",
             "accuracy_mean", "accuracy_sd", "macro_f1_mean", "macro_f1_sd",
-            "loss_mean", "loss_sd",
+            "loss_mean", "loss_sd", "batch_mean_loss_mean", "batch_mean_loss_sd",
         ])
         for fraction, block in result["fractions"].items():
             lines += [
                 f"## Fraction kept: {fraction}",
                 "",
-                "| Method | A/B parameters | Accuracy | Macro-F1 | Loss |",
+                "| Method | A/B parameters | Accuracy | Macro-F1 | Loss (per example) |",
                 "| --- | ---: | ---: | ---: | ---: |",
             ]
             for method, agg in block["aggregate"].items():
                 params = ", ".join(str(p) for p in agg["achieved_parameters"]) or "n/a"
                 lines.append(
                     f"| {method} | {params} | {_fmt(agg['accuracy'])} | "
-                    f"{_fmt(agg['macro_f1'])} | {_fmt(agg['loss'])} |"
+                    f"{_fmt(agg['macro_f1'])} | {_fmt(agg['per_example_loss'])} |"
                 )
                 writer.writerow([
                     fraction, method, agg["accuracy"]["n"], params,
                     agg["accuracy"]["mean"], agg["accuracy"]["sample_std"],
                     agg["macro_f1"]["mean"], agg["macro_f1"]["sample_std"],
-                    agg["loss"]["mean"], agg["loss"]["sample_std"],
+                    agg["per_example_loss"]["mean"], agg["per_example_loss"]["sample_std"],
+                    agg["batch_mean_loss"]["mean"], agg["batch_mean_loss"]["sample_std"],
                 ])
             lines += [
                 "",
                 (
-                    f"{reference} minus comparator, pooled over seeds (95% bootstrap CI over "
-                    "examples); McNemar min Holm-adjusted p over seeds."
+                    f"{reference} minus comparator. Differences and 95% CIs: paired bootstrap "
+                    "over the validation examples: each example's difference is averaged over "
+                    "seeds and the examples (277 on RTE) are resampled. McNemar: exact test run "
+                    "separately for each seed (277 pairs), Holm-adjusted over all "
+                    "comparator x seed tests at this fraction; per-seed values are listed "
+                    "as seed:only-reference-correct/only-comparator-correct:Holm p. "
+                    "Study-wide Holm p adjusts over all "
+                    f"{result.get('n_mcnemar_tests_study', 'n/a')} tests at every fraction."
                 ),
                 "",
                 (
                     "| Comparator | Accuracy diff [CI] | Loss diff [CI] | Discordant (sum) "
-                    "| Min Holm p |"
+                    "| Min Holm p | Min study-wide Holm p | Per-seed McNemar |"
                 ),
-                "| --- | ---: | ---: | ---: | ---: |",
+                "| --- | ---: | ---: | ---: | ---: | ---: | --- |",
             ]
             for comparator, comp in block["comparisons_vs_reference"].items():
                 acc = comp["accuracy_difference_bootstrap"]
@@ -245,15 +277,48 @@ def write_outputs(result: dict[str, Any], output_dir: Path) -> None:
                     t.get("holm_adjusted_p", t["p_value_two_sided"])
                     for t in comp["mcnemar_by_seed"].values()
                 )
+                min_p_study = min(
+                    t.get("holm_adjusted_p_study", float("nan"))
+                    for t in comp["mcnemar_by_seed"].values()
+                )
+                per_seed = "; ".join(
+                    f"{seed}:{t['n_a_only_correct']}/{t['n_b_only_correct']}:"
+                    f"{t.get('holm_adjusted_p', t['p_value_two_sided']):.3f}"
+                    for seed, t in sorted(comp["mcnemar_by_seed"].items(), key=lambda kv: int(kv[0]))
+                )
                 lines.append(
                     f"| {comparator} | {acc['mean_difference']:+.4f} "
                     f"[{acc['ci_low']:+.4f}, {acc['ci_high']:+.4f}] | "
                     f"{loss['mean_difference']:+.5f} "
                     f"[{loss['ci_low']:+.5f}, {loss['ci_high']:+.5f}] | "
-                    f"{discordant} | {min_p:.3f} |"
+                    f"{discordant} | {min_p:.3f} | {min_p_study:.3f} | {per_seed} |"
                 )
             lines.append("")
     (output_dir / "paired_statistics.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    write_study_wide_holm(result, output_dir / "study_wide_holm.csv")
+
+
+def write_study_wide_holm(result: dict[str, Any], path: Path) -> None:
+    """One row per McNemar test, sorted by raw p-value, with both Holm adjustments."""
+    rows = []
+    for fraction, block in result["fractions"].items():
+        for comparator, comp in block["comparisons_vs_reference"].items():
+            for seed, t in comp["mcnemar_by_seed"].items():
+                rows.append([
+                    fraction, comparator, seed,
+                    t["n_a_only_correct"], t["n_b_only_correct"],
+                    t["p_value_two_sided"],
+                    t.get("holm_adjusted_p"), t.get("holm_adjusted_p_study"),
+                ])
+    rows.sort(key=lambda row: row[5])
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow([
+            "fraction", "comparator", "seed", "gars_only_correct",
+            "comparator_only_correct", "p_raw", "holm_p_per_budget", "holm_p_study",
+        ])
+        for row in rows:
+            writer.writerow(row[:5] + [f"{v:.6g}" if v is not None else "" for v in row[5:]])
 
 
 def main() -> None:

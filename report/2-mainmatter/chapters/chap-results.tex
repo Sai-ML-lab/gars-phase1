@@ -18,7 +18,8 @@ The code is organised as a small Python package, \texttt{gars}, with modules
 for the spectral decomposition and truncation, the allocation rules and budget
 calibration, PEFT export, evaluation, statistics and the reliability analysis.
 Experiment scripts sit on top of the package and write every result as JSON
-with the seed, configuration, package versions and the pinned model revision.
+with the seed, configuration, package versions and model revision
+(Appendix~\ref{app:repro} notes the one exception).
 Table~\ref{tab:runs} lists what was run. In total the study trained 12 adapters
 on DeBERTa-v3-base (RTE and MRPC parents and the two small-adapter baselines),
 3 parents on DeBERTa-v3-large, and produced and reloaded 150 pruned adapters.
@@ -60,7 +61,8 @@ in every seed, a 39.97\% reduction. Table~\ref{tab:v1} gives the results.
 \begin{table}[htbp]
 \centering
 \caption[V1 results at 60\% of the parent factor parameters]{V1 results at 60\% of the parent's factor parameters. Accuracy and
-macro-F1 in percent; loss is validation cross-entropy.}
+macro-F1 in percent; loss is validation cross-entropy, averaged as the mean of
+per-batch means (Section~\ref{sec:metrics}).}
 \label{tab:v1}
 \small
 \begin{tabular}{@{}llccc@{}}
@@ -174,9 +176,12 @@ observed 0.4454.
 
 \section{Stability of the gradient signal over time}
 
-The large/RTE and MRPC parents stored the gradient profile at each of the last
-50 optimiser steps, which allows the stability of the layer ranking during
-training to be measured (Table~\ref{tab:temporal}).
+The original base/RTE parents saved only the mean gradient over the last 50
+steps, so their ranking cannot be followed over time. The large/RTE and MRPC
+parents were trained after the trainer was extended to store the profile at
+each of the last 50 optimiser steps, which allows the stability of the layer
+ranking during training to be measured for those two settings
+(Table~\ref{tab:temporal}).
 
 \begin{table}[htbp]
 \centering
@@ -236,24 +241,27 @@ Kept & Parameters & GARS & Uniform & Global $\sigma$ & Depth-only & Activation \
 \includegraphics[width=\textwidth]{figures/v2_budget_curve}
 \caption[Accuracy and loss against the share of parameters kept]{Accuracy (left) and loss (right) against the share of factor
 parameters kept, for all five rules, with small adapters trained from scratch
-(black crosses) and the unpruned parent (grey band, $\pm$ one standard
-deviation). Points are slightly offset horizontally for legibility.}
+(black crosses) and the unpruned parent (grey band, $\pm$ one standard deviation). Points are slightly offset horizontally for legibility. Loss is the
+per-example mean (Section~\ref{sec:metrics}).}
 \label{fig:budget}
 \end{figure}
 
 The answer to RQ1 is clear. Every rule keeps accuracy within half a point of
 the parent all the way down to 10\% of the factor parameters, a 90\% cut. The
-loss rises a little, from 0.444 to between 0.445 and 0.453, but no rule
-collapses. The answer to RQ2 is equally clear in the other direction:
+per-example loss rises a little, from 0.447 for the parent to between 0.448
+and 0.458, but no rule collapses. The answer to RQ2 is equally clear in the other direction:
 Table~\ref{tab:paired} shows the paired comparisons of GARS with each other
 rule.
 
 \begin{table}[htbp]
 \centering
-\caption[Paired comparisons of GARS with each rule on base/RTE]{GARS minus each comparator on base/RTE, pooled over three seeds
-(831 paired predictions per cell). Discordant is the number of examples on
-which exactly one of the two is correct. Brackets are 95\% paired bootstrap
-intervals. No Holm-adjusted McNemar $p$-value is below 1.0.}
+\caption[Paired comparisons of GARS with each rule on base/RTE]{GARS minus each comparator on base/RTE. Discordant is the number of
+examples on which exactly one of the two is correct, summed over the three
+seeds. Differences and brackets are means and 95\% paired bootstrap intervals
+in which the 277 validation examples, each averaged over the three seeds, are
+resampled; they describe effect size. Significance comes
+from exact McNemar tests run separately for each seed (277 predictions) with
+Holm adjustment; no adjusted $p$-value in this table is below 1.0.}
 \label{tab:paired}
 \footnotesize
 \begin{tabular}{@{}rlrcc@{}}
@@ -293,9 +301,11 @@ Kept & Comparator & Discordant & Accuracy diff.\ (points) & Loss diff.\ ($\times
 \end{tabular}
 \end{table}
 
-GARS and any other rule disagree on at most 20 of 831 predictions, and every
-accuracy interval contains zero or touches it. No McNemar test survives Holm
-correction. A few loss intervals exclude zero, but in both directions: GARS has
+Summed over the three seeds, GARS and any other rule disagree on at most 20 of
+831 predictions, and every bootstrap accuracy interval contains zero or touches
+it. None of the per-seed McNemar tests in Table~\ref{tab:paired} is
+significant after Holm correction; the smallest adjusted $p$-value for any
+comparison of GARS with another allocation rule is 1.0. A few loss intervals exclude zero, but in both directions: GARS has
 lower loss than uniform energy at 60\% and than the activation variant at 10\%,
 and higher loss than uniform and global at 15\%. Four of the 20 loss
 intervals exclude zero, but their signs disagree, so they do not add up to an
@@ -313,8 +323,13 @@ smaller adapter. Table~\ref{tab:small} tests this at two budgets.
 \begin{table}[htbp]
 \centering
 \caption[Pruned adapter against small adapters trained from scratch]{Pruned rank-32 adapter against small adapters trained from scratch at
-the same size (base/RTE). The difference is GARS minus the small adapter, with
-a 95\% paired bootstrap interval.}
+matched or near-matched size (base/RTE). Rank 8 matches the 25\% budget
+exactly; rank 19 has 1.1\% fewer parameters than the 60\% budget. The
+difference is GARS minus the small adapter, with a 95\% paired bootstrap
+interval that resamples the 277 validation examples, each averaged over the
+three seeds. Holm $p$ is the smallest per-seed McNemar $p$-value after Holm
+adjustment within that budget; the study-wide adjustment is discussed in the
+text.}
 \label{tab:small}
 \small
 \begin{tabular}{@{}lrccc@{}}
@@ -330,10 +345,23 @@ Rank 8 from scratch     & 294{,}912 & $76.53 \pm 0.63$ & $+6.38\ [+3.25, +9.51]$
 \end{tabular}
 \end{table}
 
-At the same size, the pruned adapter is better, and the gap grows as the budget
-shrinks. At 25\% the pruned adapter loses 0.2 points against its parent while
-the rank-8 adapter loses 6.6, and this is the only comparison in the whole
-study that is significant after correction. One caveat is that the small
+At equal or nearly equal size, the pruned adapter is better, and the gap grows
+as the budget shrinks. The rank-19 comparison is not exact: no integer rank
+lands on 708{,}096 parameters, and rank 19 has 7{,}680 fewer, so part of its
+1.7-point gap could in principle come from that difference, although a 1\%
+change in parameters is small next to the effects in
+Figure~\ref{fig:budget}. The rank-8 comparison is exact. At 25\% the pruned
+adapter loses 0.2 points against its parent while the rank-8 adapter loses
+6.6. The per-seed McNemar tests point the same way in all three seeds: the rank-8
+adapter is the only one correct on 6, 10 and 12 examples, against 19, 32 and 30
+for GARS (seeds 42, 123 and 999). After Holm correction only seed 123 is
+significant ($p = 0.017$; the other two give 0.234 and 0.135), and it is the
+only comparison in the sweep that is significant under the per-budget
+correction. Under a study-wide Holm correction over all 81 tests of the five
+budgets the same seed gives $p = 0.076$, so the rank-8 result should be read
+as exploratory. Its direction is consistent across the three seeds and the
+bootstrap interval for the accuracy gap, $[+3.25, +9.51]$ points, is well clear
+of zero, but it does not pass a correction for the whole study. One caveat is that the small
 adapters used the learning rate and epochs chosen for rank 32, with $\alpha=2r$;
 a separately tuned rank-8 run might close some of the gap. Even so, the result
 supports the train-large-then-prune strategy that GARS and its baselines share.
@@ -356,11 +384,18 @@ by their per-seed maximum; lines are means and bands span the three seeds.}
 \label{fig:profiles}
 \end{figure}
 
-Only one block matters on its own. Removing block 11, the last, raises the loss
-by 0.21 to 0.54 depending on the seed. Removing any other block changes the
+One block stands out when blocks are removed one at a time. Removing block 11,
+the last, raises the loss by 0.21 to 0.54 depending on the seed. Removing any other block changes the
 loss by less than 0.09, and for blocks 0 to 8 by at most 0.031, with several
-removals actually lowering the loss slightly. Table~\ref{tab:reliability}
-compares the signals with this reference.
+removals actually lowering the loss slightly. This does not mean that blocks 0
+to 10 are irrelevant. A single-block ablation only shows that the model copes
+when one of them is removed while the rest remain; the other blocks may carry
+information jointly, or be redundant with one another, as layer-removal studies
+of larger models suggest \citep{gromov2025unreasonable}. What it does show is
+that, one block at a time, the last block's update has by far the largest
+effect, which matches earlier findings that fine-tuning changes the top layers
+of a Transformer most \citep{kovaleva2019dark, merchant2020happens}.
+Table~\ref{tab:reliability} compares the signals with this reference.
 
 \begin{table}[htbp]
 \centering
@@ -383,7 +418,8 @@ Block depth                 & $+0.09 \pm 0.17$ & -- \\
 \end{tabular}
 \end{table}
 
-Every correlation is small. All signals agree on the one thing that matters:
+Every correlation is small. All signals agree on the clearest feature of the
+reference:
 in every seed, block 11 has the largest gradient, the largest adapter output
 and the lowest spectral entropy. Among the other eleven blocks, none of them
 predicts which block matters more, and for the gradient the per-seed
@@ -458,7 +494,8 @@ every metric was measured.
 \centering
 \caption[All metrics for the three V1 rules at the 60\% budget]{All metrics for the three rules on base/RTE at the 60\% budget.
 Allocation stability is the mean cross-seed Spearman correlation of module
-ranks. Speed-up is unmerged, batch 8.}
+ranks. Speed-up is unmerged, batch 8. Loss is the V1 mean of per-batch
+means; it is not comparable with the per-example V2 losses.}
 \label{tab:scorecard}
 \small
 \begin{tabular}{@{}lccc@{}}
@@ -486,26 +523,28 @@ letting a noisy-but-depth-dominated gradient move the thresholds.
 \paragraph{RQ1.} A trained rank-32 adapter can be cut by 90\% after training with
 no meaningful accuracy loss on RTE, and by 40\% with no loss on RTE at two model
 sizes and on MRPC. The pruned adapter is clearly better than a small adapter
-trained from scratch at the same size. This holds for every allocation rule
-tested.
+trained from scratch at the same (rank 8) or nearly the same (rank 19) size.
+This holds for every allocation rule tested.
 
-\paragraph{RQ2.} GARS does not beat simpler rules. No accuracy difference is
-significant at any budget, the loss differences change sign, the depth-only
+\paragraph{RQ2.} GARS does not beat simpler rules. No accuracy difference
+between GARS and another allocation rule is significant at any budget, the loss differences change sign, the depth-only
 control is almost identical to GARS, and rotating the gradient scores to the
 wrong blocks does as well as the correct alignment. The original hypothesis is
 not supported on these tasks.
 
 \paragraph{RQ3.} The gradient signal is stable across seeds but not
-informative beyond depth. It, and every other signal tested, finds the one block
-that matters and cannot rank the rest. Activation norms are not a better
+informative beyond depth. It, and every other signal tested, identifies the block with by far the
+largest single-block ablation effect, and none of them ranks the remaining
+blocks. Activation norms are not a better
 alternative here.
 
 \paragraph{RQ4.} The savings are real in parameters and file size, and not
 demonstrated in latency, where the differences are within measurement noise.
 
 \paragraph{Why the gradient does not help.} The results point to a simple
-explanation. In these adapters importance is concentrated in the last block and
-spread thinly and inconsistently over the rest. When the budget is generous,
+explanation. In these adapters the single-block ablation effect is concentrated in the last
+block, and the effects of the other blocks are small and inconsistent across
+seeds. When the budget is generous,
 every rule keeps enough rank everywhere, so placement does not matter. When the budget is tight, the last block's update is carried by
 a handful of strong singular directions (it has the lowest spectral entropy),
 and any rule based on energy or singular-value size keeps those directions.
@@ -513,14 +552,21 @@ Beyond that block there is no stable ranking for a signal to exploit. This agree
 by \citet{sawant2026gradient} that gradient allocation helps only when the
 gradient landscape is uneven in a way that matters, and it suggests a test for
 Phase~2: the method can only help on tasks where the ablation profile has more
-than one important block and is stable across seeds.
+than one important block and is stable across seeds. Because single-block
+ablation misses interactions, Phase~2 will also remove groups of blocks (for
+example the lower, middle and upper thirds) to check whether blocks that look
+unimportant alone matter together.
 
 \paragraph{Threats to validity.} All V2 results come from one model and one
-task, with three seeds and 277 validation examples; with 831 paired predictions,
+task, with three seeds and 277 validation examples. Because the bootstrap
+resamples those 277 examples and the McNemar tests use 277 pairs per seed,
 a true accuracy difference smaller than about one point would be hard to detect.
 The study is post-hoc, so it says nothing about pruning during training, where
 the gradient might behave differently. Validation sets were used for evaluation
 because GLUE test labels are hidden; no setting was tuned on them, but they are
-not an independent test set. The small adapters were not separately tuned.
+not an independent test set. The small adapters were not separately tuned, and
+the rank-19 adapter is 1.1\% smaller than the budget it is compared with. The
+layer-importance reference removes one block at a time and so ignores
+interactions between blocks.
 Latency was measured on one laptop GPU, which does not represent server
 hardware.

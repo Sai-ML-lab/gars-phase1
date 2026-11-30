@@ -3,12 +3,22 @@
 
 This chapter reviews the work that GARS builds on and competes with. The search
 was carried out between October and November 2026 using Scite, Google Scholar
-and Semantic Scholar, with every paper checked against its official proceedings
-or publisher record. Search strings combined terms for low-rank adaptation with
+and Semantic Scholar. Bibliographic details were taken from the
+official proceedings or publisher record wherever one was available, and
+papers that exist only as preprints are cited as such. Search strings combined terms for low-rank adaptation with
 terms for rank allocation, pruning, gradient, activation and singular-value
 importance; the full list of queries and screening decisions is kept in the
-project repository. Fourteen core papers were read in full. Preprints are
-labelled as such, since their claims have not yet been through peer review.
+project repository. The review covers 36 primary research papers on
+parameter-efficient fine-tuning, rank allocation and layer importance, together
+with background sources on matrix approximation, fine-tuning variance and
+statistical testing; each paper is summarised in a literature matrix in the
+repository. For fifteen adaptive-rank papers closest to GARS the method
+sections were read in the primary source, and public code was inspected where
+it existed. Four of these (LAARA, IGU-LoRA, LoRA-Perturb and Progressive
+PEFT) were read completely, including experiments and appendices; for the
+others the experimental sections have so far been read only in part. Preprints
+are labelled as such, since their claims have not yet been through peer
+review.
 
 \section{Parameter-efficient fine-tuning and LoRA}
 
@@ -43,7 +53,17 @@ training LoRA factors in higher precision \citep{dettmers2023qlora}. DoRA split
 each weight into a magnitude and a direction and applied LoRA to the direction
 only \citep{liu2024dora}, and PiSSA initialised the factors from the principal
 singular vectors of $W_0$ rather than from noise and zero \citep{meng2024pissa}.
-All of these keep one rank for every adapted matrix.
+VeRA went further in reducing trainable parameters, sharing one pair of frozen
+random matrices across all layers and training only small scaling vectors
+\citep{kopiczko2024vera}. \citet{kalajdzievski2023rslora} showed that the
+usual $\alpha/r$ scale makes learning slow down as the rank grows and proposed
+$\alpha/\sqrt{r}$ instead; this matters for any method that changes rank, since
+the scale has to be adjusted when the rank changes (Chapter~\ref{chap:methodology}
+describes how the GARS export handles it). \citet{biderman2024lora} compared
+LoRA with full fine-tuning on code and mathematics and found that LoRA learns
+less of the new task but also forgets less of the base model's abilities, and
+that the full fine-tuning update has a much higher rank than the ranks LoRA
+usually uses. All of these methods keep one rank for every adapted matrix.
 
 \section{Adaptive rank allocation}
 
@@ -80,14 +100,43 @@ Several 2026 papers refine the importance signal itself. IGU-LoRA replaces the
 raw gradient with integrated gradients and down-weights scores that are
 uncertain across steps \citep{cui2026igulora}. LAARA derives layer ranks from a
 diagonal Fisher information estimate, approximated by squared gradient norms
-(preprint, \citealp{tripathi2026laara}). FlexLoRA uses the normalised entropy of
+(preprint, \citealp{tripathi2026laara}). F-AdaLoRA keeps AdaLoRA's
+$P\Lambda Q$ form but scores each singular component with a Fisher-information
+proxy, the squared coefficient gradient accumulated over mini-batches, combined
+with the coefficient's magnitude and its history \citep{wang2026fadalora}.
+Components from all layers compete for one shared budget under a staged
+schedule. On BART-large with XSum the authors find the gain over AdaLoRA to
+depend on the configuration and do not claim a general advantage. F-AdaLoRA is
+the closest published relative of GARS in its use of squared gradients, but the
+two differ in three ways: F-AdaLoRA ranks individual components rather than
+whole layers, it allocates during training rather than after it, and it needs
+the SVD-like parameterisation, whereas GARS uses the gradient only to scale a
+per-layer energy threshold on an ordinary trained adapter. LIRA, a November 2026 preprint, scores each
+layer by a second-order estimate of how much its recent LoRA-factor movements
+change the loss, and a companion procedure reallocates effective ranks per
+layer at intervals during training (preprint, \citealp{wang2026lira}). Like
+GARS it works at the level of layers and keeps ordinary $A$ and $B$ factors, but
+it allocates while the adapter is still learning, whereas the Phase~1 form of
+GARS truncates a converged adapter with gradient-scaled energy thresholds.
+StatLoRA frames rank allocation as a hypothesis test on each LoRA component: a
+test statistic and an estimated $p$-value, justified by an asymptotic-normality
+argument for the optimiser trajectory, decide which components are kept under
+the budget (preprint, \citealp{gao2026statlora}). It was evaluated on
+DeBERTa-v3-base among other models. Its tests concern individual components
+during training and should not be confused with the McNemar tests on model
+predictions used in this report. FlexLoRA uses the normalised entropy of
 each adapter's singular spectrum to decide whether to grow or shrink its rank
 \citep{liu2026flexlora}, which is directly relevant to the spectral flatness
 measures used in this project. A Research Square preprint by
 \citet{gebretatios2026progressive} smooths a relative gradient score with two
 exponential moving averages and reallocates rank every few hundred steps,
 resetting the optimiser state of resized factors. Of all the work reviewed it is
-the closest to the dynamic form of GARS described in the original proposal.
+the closest to the dynamic form of GARS described in the original proposal,
+although it was developed for low-resource languages and smaller models.
+AutoLoRA treats the selection of each rank as a meta-learning problem: it attaches
+a learnable weight to every rank-one component, learns these weights on a
+validation split, and then keeps the components whose weights exceed a
+threshold \citep{zhang2024autolora}.
 
 \subsection{Allocation before training}
 
@@ -97,10 +146,21 @@ per-matrix ranks under a budget, and initialises the adapters from the
 compressed gradients \citep{he2025gora}. Because all shapes are decided at the
 start, it avoids resizing factors mid-training. Aletheia probes gradients for
 five batches, keeps the half of the layers with the largest gradients and
-places LoRA only there (preprint, \citealp{saket2026aletheia}). LoRA-Perturb
-injects noise into each layer's adapter after a short warm-up and measures the
-change in the objective to set per-layer ranks (preprint,
-\citealp{jin2026loraperturb}). LaRA trains a policy-gradient controller to pick
+places LoRA only there (preprint, \citealp{saket2026aletheia}). RSRA, first
+released as RSLoRA, is training-free: it passes a small calibration set
+through the frozen model, uses the spectral effective rank of each layer's
+representations together with the shift in hidden states under simulated
+low-rank updates, and fixes layer and module ranks before fine-tuning
+(preprint, \citealp{liu2026rsra}). It is the closest published relative of the
+activation-guided control used in this project. LoRA-Perturb
+applies small perturbations to each layer's LoRA matrices and measures how much
+the model's prediction confidence shifts \citep{jin2026loraperturb}. The
+normalised scores set a different rank for each layer and, inversely scaled,
+a per-layer learning rate; caching and subsampling keep the probe cheap. It was
+evaluated on RoBERTa-base with GLUE and on Llama-2-7B, where it matched the
+stronger of DoRA and LoRA+. Because it measures the effect of disturbing a layer
+rather than its gradient, it is the published method closest to the ablation
+reference used in this project. LaRA trains a policy-gradient controller to pick
 layer ranks for already-pruned language models \citep{zhou2026lara}.
 
 \subsection{Allocation after training}
@@ -144,6 +204,24 @@ low-rank approximation in Frobenius norm \citep{eckart1936approximation}, and
 randomised and QR-based algorithms make these decompositions cheap for thin
 factor matrices \citep{halko2011randomized}.
 
+\section{Which layers change during fine-tuning}
+
+A separate line of work asks where in a pretrained Transformer fine-tuning
+actually acts, which bears directly on how rank should be spread across layers.
+\citet{kovaleva2019dark} compared BERT before and after fine-tuning on GLUE
+tasks and found that the last two layers changed the most, and that
+disabling some attention heads could even improve accuracy.
+\citet{merchant2020happens} used probing and representation similarity to show
+that fine-tuning leaves the lower layers close to the pretrained model and
+concentrates its changes in the top layers. At a larger scale,
+\citet{gromov2025unreasonable} removed whole blocks from open-weight language
+models and found that a large share of the deeper blocks could be dropped with
+little loss after a short healing fine-tune, which shows that blocks can be
+redundant with one another. Taken together these results predict two things for
+adaptive rank: the most useful adapter capacity is likely to sit near the top of
+the network, and the importance of a single block measured on its own can
+understate what a group of blocks contributes.
+
 \section{Evaluation practice for fine-tuned models}
 
 Fine-tuning results on small GLUE tasks vary a great deal with the random seed.
@@ -182,12 +260,17 @@ SoRA \citep{ding2023sora} & Learned sparse gate & During & Zeroed ranks removed 
 ALoRA \citep{liu2024alora} & Rank ablation loss & During & Reallocated ranks \\
 IGU-LoRA \citep{cui2026igulora} & Integrated gradients, uncertainty & During & Not the focus \\
 LAARA$^{*}$ \citep{tripathi2026laara} & Fisher from squared gradients & During & Not the focus \\
+LIRA$^{*}$ \citep{wang2026lira} & Second-order loss change from factor movement & During & Effective ranks \\
+StatLoRA$^{*}$ \citep{gao2026statlora} & Per-component test statistic & During & Pruned components \\
+F-AdaLoRA \citep{wang2026fadalora} & Fisher proxy, magnitude, history & During & Masked components \\
 FlexLoRA \citep{liu2026flexlora} & Spectral entropy & During & Grows and prunes \\
 Progressive PEFT$^{*}$ \citep{gebretatios2026progressive} & Smoothed relative gradient & During & Truncate or pad \\
 GoRA \citep{he2025gora} & Gradient of frozen weights & Pre & Fixed at start \\
 Aletheia$^{*}$ \citep{saket2026aletheia} & Gradient probe, layer selection & Pre & Fixed at start \\
-LoRA-Perturb$^{*}$ \citep{jin2026loraperturb} & Noise perturbation & Pre & Fixed at start \\
+LoRA-Perturb \citep{jin2026loraperturb} & Perturbation, confidence shift & Pre & Fixed at start \\
 Act-LoRA \citep{dawadikar2026actlora} & Activation norm & Pre & Fixed at start \\
+RSRA$^{*}$ \citep{liu2026rsra} & Representation sensitivity & Pre & Fixed at start \\
+AutoLoRA \citep{zhang2024autolora} & Meta-learned rank weights & During & Thresholded components \\
 PARA$^{*}$ \citep{kumaravelu2026para} & Global singular-value cutoff & Post & Truncated factors \\
 GARS (this work) & Gradient-scaled energy threshold & Post & Truncated factors \\
 \bottomrule
@@ -228,6 +311,3 @@ claim that it is. Its contribution in Phase~1 is a controlled test of whether
 the gradient signal adds anything to post-hoc rank allocation once these three
 gaps are addressed.
 
-% Placeholder for the student: the extra Scite queries S13--S24 (planned for
-% calibration, intrinsic dimension and layer-redundancy papers) can be folded
-% into the sections above once they are read.

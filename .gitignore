@@ -76,3 +76,5 @@ report/missfont.log
 rebuttal/*.aux
 rebuttal/*.log
 rebuttal/*.out
+rebuttal/*.fdb_latexmk
+rebuttal/*.fls
