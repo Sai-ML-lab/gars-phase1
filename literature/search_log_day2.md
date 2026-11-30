@@ -51,12 +51,20 @@
 
 The peer-review status must be rechecked immediately before report submission; preprint status is not a permanent property and may change.
 
+### Current status update (30 November 2026)
+
+The lists above record the status at the time of the original search and are kept as history. Changes since then:
+
+- LoRA-Perturb is now peer-reviewed: Jin, Zhang, Guo, Tong, Liu and Lu, *Scientific Reports* (2026), DOI 10.1038/s41598-026-81651-2, published 27 November 2026. It moves from the preprint list to the peer-reviewed list.
+- F-AdaLoRA is added to the peer-reviewed list: Wang and Tang, *Entropy* 28(12), 1291 (2026), DOI 10.3390/e28121291, published 23 November 2026. It was found during review, after the original search.
+- PARA, LAARA, Progressive PEFT and Aletheia remain preprints as of this date.
+
 ## Full-text reading coverage and limitations
 
 Reading coverage, reconciled with `reading_notes/day2_primary_source_notes.md` and `paper_matrix.csv` (30 November 2026):
 
-- Read completely, including experiments and appendices: ALoRA, LAARA, IGU-LoRA, LoRA-Perturb (Research Square version; the Scientific Reports version of 27 November 2026 has not yet been compared) and Progressive PEFT.
-- Method sections read in the primary source, experiments read only in part: LoRA, AdaLoRA, DyLoRA, SoRA, GoRA, Act-LoRA, FlexLoRA, PARA, Aletheia and F-AdaLoRA (Entropy, 23 November 2026, added after the second review).
+- Read completely, including experiments and appendices: LAARA, IGU-LoRA, LoRA-Perturb (Research Square version; the Scientific Reports version of 27 November 2026 has not yet been compared) and Progressive PEFT.
+- Method sections read in the primary source, experiments read only in part: ALoRA, LoRA, AdaLoRA, DyLoRA, SoRA, GoRA, Act-LoRA, FlexLoRA, PARA, Aletheia and F-AdaLoRA (Entropy, 23 November 2026, added after the second review).
 
 Earlier versions of this log said all fourteen core papers had been read in full. That overstated the coverage recorded in the reading notes and has been corrected.
 

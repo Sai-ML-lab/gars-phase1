@@ -54,6 +54,7 @@ Primary source: [ACL Anthology PDF](https://aclanthology.org/2024.naacl-long.35.
 - Its contribution is rank-importance estimation and budget reallocation. It is not the same as a gradient-derived energy threshold for each layer.
 - **Implication for GARS:** Include a mechanism-level comparison and check the exact AB-LoRA ablation procedure and matched-budget conditions.
 - **Reading status:** Abstract, introduction and framework description inspected. Need read AB-LoRA scoring equations, rank-transfer policy, experiments and ablations.
+- **Status update (30 November 2026):** the scoring equation, rank-transfer workflow and stated limitations were later read (section 7.1). The experiments and ablations have not yet been read in full, so ALoRA is recorded as partially read in the matrix, the search log and the report.
 
 ### 1.6 GoRA (He et al., NeurIPS 2025)
 Primary source: [NeurIPS 2025 proceedings](https://papers.nips.cc/paper_files/paper/2025/hash/a5e4907a40c0dcb8433a35c714ba9d79-Abstract-Conference.html) · [arXiv full text](https://arxiv.org/abs/2502.12171)
@@ -227,7 +228,7 @@ A component is considered important if its removal damages the full network and 
 
 **Interpretation.** ALoRA is prior art for adaptive rank pruning and budget reallocation across Transformer modules, including actual rank-wise ablation scoring. It is *not* a gradient-based importance method and does not use singular-value energy retention. It also does not need an oversized initial rank; rank budget is already met at initialization. Its ranking signal is validation-set ablation of individual rank units, so the number of candidate ranks and repeated forward evaluations introduce a measurement cost.
 
-**Limitations stated by the authors.** They do not evaluate 13B/70B backbones due to compute limits and do not study information extraction. This was full-text read from the ACL Anthology PDF, not only the abstract.
+**Limitations stated by the authors.** They do not evaluate 13B/70B backbones due to compute limits and do not study information extraction. The method and limitations sections were read from the ACL Anthology PDF, not only the abstract; the experiments and ablations are still to be read in full.
 
 ### 7.2 LAARA — Tripathi et al. (2026 preprint)
 Primary source: [arXiv full text](https://arxiv.org/abs/2607.19391)
