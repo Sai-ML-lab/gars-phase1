@@ -2,7 +2,7 @@
 
 **Setup:** DeBERTa-v3-base / GLUE RTE, the frozen V1 rank-32 parents (seeds 42, 123, 999),
 277 validation examples (one example = 0.36 accuracy points). Sweep tau bounds [0.30, 0.99].
-Commands: `docs/phase1_v2_runbook.md`. Figures: `figures/v2/` (from `scripts/make_v2_figures.py`).
+Commands: `docs/phase1_v2_runbook.md`. Figures: `report/figures/` (from `scripts/make_v2_figures.py`).
 
 **Provenance:** the runs were executed on the student's machine. The summary files in
 `results/v2_*` and `results/eda/` were transcribed from the console output pasted on

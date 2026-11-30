@@ -6,7 +6,7 @@ rebuilt without the local run artefacts:
   docs/v1_latency_benchmark_results.md (latency)
   docs/gars_gradient_alignment_ablation.md (cyclic shifts)
 
-Outputs vector PDFs (and PNG previews) in figures/report/.
+Outputs vector PDFs (and PNG previews) in report/figures/, where the report reads them.
 """
 from __future__ import annotations
 
@@ -171,7 +171,7 @@ def eda_figure(out_dir: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "figures" / "report")
+    parser.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "report" / "figures")
     args = parser.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     beta_figure(args.out_dir)

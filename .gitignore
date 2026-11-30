@@ -1,35 +1,25 @@
-.venv/
+# Python
 __pycache__/
-.pytest_cache/
-.ruff_cache/
-.ipynb_checkpoints/
-.DS_Store
-.env
-*.pyc
-# Keep small result JSON/CSV files and logs under results/ for reproducibility.
-results/checkpoints/
-results/model_cache/
-checkpoints/
-models/
-
-# Python packaging
+*.py[cod]
 *.egg-info/
 build/
 dist/
-
-# Environments and caches
 .venv/
-__pycache__/
-*.py[cod]
+.pytest_cache/
+.ruff_cache/
 .ipynb_checkpoints/
+
+# OS / editor
 .DS_Store
+.vscode/
+.idea/
 
 # Credentials
 .env
 .env.*
 !.env.example
 
-# Datasets, model weights and checkpoints
+# Datasets, model weights and checkpoints (never committed)
 data/raw/
 data/processed/
 models/
@@ -38,43 +28,43 @@ checkpoints/
 *.ckpt
 *.pt
 *.pth
+*.bin
 
 # Experiment tracking
 wandb/
 mlruns/
 
-# Locally generated V1 parent adapters (large model/tokenizer assets)
-results/v1_parent_rte/*/parent_adapter/
-results/v1_pruned/*/*/adapter/
+# Results: small JSON/CSV/markdown/logs are committed for reproducibility;
+# exported adapters, tokenizer copies and model caches stay local.
+results/checkpoints/
+results/model_cache/
+results/**/parent_adapter/
+results/**/adapter/
 
-# V2 Phase 1 additions: keep JSON/markdown/predictions, ignore exported weights
-results/v2_budget_sweep/**/adapter/
-results/v2_small_lora_*/*/parent_adapter/
+# Scratch figure output (EDA per-task plots); report figures live in report/figures/
+/figures/
+report/figures/*.png
 
-# LaTeX build files
-report/*.aux
-report/*.log
-report/*.toc
-report/*.lof
-report/*.lot
-report/*.bbl
-report/*.blg
-report/*.out
-report/*.fls
-report/*.fdb_latexmk
-report/*.acn
-report/*.glo
-report/*.ist
-report/*.nlo
-report/*.nls
-report/*.ilg
-report/*.acr
-report/*.alg
-report/*.glg
-report/*.gls
-report/missfont.log
-rebuttal/*.aux
-rebuttal/*.log
-rebuttal/*.out
-rebuttal/*.fdb_latexmk
-rebuttal/*.fls
+# LaTeX build files (report/ and rebuttal/); the compiled thesis.pdf and
+# rebuttal.pdf are committed deliverables
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+*.nlo
+*.nls
+*.ilg

@@ -12,7 +12,7 @@ pinned model revision.
 \caption[Scripts used to produce the Phase 1 results]{Scripts used to produce the Phase~1 results.}
 \label{tab:scripts}
 \small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.52\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.58\textwidth}>{\raggedright\arraybackslash}p{0.36\textwidth}@{}}
 \toprule
 Script & Purpose \\
 \midrule
@@ -20,7 +20,7 @@ Script & Purpose \\
 \path{scripts/run_pruning_comparison.py} & Prune, export, reload and evaluate one seed under all rules \\
 \path{scripts/run_gars_beta_sweep.py} & $\beta$ sensitivity sweep \\
 \path{scripts/run_gars_gradient_permutation.py} & Cyclic-shift control \\
-\path{scripts/benchmark_gars_inference.py} & Latency benchmark \\
+\path{scripts/benchmark_inference_latency.py} & Latency benchmark \\
 \path{scripts/run_budget_sweep.py} & V2 sweep over five budgets \\
 \path{scripts/analyze_signal_reliability.py} & Layer ablation and signal correlations \\
 \path{scripts/analyze_paired_statistics.py} & McNemar tests and paired bootstrap \\

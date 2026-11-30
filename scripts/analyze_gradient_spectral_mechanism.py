@@ -6,8 +6,9 @@ import itertools
 import json
 import math
 import statistics
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 
 from gars.mechanism import (
     correlation_summary,

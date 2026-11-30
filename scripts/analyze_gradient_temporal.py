@@ -91,7 +91,6 @@ def _analyze_seed(
     optimizer_steps, layer_ids, matrix = _load_step_matrix(path, expected_steps)
     step_count, layer_count = matrix.shape
     mean_profile = matrix.mean(axis=0)
-    mean_rank = _rank_descending(mean_profile)
 
     step_mean_rhos: list[float] = []
     adjacent_rhos: list[float] = []

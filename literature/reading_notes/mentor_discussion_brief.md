@@ -85,7 +85,7 @@ Keep this separate from the dynamic in-training pruning experiment, which has ad
 Detailed primary-source notes and exact paper comparisons:
 - literature/reading_notes/day2_primary_source_notes.md
 - literature/reading_notes/day2_research_gap_and_next_steps.md
-- literature/day2_seed_matrix.csv
+- literature/paper_matrix.csv (supersedes the Day 2 seed matrix)
 - literature/reading_notes/implementation_audit_igu_aletheia.md
 - literature/search_log_day2.md
 

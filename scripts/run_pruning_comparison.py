@@ -55,7 +55,6 @@ from gars.spectral import (
     squared_energy_ratio,
 )
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 

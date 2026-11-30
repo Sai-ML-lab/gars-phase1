@@ -4,7 +4,7 @@ Inputs (both small, committed):
   results/v2_budget_sweep/rte/analysis/budget_sweep_aggregate.csv
   results/v2_signal_reliability/rte/per_layer_signals.csv
 
-Outputs vector PDFs (and PNG previews) in figures/v2/.
+Outputs vector PDFs (and PNG previews) in report/figures/, where the report reads them.
 """
 from __future__ import annotations
 
@@ -129,7 +129,7 @@ def main() -> None:
                         "v2_budget_sweep" / "rte" / "analysis" / "budget_sweep_aggregate.csv")
     parser.add_argument("--signals", type=Path, default=PROJECT_ROOT / "results" /
                         "v2_signal_reliability" / "rte" / "per_layer_signals.csv")
-    parser.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "figures" / "v2")
+    parser.add_argument("--out-dir", type=Path, default=PROJECT_ROOT / "report" / "figures")
     args = parser.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     budget_curve(pd.read_csv(args.aggregate), args.out_dir)
