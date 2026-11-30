@@ -26,9 +26,11 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
   "pytest",
+  "ruff",
+]
+notebooks = [
   "jupyter",
   "ipykernel",
-  "ruff",
 ]
 
 [tool.setuptools.packages.find]

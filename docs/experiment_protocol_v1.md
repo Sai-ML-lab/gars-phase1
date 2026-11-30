@@ -220,11 +220,9 @@ This is a deterministic cyclic-alignment control, not a draw from all possible p
 
 After adapter export/reload correctness is established, benchmark the parent, GARS, uniform-local-energy and global-singular-value adapters in both PEFT-unmerged and dense merged inference modes.
 
-Use scripts/benchmark_gars_inference.py. The default conditions are seeds 42/123/999, batch sizes 1/8/32, FP32 on MPS, 10 warmup forwards and 100 timed forwards per batch-size/mode. Use the first 256 validation examples, drop incomplete batches and preserve the same ordered batches for every adapter. Synchronize MPS after each forward; include host-to-device input transfer in timed request latency. Exclude model loading and merge time. Before timing merged inference, compare merged/unmerged logits on one fixed batch and require max absolute difference <= 1e-4.
+Use scripts/benchmark_inference_latency.py (this is the script that produced `results/v1_latency/`). The defaults are seeds 42/123/999, batch sizes 1/8/32, FP32, 3 fixed representative validation batches per batch size, 10 warm-up forwards and 30 timed forwards per batch. Timing covers synchronized model-forward execution only: tokenization, collation, host-to-device transfer, model loading and merge time are excluded. Before timing, merged and unmerged logits are checked for equivalence (maximum absolute error tolerance 5e-4).
 
-Report mean, median, p90, p95 and sample SD of per-batch wall-clock latency, examples per second, and current device-memory snapshots. The current memory snapshots are not peak-memory measurements. Report merged and unmerged modes separately. Do not infer a speedup from physical A/B parameter reduction alone.
-
-The benchmark saves a partial JSON after each adapter/seed condition and supports resuming an existing partial report. Exact commands and output locations are maintained in docs/phase1_experiment_roadmap.md.
+Report merged and unmerged modes separately, and do not infer a speedup from physical A/B parameter reduction alone. The script writes one JSON per method/seed and `benchmark_progress.json` after each run, then `benchmark_summary.json`. Results and interpretation are in docs/v1_latency_benchmark_results.md.
 
 ## Cross-task replication: GLUE MRPC
 
@@ -236,4 +234,4 @@ The parent runner now persists the 50 individual per-layer gradient scores in ad
 
 The large-model replication keeps the task and V1 allocation/training protocol fixed while changing the base model to microsoft/deberta-v3-large. The experiment config pins a model Hub revision and specifies 24 Transformer layers. The model configuration reports 24 layers and hidden size 1024 (see the upstream model card/config); the large-model run is gated by a numerical MPS preflight. If that preflight passes, run the same three seeds, then the same parent-versus-three-policy matched-budget comparison.
 
-The exporter, parent validator and mechanism analyzer now derive layer count and rank bounds from the selected config. Keep large-model data and aggregate outputs separate from the base-model RTE results. Exact commands and resource fallbacks are in docs/phase1_experiment_roadmap.md.
+The exporter, parent validator and mechanism analyzer now derive layer count and rank bounds from the selected config. Keep large-model data and aggregate outputs separate from the base-model RTE results. Exact commands and resource fallbacks are in docs/archive/phase1_experiment_roadmap.md.

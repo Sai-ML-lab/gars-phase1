@@ -1,6 +1,7 @@
 # Phase 1 V2 runbook: budget sweep, signal reliability, paired statistics, EDA
 
-**Status:** code ready; real-model runs not yet executed. Everything below reuses the
+**Status:** all V2 runs completed; results are under `results/v2_*` and summarised in
+`docs/v2_results_summary.md`. Everything below reuses the
 frozen V1 DeBERTa-v3-base / GLUE RTE parents (seeds 42, 123, 999) and writes to new
 `results/v2_*` folders, so no reported V1 result is overwritten.
 
