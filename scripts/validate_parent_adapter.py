@@ -13,13 +13,11 @@ import sys
 from pathlib import Path
 from typing import Any
 
-import numpy as np
 import torch
 import transformers
 from datasets import load_dataset
 from peft import PeftModel
 from safetensors.torch import load_file
-from sklearn.metrics import accuracy_score, f1_score
 from torch.utils.data import DataLoader
 from transformers import (
     AutoModelForSequenceClassification,
@@ -29,6 +27,8 @@ from transformers import (
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
+
+from gars.evaluation import evaluate_sequence_classifier
 
 
 def _model_load_dtype_kwargs() -> dict[str, torch.dtype]:
@@ -199,35 +199,12 @@ def _evaluate(
     dataloader: DataLoader,
     device: torch.device,
 ) -> dict[str, float | int]:
-    model.eval()
-    losses: list[float] = []
-    predictions: list[int] = []
-    references: list[int] = []
-    with torch.no_grad():
-        for batch in dataloader:
-            labels = batch["labels"].to(device)
-            inputs = {
-                key: value.to(device)
-                for key, value in batch.items()
-                if key != "labels"
-            }
-            outputs = model(**inputs, labels=labels)
-            if not bool(torch.isfinite(outputs.logits).all().item()):
-                raise RuntimeError("Reloaded adapter produced non-finite validation logits.")
-            if not bool(torch.isfinite(outputs.loss).all().item()):
-                raise RuntimeError("Reloaded adapter produced a non-finite validation loss.")
-            losses.append(float(outputs.loss.detach().float().cpu().item()))
-            predictions.extend(outputs.logits.argmax(dim=-1).cpu().tolist())
-            references.extend(labels.cpu().tolist())
-
-    if not references:
-        raise RuntimeError("Validation dataloader produced no examples.")
-    return {
-        "loss": float(np.mean(losses)),
-        "accuracy": float(accuracy_score(references, predictions)),
-        "macro_f1": float(f1_score(references, predictions, average="macro")),
-        "num_examples": len(references),
-    }
+    """Summary metrics only; ``loss`` is the per-example (size-weighted) mean."""
+    try:
+        metrics, _ = evaluate_sequence_classifier(model, dataloader, device)
+    except RuntimeError as error:
+        raise RuntimeError(f"Reloaded adapter evaluation failed: {error}") from error
+    return metrics
 
 
 def main() -> None:
@@ -321,10 +298,15 @@ def main() -> None:
     reproduced = _evaluate(model, validation_loader, device)
     reference = metadata["final_validation"]
 
+    # Parent runs written before the loss fix stored the unweighted mean of
+    # batch means as "loss" and have no "mean_batch_loss" field; compare like
+    # with like.
+    reproduced_loss_key = "loss" if "mean_batch_loss" in reference else "mean_batch_loss"
     differences = {
         key: abs(float(reproduced[key]) - float(reference[key]))
-        for key in ("loss", "accuracy", "macro_f1")
+        for key in ("accuracy", "macro_f1")
     }
+    differences["loss"] = abs(float(reproduced[reproduced_loss_key]) - float(reference["loss"]))
     if reproduced["num_examples"] != reference["num_examples"]:
         raise RuntimeError(
             "Validation example-count mismatch: "

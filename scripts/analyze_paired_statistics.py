@@ -129,6 +129,14 @@ def analyze(
                     )
                     for key in ("accuracy", "macro_f1", "loss", "mean_example_loss")
                 },
+                # Recomputed from the saved per-example losses, so it is the
+                # size-weighted mean even for runs whose "loss" field holds the
+                # older unweighted mean of batch means.
+                "per_example_loss": descriptive_stats([
+                    float(np.mean(sweep[fraction][s][method]["predictions"]["example_loss"]))
+                    for s in present
+                    if "example_loss" in sweep[fraction][s][method]["predictions"]
+                ]),
             }
 
         comparisons: dict[str, Any] = {}
@@ -203,39 +211,43 @@ def write_outputs(result: dict[str, Any], output_dir: Path) -> None:
         writer.writerow([
             "fraction", "method", "n_seeds", "achieved_parameters",
             "accuracy_mean", "accuracy_sd", "macro_f1_mean", "macro_f1_sd",
-            "loss_mean", "loss_sd",
+            "loss_mean", "loss_sd", "batch_mean_loss_mean", "batch_mean_loss_sd",
         ])
         for fraction, block in result["fractions"].items():
             lines += [
                 f"## Fraction kept: {fraction}",
                 "",
-                "| Method | A/B parameters | Accuracy | Macro-F1 | Loss |",
+                "| Method | A/B parameters | Accuracy | Macro-F1 | Loss (per example) |",
                 "| --- | ---: | ---: | ---: | ---: |",
             ]
             for method, agg in block["aggregate"].items():
                 params = ", ".join(str(p) for p in agg["achieved_parameters"]) or "n/a"
                 lines.append(
                     f"| {method} | {params} | {_fmt(agg['accuracy'])} | "
-                    f"{_fmt(agg['macro_f1'])} | {_fmt(agg['loss'])} |"
+                    f"{_fmt(agg['macro_f1'])} | {_fmt(agg['per_example_loss'])} |"
                 )
                 writer.writerow([
                     fraction, method, agg["accuracy"]["n"], params,
                     agg["accuracy"]["mean"], agg["accuracy"]["sample_std"],
                     agg["macro_f1"]["mean"], agg["macro_f1"]["sample_std"],
+                    agg["per_example_loss"]["mean"], agg["per_example_loss"]["sample_std"],
                     agg["loss"]["mean"], agg["loss"]["sample_std"],
                 ])
             lines += [
                 "",
                 (
-                    f"{reference} minus comparator, pooled over seeds (95% bootstrap CI over "
-                    "examples); McNemar min Holm-adjusted p over seeds."
+                    f"{reference} minus comparator. Differences and 95% CIs: paired bootstrap "
+                    "over validation examples, pooled over seeds. McNemar: exact test run "
+                    "separately for each seed (277 pairs), Holm-adjusted over all "
+                    "comparator x seed tests at this fraction; per-seed values are listed "
+                    "as seed:only-reference-correct/only-comparator-correct:Holm p."
                 ),
                 "",
                 (
                     "| Comparator | Accuracy diff [CI] | Loss diff [CI] | Discordant (sum) "
-                    "| Min Holm p |"
+                    "| Min Holm p | Per-seed McNemar |"
                 ),
-                "| --- | ---: | ---: | ---: | ---: |",
+                "| --- | ---: | ---: | ---: | ---: | --- |",
             ]
             for comparator, comp in block["comparisons_vs_reference"].items():
                 acc = comp["accuracy_difference_bootstrap"]
@@ -245,12 +257,17 @@ def write_outputs(result: dict[str, Any], output_dir: Path) -> None:
                     t.get("holm_adjusted_p", t["p_value_two_sided"])
                     for t in comp["mcnemar_by_seed"].values()
                 )
+                per_seed = "; ".join(
+                    f"{seed}:{t['n_a_only_correct']}/{t['n_b_only_correct']}:"
+                    f"{t.get('holm_adjusted_p', t['p_value_two_sided']):.3f}"
+                    for seed, t in sorted(comp["mcnemar_by_seed"].items(), key=lambda kv: int(kv[0]))
+                )
                 lines.append(
                     f"| {comparator} | {acc['mean_difference']:+.4f} "
                     f"[{acc['ci_low']:+.4f}, {acc['ci_high']:+.4f}] | "
                     f"{loss['mean_difference']:+.5f} "
                     f"[{loss['ci_low']:+.5f}, {loss['ci_high']:+.5f}] | "
-                    f"{discordant} | {min_p:.3f} |"
+                    f"{discordant} | {min_p:.3f} | {per_seed} |"
                 )
             lines.append("")
     (output_dir / "paired_statistics.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -16,10 +16,14 @@ def evaluate_sequence_classifier(
 ) -> tuple[dict[str, float | int], dict[str, list[Any]]]:
     """Evaluate a classifier and return (summary metrics, per-example records).
 
-    ``loss`` is the mean of per-batch mean losses, which is the definition used
-    by every V1 report; ``mean_example_loss`` is the plain per-example mean. The
-    loader must not shuffle, so that example ``i`` is the same validation row
-    for every policy and seed.
+    ``loss`` is the mean cross-entropy over validation examples (each batch is
+    weighted by its size), so it matches the per-example losses used by the
+    paired bootstrap and the layer-ablation analysis. ``mean_example_loss`` is
+    kept as an alias for older readers. ``mean_batch_loss`` is the unweighted
+    mean of per-batch means; it is the definition used by the V1 runs and
+    differs from ``loss`` whenever the last batch is smaller than the others.
+    The loader must not shuffle, so that example ``i`` is the same validation
+    row for every policy and seed.
     """
     model.eval()
     batch_losses: list[float] = []
@@ -47,8 +51,9 @@ def evaluate_sequence_classifier(
     if not references:
         raise RuntimeError("Validation loader produced no examples.")
     metrics: dict[str, float | int] = {
-        "loss": float(np.mean(batch_losses)),
+        "loss": float(np.mean(example_losses)),
         "mean_example_loss": float(np.mean(example_losses)),
+        "mean_batch_loss": float(np.mean(batch_losses)),
         "accuracy": float(accuracy_score(references, predictions)),
         "macro_f1": float(f1_score(references, predictions, average="macro")),
         "num_examples": len(references),
