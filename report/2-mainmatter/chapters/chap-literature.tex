@@ -134,7 +134,7 @@ start, it avoids resizing factors mid-training. Aletheia probes gradients for
 five batches, keeps the half of the layers with the largest gradients and
 places LoRA only there (preprint, \citealp{saket2026aletheia}). LoRA-Perturb
 applies small perturbations to each layer's LoRA matrices and measures how much
-the model's prediction confidence shifts \citep{zhang2026loraperturb}. The
+the model's prediction confidence shifts \citep{jin2026loraperturb}. The
 normalised scores set a different rank for each layer and, inversely scaled,
 a per-layer learning rate; caching and subsampling keep the probe cheap. It was
 evaluated on RoBERTa-base with GLUE and on Llama-2-7B, where it matched the
@@ -245,7 +245,7 @@ FlexLoRA \citep{liu2026flexlora} & Spectral entropy & During & Grows and prunes 
 Progressive PEFT$^{*}$ \citep{gebretatios2026progressive} & Smoothed relative gradient & During & Truncate or pad \\
 GoRA \citep{he2025gora} & Gradient of frozen weights & Pre & Fixed at start \\
 Aletheia$^{*}$ \citep{saket2026aletheia} & Gradient probe, layer selection & Pre & Fixed at start \\
-LoRA-Perturb \citep{zhang2026loraperturb} & Perturbation, confidence shift & Pre & Fixed at start \\
+LoRA-Perturb \citep{jin2026loraperturb} & Perturbation, confidence shift & Pre & Fixed at start \\
 Act-LoRA \citep{dawadikar2026actlora} & Activation norm & Pre & Fixed at start \\
 AutoLoRA \citep{zhang2024autolora} & Meta-learned rank weights & During & Thresholded components \\
 PARA$^{*}$ \citep{kumaravelu2026para} & Global singular-value cutoff & Post & Truncated factors \\

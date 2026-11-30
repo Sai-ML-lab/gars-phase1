@@ -273,7 +273,7 @@ The paper studies RoBERTa-base/GLUE and Llama-2-7B/GSM8K/MT-Bench. It reports fi
 
 **Status.** Research Square preprint, not peer-reviewed in the reviewed record. The posting date shown in the Scite record is 9 November 2026; re-check its version and status before report submission.
 
-**Update (30 November 2026).** Now published: Zhang, Jin, Liu, Tong, Guo and Lu, *Scientific Reports* (2026), DOI 10.1038/s41598-026-81651-2, published 27 November 2026. Author order differs from the preprint record. The published text has not yet been compared with the preprint that was read.
+**Update (30 November 2026).** Now published: Jin, Zhang, Guo, Tong, Liu and Lu, *Scientific Reports* (2026), DOI 10.1038/s41598-026-81651-2, published 27 November 2026. The preprint was read; the published text has not yet been compared with it.
 
 ### 7.5 LaRA — Zhou et al. (Information Processing & Management, 2026)
 Primary source: [ScienceDirect article](https://www.sciencedirect.com/science/article/pii/S0306457325004790) · DOI: 10.1016/j.ipm.2025.104538

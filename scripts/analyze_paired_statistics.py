@@ -295,6 +295,30 @@ def write_outputs(result: dict[str, Any], output_dir: Path) -> None:
                 )
             lines.append("")
     (output_dir / "paired_statistics.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    write_study_wide_holm(result, output_dir / "study_wide_holm.csv")
+
+
+def write_study_wide_holm(result: dict[str, Any], path: Path) -> None:
+    """One row per McNemar test, sorted by raw p-value, with both Holm adjustments."""
+    rows = []
+    for fraction, block in result["fractions"].items():
+        for comparator, comp in block["comparisons_vs_reference"].items():
+            for seed, t in comp["mcnemar_by_seed"].items():
+                rows.append([
+                    fraction, comparator, seed,
+                    t["n_a_only_correct"], t["n_b_only_correct"],
+                    t["p_value_two_sided"],
+                    t.get("holm_adjusted_p"), t.get("holm_adjusted_p_study"),
+                ])
+    rows.sort(key=lambda row: row[5])
+    with path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.writer(fh)
+        writer.writerow([
+            "fraction", "comparator", "seed", "gars_only_correct",
+            "comparator_only_correct", "p_raw", "holm_p_per_budget", "holm_p_study",
+        ])
+        for row in rows:
+            writer.writerow(row[:5] + [f"{v:.6g}" if v is not None else "" for v in row[5:]])
 
 
 def main() -> None:
