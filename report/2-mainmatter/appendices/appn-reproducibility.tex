@@ -32,3 +32,28 @@ Script & Purpose \\
 The pinned model revisions are \texttt{8ccc9b6f} for DeBERTa-v3-base and
 \texttt{8869586e} for DeBERTa-v3-large. The test suite runs with
 \texttt{python -m pytest -q}.
+
+\section*{V2 result files}
+
+The per-seed results of the V2 experiments are kept in the repository under
+\path{results/}, and the V2 tables in Chapter~\ref{chap:results} can be
+checked against them. Table~\ref{tab:manifest} lists these files.
+
+\begin{table}[htbp]
+\centering
+\caption[V2 result files in the repository]{V2 result files in the repository. ``Per seed'' files exist for seeds 42, 123 and 999; sweep files also exist for each of the five budgets.}
+\label{tab:manifest}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.56\textwidth}r>{\raggedright\arraybackslash}p{0.28\textwidth}@{}}
+\toprule
+Path & Files & Content \\
+\midrule
+\path{v2_budget_sweep/rte/frac_*/seed_*/comparison_summary.json} & 15 & Metrics of every rule at one budget and seed \\
+\path{v2_budget_sweep/rte/frac_*/seed_*/<rule>/allocation.json} & 75 & Per-module ranks, thresholds and metrics \\
+\path{v2_budget_sweep/rte/frac_*/seed_*/parent/parent_evaluation.json} & 15 & Reloaded parent check \\
+\path{v2_budget_sweep/rte/analysis/} & 4 & Aggregates, paired tests, study-wide Holm \\
+\path{v2_small_lora_rte_r8/seed_*/}, \path{v2_small_lora_rte_r19/seed_*/} & 12 & Run metadata and gradient profiles \\
+\path{v2_signal_reliability/rte/} & 9 & Ablation, signals and correlations \\
+\bottomrule
+\end{tabular}
+\end{table}
