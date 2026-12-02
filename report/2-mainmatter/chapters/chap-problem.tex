@@ -81,9 +81,9 @@ Phase~1 is limited to encoder models of the DeBERTa-v3 family
 \citep{he2023debertav3} and to two sentence-pair tasks from GLUE, RTE and MRPC
 \citep{wang2019glue}. Pruning is post-hoc: the parent is trained once per seed
 with a fixed rank of 32, and every rule prunes the same parent. This isolates
-the allocation rule from training noise. In-training pruning, larger decoder
-models and the MedQuAD and CUAD domains from the proposal are deferred to
-Phase~2. Results are reported on the official GLUE validation splits because
+the allocation rule from training noise. In-training pruning and larger decoder
+models are deferred to Phase~2, and the MedQuAD and CUAD domains from the
+proposal to Phase~3. Results are reported on the official GLUE validation splits because
 the test labels are hidden; no hyperparameter was tuned on these splits, and
 the $\beta$ sweep in Section~\ref{sec:res-beta} is reported as a sensitivity
 analysis, not as a tuning step.
