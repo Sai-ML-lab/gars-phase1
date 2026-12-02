@@ -14,41 +14,15 @@ seeds.
 
 \section{Implementation details}
 
-The code is organised as a small Python package, \texttt{gars}, with modules
-for the spectral decomposition and truncation, the allocation rules and budget
-calibration, PEFT export, evaluation, statistics and the reliability analysis.
-Experiment scripts sit on top of the package and write every result as JSON
-with the seed, configuration, package versions and model revision
-(Appendix~\ref{app:repro} notes the one exception).
-Table~\ref{tab:runs} lists what was run. In total the study trained 12 adapters
+The software, hardware and run records are described in
+Appendices~\ref{app:repro} and~\ref{app:details}.
+Table~\ref{tab:runs} in Appendix~\ref{app:repro} lists what was run. In total the study trained 12 adapters
 on DeBERTa-v3-base (RTE and MRPC parents and the two small-adapter baselines),
 3 parents on DeBERTa-v3-large, and produced and reloaded 150 pruned adapters.
 
-\begin{table}[htbp]
-\centering
-\caption[Experiments completed in Phase 1]{Experiments completed in Phase~1. ``Exports'' counts pruned adapters
-that were saved, reloaded on a fresh base model and evaluated.}
-\label{tab:runs}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}r@{}}
-\toprule
-Experiment & Setting & Exports \\
-\midrule
-V1 matched-budget comparison & base/RTE, large/RTE, base/MRPC; 3 rules at 60\% & 27 \\
-$\beta$ sensitivity sweep & base/RTE; $\beta\in\{0,0.25,0.5,0.75,1\}$ & 15 \\
-Cyclic-shift control & base/RTE; 11 shifts & 33 \\
-Temporal gradient analysis & large/RTE and base/MRPC & -- \\
-Latency benchmark & base/RTE; 4 adapters, 2 modes, 3 batch sizes & -- \\
-V2 budget sweep & base/RTE; 5 rules at 5 budgets & 75 \\
-Small LoRA from scratch & base/RTE; rank 19 and rank 8 & -- \\
-Layer-ablation reliability & base/RTE; 12 blocks & -- \\
-\bottomrule
-\end{tabular}
-\end{table}
 
-The large model needed a per-device batch of 4 with four
-accumulation steps to fit in memory. All exports reported below passed the
-reload checks on factor shapes and runtime scale.
+All exports reported below passed the reload checks on factor shapes and
+runtime scale.
 
 \section{V1: matched-budget comparison at a 40\% reduction}
 \label{sec:res-v1}
@@ -62,7 +36,7 @@ in every seed, a 39.97\% reduction. Table~\ref{tab:v1} gives the results.
 \centering
 \caption[V1 results at 60\% of the parent factor parameters]{V1 results at 60\% of the parent's factor parameters. Accuracy and
 macro-F1 in percent; loss is validation cross-entropy, averaged as the mean of
-per-batch means (Section~\ref{sec:metrics}).}
+per-batch means (Appendix~\ref{app:loss}).}
 \label{tab:v1}
 \small
 \begin{tabular}{@{}llccc@{}}
@@ -138,34 +112,10 @@ gradient differences among those blocks had no effect.
 The cyclic-shift control kept the twelve observed gradient values of each seed
 but rotated them across blocks, so that block $l$ received the score of block
 $l-s$. If the gradient carries block-specific information, the observed
-alignment should beat the rotated ones. Figure~\ref{fig:cyclic} and
-Table~\ref{tab:cyclic} show that it does not.
+alignment should beat the rotated ones. It does not
+(Figure~\ref{fig:cyclic} and Table~\ref{tab:cyclic} in Appendix~\ref{app:details}).
 
-\begin{figure}[htbp]
-\centering
-\includegraphics[width=\textwidth]{figures/v1_cyclic_shift}
-\caption[Loss of rotated gradient assignments relative to GARS]{Validation loss of each of the 11 rotated allocations minus the loss of
-the observed GARS allocation, per seed. Values below zero mean the rotated
-allocation was better.}
-\label{fig:cyclic}
-\end{figure}
 
-\begin{table}[htbp]
-\centering
-\caption[Observed GARS against rotated gradient assignments]{Observed GARS against 11 rotated gradient assignments (base/RTE, 60\%
-budget). Rank 1 means lowest loss among the 12 allocations.}
-\label{tab:cyclic}
-\small
-\begin{tabular}{@{}rcccc@{}}
-\toprule
-Seed & Observed loss & Mean rotated loss & Rotations better & Rank of observed \\
-\midrule
-42  & 0.4536 & 0.4513 & 6 of 11 & 7 \\
-123 & 0.4337 & 0.4332 & 4 of 11 & 5 \\
-999 & 0.4491 & 0.4526 & 1 of 11 & 2 \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 Rotations changed between 7 and 16 of the 24 module ranks, so the allocation
 did respond to where the scores were placed. The loss did not respond in any
@@ -173,38 +123,6 @@ consistent direction. Over the 33 rotated runs, 11 beat the observed alignment
 and 22 did not, and the observed alignment never ranked first for any seed.
 The mean loss over all rotations, 0.4457, is within $3\times10^{-4}$ of the
 observed 0.4454.
-
-\section{Stability of the gradient signal over time}
-
-The original base/RTE parents saved only the mean gradient over the last 50
-steps, so their ranking cannot be followed over time. The large/RTE and MRPC
-parents were trained after the trainer was extended to store the profile at
-each of the last 50 optimiser steps, which allows the stability of the layer
-ranking during training to be measured for those two settings
-(Table~\ref{tab:temporal}).
-
-\begin{table}[htbp]
-\centering
-\caption[Stability of the block gradient ranking over the last 50 steps]{Stability of the block gradient ranking within the last 50 optimiser
-steps. ``All pairs'' is the mean Spearman correlation over all step pairs;
-``clipped'' is the share of per-step thresholds that would hit a clamp.}
-\label{tab:temporal}
-\small
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-Setting & Seed 42 & Seed 123 & Seed 999 & Mean & Clipped \\
-\midrule
-Large / RTE, all pairs   & 0.837 & 0.713 & 0.922 & 0.824 & 82.3\% \\
-Base / MRPC, all pairs   & 0.920 & 0.905 & 0.865 & 0.897 & 86.5\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The ranking is fairly persistent on average, but not for every seed: on
-large/RTE seed 123 averaged only 0.71, and some pairs of steps were negatively
-correlated. Across seeds, the averaged gradient profile is highly repeatable
-(Spearman 0.96 on base/RTE and 0.95 on MRPC). So the signal is stable. The
-question the following sections answer is whether it is informative.
 
 \section{V2: budget sweep}
 \label{sec:res-sweep}
@@ -242,7 +160,7 @@ Kept & Parameters & GARS & Uniform & Global $\sigma$ & Depth-only & Activation \
 \caption[Accuracy and loss against the share of parameters kept]{Accuracy (left) and loss (right) against the share of factor
 parameters kept, for all five rules, with small adapters trained from scratch
 (black crosses) and the unpruned parent (grey band, $\pm$ one standard deviation). Points are slightly offset horizontally for legibility. Loss is the
-per-example mean (Section~\ref{sec:metrics}).}
+per-example mean (Appendix~\ref{app:loss}).}
 \label{fig:budget}
 \end{figure}
 
@@ -307,9 +225,7 @@ it. None of the per-seed McNemar tests in Table~\ref{tab:paired} is
 significant after Holm correction; the smallest adjusted $p$-value for any
 comparison of GARS with another allocation rule is 1.0. A few loss intervals exclude zero, but in both directions: GARS has
 lower loss than uniform energy at 60\% and than the activation variant at 10\%,
-and higher loss than uniform and global at 15\%. Four of the 20 loss
-intervals exclude zero, but their signs disagree, so they do not add up to an
-advantage for either side. The most telling
+and higher loss than uniform and global at 15\%. The most telling
 row is the depth-only control. It disagrees with GARS on at most three
 predictions at any budget, and its loss is within $0.0016$. Replacing the
 gradient profile by a ranking that only says ``later blocks matter more''
@@ -435,30 +351,14 @@ gradient against the ablation reference, and activation-guided GARS is no
 better than gradient GARS at any budget (Table~\ref{tab:paired}).
 
 \section{Adapter size and inference latency}
+\label{sec:res-size}
 
-Table~\ref{tab:size} converts the parameter savings into file sizes. The saved
-adapter also contains the classifier head and pooler, which are about 2.4\,MB in
-32-bit floats and do not shrink, so the file shrinks by less than the factors.
+The saved adapter file shrinks from 7.09\,MB for the parent to 5.21\,MB at the
+60\% budget and 2.85\,MB at 10\% (Table~\ref{tab:size} in
+Appendix~\ref{app:details}). It shrinks by less than the factors because it
+also contains the classifier head and pooler, which are about 2.4\,MB in
+32-bit floats and do not shrink.
 
-\begin{table}[htbp]
-\centering
-\caption[Size of the saved adapter on base/RTE]{Size of the saved adapter on base/RTE. Factor size is four bytes per
-parameter. The 10\% file size is computed from the factor count and the
-measured head size.}
-\label{tab:size}
-\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Adapter & Factor parameters & Factor size (MB) & File size (MB) \\
-\midrule
-Parent, rank 32            & 1{,}179{,}648 & 4.72 & 7.09 \\
-GARS, 60\%                 & 708{,}096     & 2.83 & 5.21 \\
-Uniform energy, 60\%       & 708{,}096     & 2.83 & 5.21 \\
-Global $\sigma$, 60\%      & 708{,}096     & 2.83 & 5.21 \\
-Any rule, 10\%             & 118{,}272     & 0.47 & 2.85 \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 Latency was measured for the parent and the three V1 rules at the 60\% budget.
 Figure~\ref{fig:latency} gives the mean paired speed-up over the parent.
@@ -484,62 +384,14 @@ latency results do not establish a speed-up. The proposal's target of a 15 to
 20\% latency gain is not met. The practical benefit of pruning, on this
 evidence, is adapter size rather than speed.
 
-\section{Summary of metrics}
-
-Table~\ref{tab:scorecard} brings the different metrics together for the
-three V1 rules on base/RTE at the 60\% budget, which is the one setting where
-every metric was measured.
-
-\begin{table}[htbp]
-\centering
-\caption[All metrics for the three V1 rules at the 60\% budget]{All metrics for the three rules on base/RTE at the 60\% budget.
-Allocation stability is the mean cross-seed Spearman correlation of module
-ranks. Speed-up is unmerged, batch 8. Loss is the V1 mean of per-batch
-means; it is not comparable with the per-example V2 losses.}
-\label{tab:scorecard}
-\small
-\begin{tabular}{@{}lccc@{}}
-\toprule
-Metric & GARS & Uniform energy & Global $\sigma$ \\
-\midrule
-Accuracy (\%)                       & 83.15 & 83.15 & 83.03 \\
-Macro-F1 (\%)                       & 82.95 & 82.93 & 82.83 \\
-Validation loss                     & 0.4454 & 0.4484 & 0.4459 \\
-Predictions differing from GARS     & -- & 4 of 831 & 1 of 831 \\
-Factor parameters                   & 708{,}096 & 708{,}096 & 708{,}096 \\
-File size (MB)                      & 5.21 & 5.21 & 5.21 \\
-Speed-up over parent                & 1.12 & 1.09 & 1.00 \\
-Allocation stability across seeds   & 0.83 & 0.93 & 0.95 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-GARS is level with the other rules on every accuracy-type metric and on size.
-It is the least repeatable of the three in its allocation, which is the cost of
-letting a noisy-but-depth-dominated gradient move the thresholds.
-
 \section{Discussion}
 
-\paragraph{RQ1.} A trained rank-32 adapter can be cut by 90\% after training with
-no meaningful accuracy loss on RTE, and by 40\% with no loss on RTE at two model
-sizes and on MRPC. The pruned adapter is clearly better than a small adapter
-trained from scratch at the same (rank 8) or nearly the same (rank 19) size.
-This holds for every allocation rule tested.
-
-\paragraph{RQ2.} GARS does not beat simpler rules. No accuracy difference
-between GARS and another allocation rule is significant at any budget, the loss differences change sign, the depth-only
-control is almost identical to GARS, and rotating the gradient scores to the
-wrong blocks does as well as the correct alignment. The original hypothesis is
-not supported on these tasks.
-
-\paragraph{RQ3.} The gradient signal is stable across seeds but not
-informative beyond depth. It, and every other signal tested, identifies the block with by far the
-largest single-block ablation effect, and none of them ranks the remaining
-blocks. Activation norms are not a better
-alternative here.
-
-\paragraph{RQ4.} The savings are real in parameters and file size, and not
-demonstrated in latency, where the differences are within measurement noise.
+In short, a rank-32 adapter can be cut by 90\% after training with no
+meaningful accuracy loss on RTE (RQ1); GARS does not beat simpler rules (RQ2);
+the gradient is stable but not informative beyond depth (RQ3); and the savings
+are real in size but not shown in latency (RQ4).
+Table~\ref{tab:scorecard} in Appendix~\ref{app:details} collects every metric
+for the three V1 rules in one place.
 
 \paragraph{Why the gradient does not help.} The results point to a simple
 explanation. In these adapters the single-block ablation effect is concentrated in the last
@@ -550,12 +402,12 @@ a handful of strong singular directions (it has the lowest spectral entropy),
 and any rule based on energy or singular-value size keeps those directions.
 Beyond that block there is no stable ranking for a signal to exploit. This agrees with the concern raised
 by \citet{sawant2026gradient} that gradient allocation helps only when the
-gradient landscape is uneven in a way that matters, and it suggests a test for
-Phase~2: the method can only help on tasks where the ablation profile has more
-than one important block and is stable across seeds. Because single-block
-ablation misses interactions, Phase~2 will also remove groups of blocks (for
-example the lower, middle and upper thirds) to check whether blocks that look
-unimportant alone matter together.
+gradient landscape is uneven in a way that matters, and it suggests what
+Phase~2 should check: the method can only help where importance is spread over
+more than one part of the network in a way that is stable across seeds. Because
+single-block ablation misses interactions, Phase~2 will remove groups of
+adapters (attention and MLP, in the lower, middle and upper thirds) to check
+whether blocks that look unimportant alone matter together.
 
 \paragraph{Threats to validity.} All V2 results come from one model and one
 task, with three seeds and 277 validation examples. Because the bootstrap

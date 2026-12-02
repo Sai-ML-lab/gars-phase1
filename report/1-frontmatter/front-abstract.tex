@@ -26,7 +26,7 @@ study-wide correction, so this result is exploratory). The gradient term did not
 with another allocation rule was significant, and the depth-only control matched GARS on all but three of 831
 predictions. Removing the final block's adapter raised the loss far more than
 removing any other single block; every signal found that block and none
-ranked the rest. Phase~2 will look
-for settings where importance is spread across layers and add AdaLoRA, DyLoRA
-and calibration metrics.
+ranked the rest. Phase~2 will map where adapter capacity sits in a
+decoder model and compare allocation signals with AdaLoRA and DyLoRA; Phase~3
+will ask whether adapters trained by reinforcement learning compress differently.
 \end{doublespacing}

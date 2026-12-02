@@ -5,13 +5,10 @@
 
 Phase~1 set out to build GARS and show that a gradient-conditioned energy
 threshold allocates LoRA rank better than simpler rules. The pipeline was built
-and validated: it trains a parent adapter, records per-block gradients, prunes
-to an exactly matched physical budget under any of six rules, and exports
-adapters that reload correctly in standard PEFT. With that pipeline, the
-original hypothesis was tested more strictly than is usual in this literature,
-with matched budgets, three seeds, three model--task settings, depth and
-shuffled-score controls, a small-adapter baseline, paired significance tests
-and a direct ablation measure of layer importance.
+and validated, and the hypothesis was tested with matched budgets, three seeds,
+three model--task settings, depth and shuffled-score controls, a small-adapter
+baseline, paired significance tests and a direct ablation measure of layer
+importance.
 
 The main conclusions are three. First, post-hoc pruning of a LoRA adapter works
 very well: a rank-32 adapter on DeBERTa-v3-base kept its RTE accuracy within
@@ -32,76 +29,113 @@ sharper question for the next phases: under what conditions is layer
 importance spread over several blocks in a stable way, and does gradient
 allocation help there?
 
-\section{Changes to the plan}
+\section{Plan for Phases 2 and 3}
 
-The proposal planned to scale GARS to billion-parameter models and to medical
-and legal domains, to measure a latency gain of 15 to 20\%, and to compare
-against AdaLoRA and DyLoRA. In light of Phase~1, the plan is adjusted as follows.
+Phase~1 changes what the next two phases should ask. Train-large-then-prune is
+now well supported, here and in recent work \citep{kumaravelu2026para}. What is
+still open is where adapter capacity sits once every linear layer is adapted,
+whether any importance signal places it better than simple rules, and whether
+the answer changes when the adapter is trained by reinforcement learning. GARS
+stays the method under test, and the Phase~1 protocol carries over: matched
+physical budgets, several seeds, paired tests, depth and random controls, and
+ablation as a reference for importance. Four research questions follow,
+numbered after those of Phase~1.
 
-\paragraph{Find settings where allocation can matter.} Before scaling, the
-layer-ablation probe will be run on candidate model--task pairs to find ones
-whose importance profile has more than one important block and is stable across
-seeds. GARS and its controls will then be compared on those settings. This
-turns the Phase~1 finding into a selection criterion and gives the gradient a
-fair chance.
+\paragraph{RQ5 (capacity, Phase~2).} Where is LoRA capacity concentrated across
+layers and module types?
 
-\paragraph{Add the adaptive-rank baselines.} AdaLoRA \citep{zhang2023adalora}
-and DyLoRA \citep{valipour2023dylora} will be run under the same training
-protocol and budget accounting. AdaLoRA in particular allocates during
-training, so it tests whether the gradient is more useful while the adapter is
-still learning than after it has converged.
+\paragraph{RQ6 (allocation, Phase~2).} Do gradient, Fisher, activation or
+spectral signals improve post-hoc rank allocation over simpler controls, and how
+do post-hoc methods compare with established methods that allocate rank before
+or during training, at matched parameter budgets?
 
-\paragraph{In-training pruning.} The dynamic version of GARS, with pruning at
-intervals during training and an optimiser-state reset for resized factors,
-will be implemented and compared with the post-hoc version.
+\paragraph{RQ7 (training regime, Phase~3).} Do adapters trained by supervised
+fine-tuning (SFT) and by GRPO \citep{shao2024deepseekmath} under matched
+conditions compress differently, and does GARS keep or lose its value under
+reinforcement learning?
 
-\paragraph{Broader metrics.} Following the examiners' feedback, every comparison
-will report Matthews correlation \citep{matthews1975mcc}, which is robust to
-the MRPC label imbalance, per-class F1, and calibration measured by the Brier
-score and expected calibration error \citep{guo2017calibration}, in addition to
-accuracy, macro-F1, loss, parameter count, file size and latency. These can be
-computed from the per-example predictions that the V2 pipeline already saves.
+\paragraph{RQ8 (transfer and deployment, Phase~3).} Does post-hoc compression
+preserve performance on medical question answering and legal clause
+identification, and what does it save in storage, memory, loading time and
+latency?
 
-\paragraph{Scale and domains.} Larger decoder models with 4-bit base weights
-\citep{dettmers2023qlora}, and the MedQuAD and CUAD tasks
-\citep{abacha2019medquad, hendrycks2021cuad}, remain in scope, but they will be
-chosen by the criterion above rather than run for coverage.
+\paragraph{Phase 2 (January to April 2027).} The pipeline moves to
+Qwen2.5-1.5B-Instruct \citep{qwen2025qwen25} with all seven linear projections
+adapted, on GSM8K \citep{cobbe2021gsm8k}, whose 1,319 test problems resolve much
+smaller differences than the 277 RTE examples of Phase~1; DeBERTa-v3-base on
+RTE stays as an anchor, with a small bridge run confirming that the new code
+reproduces Phase~1. RQ5 is answered with exact Shapley values
+\citep{shapley1953value} over six groups of adapters (attention or MLP, in the
+lower, middle or upper third), which removes the single-block limit noted in
+Chapter~\ref{chap:results}. For RQ6, GARS and its Fisher and activation variants
+are compared with uniform, spectral, depth-only, module-type-only and random
+allocation on the same parent and budget, and separately with EVA
+\citep{paischer2024eva}, AdaLoRA \citep{zhang2023adalora} and DyLoRA
+\citep{valipour2023dylora}, with their training cost reported.
 
-\paragraph{Latency.} Latency will be measured on a server GPU with repeated
-interleaved runs, and reported against a merged-model noise floor like the one
-identified in Chapter~\ref{chap:results}. The claim of a latency gain will be
+\paragraph{Phase 3 (May to August 2027).} Results on whether gradient-based
+allocation helps under reinforcement learning conflict
+\citep{sawant2026gradient}, so SFT and GRPO adapters are trained from the same
+checkpoint, data and adapter configuration and compressed with the same rules,
+with a random-reward GRPO run as a control \citep{shao2026spurious}. Forgetting
+and calibration \citep{guo2017calibration} are measured alongside. For RQ8 the
+main comparison is repeated on MedQuAD \citep{abacha2019medquad} and a
+clause-presence task derived from CUAD \citep{hendrycks2021cuad}, and a laptop
+benchmark measures size, memory, load time and latency against the merged-model
+noise floor of Chapter~\ref{chap:results}; the proposal's latency claim is
 dropped unless it clears that floor.
+
+\paragraph{Evaluation and risk.} All choices are made on development splits,
+and hypotheses, margins and tests are frozen in the repository before any test
+result exists; three new seeds are then evaluated once. Differences use paired
+permutation tests with Holm's correction \citep{holm1979simple}, effects use
+paired bootstrap intervals \citep{efron1993bootstrap}, and claims of no
+difference use equivalence and non-inferiority tests
+\citep{schuirmann1987tost}. RTE results reuse the Phase~1 validation split and
+count only as replication. Following the examiners, Matthews correlation
+\citep{matthews1975mcc}, per-class F1 and calibration are reported alongside
+accuracy. January opens with an engineering check (decoder export and reload,
+PyTorch--MLX conversion, a short GRPO run) before any Phase~2 experiment. The
+essential experiments need about 150 hours on the 48\,GB M5 Max
+laptop, planned at 225 hours; the 0.5B Qwen model is the fallback, optional
+items are dropped first, and no further models, methods or datasets will be
+added.
 
 \section{Timeline}
 
-Figure~\ref{fig:gantt} shows the plan for the remaining two phases. Dates are
-tentative and will be confirmed with the mentor after the Phase~1 review.
+Figure~\ref{fig:gantt} shows the plan for the remaining two phases.
 
 \begin{figure}[htbp]
 \centering
 \small
 \begin{ganttchart}[
     hgrid, vgrid,
-    x unit=0.95cm, y unit chart=0.55cm,
+    x unit=0.95cm, y unit title=0.6cm, y unit chart=0.38cm,
     time slot format=isodate-yearmonth,
     time slot unit=month,
     bar/.append style={fill=blue!35},
     milestone/.append style={fill=orange!70},
     bar label font=\footnotesize,
+    group label font=\footnotesize\bfseries,
     milestone label font=\footnotesize\itshape,
     title label font=\footnotesize,
     title height=1
   ]{2026-12}{2027-08}
   \gantttitlecalendar{year, month=shortname} \\
   \ganttbar{Phase 1 review and rebuttal}{2026-12}{2026-12} \\
-  \ganttbar{Ablation probe on candidate tasks}{2027-01}{2027-01} \\
-  \ganttbar{AdaLoRA and DyLoRA baselines}{2027-01}{2027-02} \\
-  \ganttbar{Extended metrics (MCC, calibration)}{2027-01}{2027-01} \\
-  \ganttbar{In-training GARS}{2027-02}{2027-03} \\
-  \ganttbar{Larger models, MedQuAD, CUAD}{2027-03}{2027-05} \\
+  \ganttgroup{Phase 2: where capacity lives}{2027-01}{2027-04} \\
+  \ganttbar{Pipeline and pilot}{2027-01}{2027-01} \\
+  \ganttbar{Capacity maps (ablation)}{2027-01}{2027-02} \\
+  \ganttbar{Post-hoc allocation tests}{2027-02}{2027-03} \\
+  \ganttbar{Trained baselines}{2027-02}{2027-03} \\
+  \ganttbar{Phase 2 write-up}{2027-04}{2027-04} \\
   \ganttmilestone{M2: Phase 2 report}{2027-04} \\
-  \ganttbar{Server latency study}{2027-05}{2027-06} \\
-  \ganttbar{Final analysis and thesis}{2027-06}{2027-08} \\
+  \ganttgroup{Phase 3: RL, transfer, deployment}{2027-05}{2027-08} \\
+  \ganttbar{SFT versus GRPO adapters}{2027-05}{2027-06} \\
+  \ganttbar{Forgetting and calibration}{2027-05}{2027-06} \\
+  \ganttbar{Transfer: MedQuAD and CUAD}{2027-06}{2027-07} \\
+  \ganttbar{Deployment benchmark}{2027-07}{2027-07} \\
+  \ganttbar{Error analysis and thesis}{2027-07}{2027-08} \\
   \ganttmilestone{M3: Final submission}{2027-08}
 \end{ganttchart}
 \caption[Planned timeline for Phases 2 and 3]{Planned timeline for Phases~2 and~3.}
