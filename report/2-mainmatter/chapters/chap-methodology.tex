@@ -1,23 +1,19 @@
 \chapter{Methodology}
 \label{chap:methodology}
 
-This chapter describes the full experimental pipeline. The overall workflow is
-shown in Figure~\ref{fig:workflow}. A LoRA parent adapter is trained once for
-each seed, and the gradient norm of every block is recorded over the last 50
-optimiser updates. The parent's factors are then decomposed, every allocation
-rule is calibrated to the same physical budget, each pruned adapter is exported
-in standard PEFT format, reloaded and checked, and finally all models are
-evaluated on the same validation examples so that their predictions can be
-compared pair by pair. The sections below follow the boxes in the figure from
-left to right and give the reason for each design choice.
+This chapter describes the experimental pipeline shown in
+Figure~\ref{fig:workflow}: a parent adapter is trained per seed while block
+gradients are recorded, every allocation rule prunes it to the same physical
+budget, and each pruned adapter is exported, reloaded, checked and evaluated on
+the same validation examples so that predictions can be compared pair by pair.
 
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[
-  node distance=8mm and 7mm,
+  node distance=5mm and 7mm,
   box/.style={draw, rounded corners=2pt, align=center,
               font=\small\linespread{1.0}\selectfont,
-              minimum height=15mm, text width=31mm, fill=#1},
+              minimum height=13mm, text width=31mm, fill=#1},
   box/.default={white},
   arr/.style={-{Stealth[length=2.2mm]}, thick}]
   \node[box=blue!8] (data) {GLUE RTE, MRPC\\tokenise to\\256 tokens};
@@ -54,34 +50,13 @@ is applied to the query and value projections of every self-attention block
 \citep{hu2022lora}. The rank of 32 is deliberately higher than GLUE usually
 needs, so that the parent has spare capacity for the rules to remove. The
 classifier head and pooler are trained in full and left unchanged by every
-rule. Table~\ref{tab:setup} lists the settings; they follow common LoRA
-practice on GLUE and were fixed before any pruning experiment. Three seeds are
+rule. The training settings (Table~\ref{tab:setup} in Appendix~\ref{app:details})
+follow common LoRA practice on GLUE and were fixed before any pruning experiment. Three seeds are
 used throughout because fine-tuning on RTE and MRPC varies strongly with the
 seed \citep{dodge2020finetuning, mosbach2021stability}. Appendix~\ref{app:details}
 records two small deviations (one model revision and the weighting of the last
 accumulation group).
 
-\begin{table}[htbp]
-\centering
-\caption[Models, adapter and training settings]{Models, adapter and training settings.}
-\label{tab:setup}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.6\textwidth}@{}}
-\toprule
-Setting & Value \\
-\midrule
-Base model & DeBERTa-v3-base: 12 blocks, hidden size 768, about 184M parameters \\
-Second model & DeBERTa-v3-large: 24 blocks, hidden size 1024 \\
-Adapted modules & Query and value projections; 24 (base) and 48 (large) modules \\
-Parent LoRA & $r_0 = 32$, $\alpha = 64$, dropout 0.05 \\
-Parent size (base) & 1{,}179{,}648 factor parameters; 1{,}771{,}778 trainable with head \\
-Optimiser & AdamW \citep{loshchilov2019adamw}, learning rate $2\times10^{-4}$, weight decay 0.01 \\
-Schedule & 3 epochs, linear with 10\% warm-up, gradient clipping at 1.0 \\
-Batch size & Effective 16 (base $8\times2$, large $4\times4$ accumulation) \\
-Seeds & 42, 123, 999 \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \section{Gradient importance}
 
@@ -103,10 +78,9 @@ ends up, not as it started.
 
 \section{Spectral decomposition of the adapters}
 
-Pruning works on the singular values of each update $\Delta W = BA$. Forming
-$\Delta W$ explicitly would create a $768\times768$ matrix per module for the
-base model, and much larger ones for bigger models. Because $B$ and $A$ are
-thin, a reduced QR factorisation gives the same singular values far more
+Pruning works on the singular values of each update $\Delta W = BA$. Rather
+than form the $d_\mathrm{out}\times d_\mathrm{in}$ matrix, a reduced QR
+factorisation of the thin factors gives the same singular values far more
 cheaply \citep{halko2011randomized}. With $B = Q_B R_B$ and $A^\top = Q_A R_A$,
 \begin{equation}
   BA = Q_B \bigl(R_B R_A^\top\bigr) Q_A^\top,
@@ -125,6 +99,7 @@ By the Eckart--Young theorem this is the best rank-$k$ approximation of
 $\Delta W$ in Frobenius norm \citep{eckart1936approximation}.
 
 \section{The GARS allocation rule}
+\label{sec:gars-rule}
 
 For module $(l,m)$ with singular values $\sigma_1 \ge \dots \ge \sigma_{r_0}$,
 the retained squared energy at rank $k$ is
@@ -168,30 +143,9 @@ count is recorded, and in the V2 runs the script stops with an error if any
 rule lands more than 2\% away from the target. In practice all rules reached the
 same count to the parameter at every budget (Table~\ref{tab:budget-sweep}).
 
-Algorithm~\ref{alg:gars} summarises the procedure.
-
-\begin{algorithm}[htbp]
-\caption{Post-hoc GARS pruning to a matched physical budget}
-\label{alg:gars}
-\KwIn{parent factors $\{A_{l,m}, B_{l,m}\}$, block gradients $\{g_l\}$, target fraction $\rho$, $\beta$, $\tau_\mathrm{min}$, $\tau_\mathrm{max}$, $r_\mathrm{min}$}
-\KwOut{truncated factors $\{A'_{l,m}, B'_{l,m}\}$ and ranks $\{k_{l,m}\}$}
-\ForEach{module $(l,m)$}{
-  compute singular values and vectors of $B_{l,m}A_{l,m}$ by reduced QR and an $r_0\times r_0$ SVD\;
-}
-$P^\star \leftarrow \rho \sum_{l,m} r_0 (d_\mathrm{in} + d_\mathrm{out})$\;
-\Repeat{64 bisection steps are done}{
-  pick $\tau_\mathrm{base}$ at the midpoint of the current bracket\;
-  set $\tau_l$ by Equation~\eqref{eq:gars-threshold} and $k_{l,m}$ by the energy rule with floor $r_\mathrm{min}$\;
-  move the bracket according to whether $P(\mathbf{k}) < P^\star$\;
-}
-keep the $\tau_\mathrm{base}$ whose $P(\mathbf{k})$ is closest to $P^\star$\;
-truncate every module with Equation~\eqref{eq:truncate}\;
-set $\alpha_{l,m} \leftarrow \alpha\, k_{l,m}/r_0$ so that the LoRA scale $\alpha/r$ is unchanged\;
-\end{algorithm}
-
-Each pruned adapter is exported in standard PEFT format with per-module ranks
-and scaling, reloaded on a fresh base model and checked before evaluation; the
-checks are described in Appendix~\ref{app:details}.
+Algorithm~\ref{alg:gars} in Appendix~\ref{app:details} summarises the procedure.
+Each pruned adapter is exported in standard PEFT format, reloaded on a fresh
+base model and checked before evaluation (Appendix~\ref{app:details}).
 
 \section{Baselines and controls}
 
@@ -231,63 +185,32 @@ block. Following the head-ablation method of \citet{michel2019sixteen}, the
 LoRA update of block $l$ is switched off by setting its scale to zero, the
 validation loss is measured, and the scale is restored. The rise in loss,
 $\Delta\mathcal{L}_l = \mathcal{L}_{\setminus l} - \mathcal{L}$, is the
-reference importance of the block. This is a single-block measure: it shows
-what happens when one block's update is removed while all others stay, and it
-cannot see interactions. Two blocks that each look unimportant on their own may
-matter together, and a block may look unimportant because another block can
-make up for it. Each signal (gradient norm, LoRA output
+reference importance of the block. This is a single-block measure, so it cannot see
+interactions: two blocks that each look unimportant may matter together. Each signal (gradient norm, LoRA output
 norm, input norm, spectral entropy, spectral flatness and plain depth) is then
 compared with $\Delta\mathcal{L}_l$ by Spearman rank correlation within each
 seed. Because many of these signals trend with depth, a partial Spearman
 correlation that removes the linear effect of the block index is also reported.
 
 The two spectral measures are the normalised entropy of the squared spectrum,
-\begin{equation}
-  H = -\frac{1}{\log r_0}\sum_{i} p_i \log p_i,
-  \qquad p_i = \frac{\sigma_i^2}{\sum_j \sigma_j^2},
-\end{equation}
-which is 0 when all energy sits in one direction and 1 when it is spread evenly
-\citep{roy2007effective}, and the spectral flatness, the ratio of the geometric
-to the arithmetic mean of the $\sigma_i^2$.
+$H = -\frac{1}{\log r_0}\sum_{i} p_i \log p_i$ with
+$p_i = \sigma_i^2/\sum_j \sigma_j^2$, which is 0 when all energy sits in one
+direction and 1 when it is spread evenly \citep{roy2007effective}, and the
+spectral flatness, the ratio of the geometric to the arithmetic mean of the
+$\sigma_i^2$.
 
-\section{Evaluation metrics}
+\section{Evaluation metrics and statistical analysis}
 \label{sec:metrics}
 
-Several metrics are reported because each answers a different question, and
-because the examiners asked for a broader comparison than accuracy alone
-(Table~\ref{tab:metrics}). On the RTE validation split one example is worth
-0.36 accuracy points, which sets the resolution of every accuracy difference.
-V1 and V2 average the loss slightly differently, so their losses should not be
-compared directly (Appendix~\ref{app:details}).
-
-\begin{table}[htbp]
-\centering
-\caption[Evaluation metrics]{Evaluation metrics and what each one measures.}
-\label{tab:metrics}
-\small
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}@{}}
-\toprule
-Metric & Purpose \\
-\midrule
-Accuracy & Standard GLUE metric for RTE and MRPC \citep{wang2019glue} \\
-Macro-F1 & Mean F1 of both classes; needed for MRPC, where about two thirds of pairs are paraphrases (Chapter~\ref{chap:dataset}) \\
-Validation cross-entropy & Picks up loss of confidence that does not flip any prediction \\
-Factor parameters, file size & Count from Equation~\eqref{eq:budget}; bytes of the saved \texttt{adapter\_model.safetensors}, including the head \\
-Inference latency & Median time per forward pass at batch sizes 1, 8 and 32, unmerged and merged into $W_0$ \\
-Allocation stability & Mean Spearman correlation of the 24 module ranks between seeds \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\section{Statistical analysis}
-
-All models are evaluated on the same validation examples, so comparisons are
-paired. Significance is tested with the exact McNemar test
-\citep{mcnemar1947note, dietterich1998approximate}, run separately for each
-seed on its 277 paired predictions, with Holm's correction
-\citep{holm1979simple} across all comparisons at a budget and, separately,
-across all 81 tests of the budget sweep. Effect sizes are reported as 95\%
-paired bootstrap intervals \citep{efron1993bootstrap} that resample the
-validation examples, each averaged over the three seeds. Correlations between
-signals are reported descriptively. The full procedure is given in
-Appendix~\ref{app:details}.
+As the examiners asked, several metrics are reported: accuracy \citep{wang2019glue}, macro-F1 (needed for MRPC, where
+about two thirds of pairs are paraphrases), validation cross-entropy, factor
+parameters and file size, inference latency, and the stability of the
+allocation across seeds (Table~\ref{tab:metrics} in Appendix~\ref{app:details}).
+One RTE validation example is worth 0.36 accuracy points, the resolution of
+every accuracy difference. Comparisons are paired, since
+all models see the same examples. Significance is tested with the
+exact McNemar test \citep{mcnemar1947note, dietterich1998approximate} on each
+seed's 277 paired predictions, with Holm's correction \citep{holm1979simple}
+within each budget and across all 81 tests of the budget sweep. Effect sizes
+are 95\% paired bootstrap intervals \citep{efron1993bootstrap} over the
+validation examples, each averaged over the three seeds (Appendix~\ref{app:details}).

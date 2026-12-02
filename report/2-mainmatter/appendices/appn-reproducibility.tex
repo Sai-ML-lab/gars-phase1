@@ -7,6 +7,31 @@ Table~\ref{tab:scripts}. Each script writes JSON with the seed, configuration,
 package versions and, for all runs after the first three base/RTE parents, the
 pinned model revision.
 
+Table~\ref{tab:runs} lists every Phase~1 experiment and the number of pruned
+adapters each one exported.
+
+\begin{table}[htbp]
+\centering
+\caption[Experiments completed in Phase 1]{Experiments completed in Phase~1. ``Exports'' counts pruned adapters
+that were saved, reloaded on a fresh base model and evaluated.}
+\label{tab:runs}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}r@{}}
+\toprule
+Experiment & Setting & Exports \\
+\midrule
+V1 matched-budget comparison & base/RTE, large/RTE, base/MRPC; 3 rules at 60\% & 27 \\
+$\beta$ sensitivity sweep & base/RTE; $\beta\in\{0,0.25,0.5,0.75,1\}$ & 15 \\
+Cyclic-shift control & base/RTE; 11 shifts & 33 \\
+Temporal gradient analysis & large/RTE and base/MRPC & -- \\
+Latency benchmark & base/RTE; 4 adapters, 2 modes, 3 batch sizes & -- \\
+V2 budget sweep & base/RTE; 5 rules at 5 budgets & 75 \\
+Small LoRA from scratch & base/RTE; rank 19 and rank 8 & -- \\
+Layer-ablation reliability & base/RTE; 12 blocks & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \begin{table}[htbp]
 \centering
 \caption[Scripts used to produce the Phase 1 results]{Scripts used to produce the Phase~1 results.}
@@ -100,4 +125,3 @@ Path & Files & Content \\
 \bottomrule
 \end{tabular}
 \end{table}
-

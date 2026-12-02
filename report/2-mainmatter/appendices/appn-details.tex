@@ -1,8 +1,36 @@
 \chapter{Additional Experimental Details}
 \label{app:details}
 
-This appendix gives procedural details that support Chapters~\ref{chap:methodology}
-and~\ref{chap:results} but are not needed to follow the main argument.
+This appendix gives procedural details and supporting tables for
+Chapters~\ref{chap:methodology} and~\ref{chap:results} that are not needed to
+follow the main argument.
+
+\section{Training settings}
+
+Table~\ref{tab:setup} lists the models, adapter and training settings used for
+every parent adapter.
+
+\begin{table}[htbp]
+\centering
+\caption[Models, adapter and training settings]{Models, adapter and training settings.}
+\label{tab:setup}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.6\textwidth}@{}}
+\toprule
+Setting & Value \\
+\midrule
+Base model & DeBERTa-v3-base: 12 blocks, hidden size 768, about 184M parameters \\
+Second model & DeBERTa-v3-large: 24 blocks, hidden size 1024 \\
+Adapted modules & Query and value projections; 24 (base) and 48 (large) modules \\
+Parent LoRA & $r_0 = 32$, $\alpha = 64$, dropout 0.05 \\
+Parent size (base) & 1{,}179{,}648 factor parameters; 1{,}771{,}778 trainable with head \\
+Optimiser & AdamW \citep{loshchilov2019adamw}, learning rate $2\times10^{-4}$, weight decay 0.01 \\
+Schedule & 3 epochs, linear with 10\% warm-up, gradient clipping at 1.0 \\
+Batch size & Effective 16 (base $8\times2$, large $4\times4$ accumulation) \\
+Seeds & 42, 123, 999 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Model revisions}
 
@@ -76,7 +104,32 @@ fresh copy of the base model, and the script checks the instantiated shape of
 every factor and the runtime scale of every module before computing any metric.
 Every export reported in this document passed these checks.
 
+\section{Pruning algorithm}
+
+Algorithm~\ref{alg:gars} gives the full GARS pruning procedure of
+Section~\ref{sec:gars-rule}, including budget calibration and export scaling.
+
+\begin{algorithm}[htbp]
+\caption{Post-hoc GARS pruning to a matched physical budget}
+\label{alg:gars}
+\KwIn{parent factors $\{A_{l,m}, B_{l,m}\}$, block gradients $\{g_l\}$, target fraction $\rho$, $\beta$, $\tau_\mathrm{min}$, $\tau_\mathrm{max}$, $r_\mathrm{min}$}
+\KwOut{truncated factors $\{A'_{l,m}, B'_{l,m}\}$ and ranks $\{k_{l,m}\}$}
+\ForEach{module $(l,m)$}{
+  compute singular values and vectors of $B_{l,m}A_{l,m}$ by reduced QR and an $r_0\times r_0$ SVD\;
+}
+$P^\star \leftarrow \rho \sum_{l,m} r_0 (d_\mathrm{in} + d_\mathrm{out})$\;
+\Repeat{64 bisection steps are done}{
+  pick $\tau_\mathrm{base}$ at the midpoint of the current bracket\;
+  set $\tau_l$ by Equation~\eqref{eq:gars-threshold} and $k_{l,m}$ by the energy rule with floor $r_\mathrm{min}$\;
+  move the bracket according to whether $P(\mathbf{k}) < P^\star$\;
+}
+keep the $\tau_\mathrm{base}$ whose $P(\mathbf{k})$ is closest to $P^\star$\;
+truncate every module with Equation~\eqref{eq:truncate}\;
+set $\alpha_{l,m} \leftarrow \alpha\, k_{l,m}/r_0$ so that the LoRA scale $\alpha/r$ is unchanged\;
+\end{algorithm}
+
 \section{Loss definitions}
+\label{app:loss}
 
 Two definitions of the average loss appear in this report, and they
 should not be mixed. The V1 runs report the mean of
@@ -93,6 +146,29 @@ per-example mean by default and keeps the batch mean as a separate field.
 Comparisons within one table always use a single definition.
 Latency was measured with ten warm-up passes and 30 timed passes per batch, on
 fixed validation batches.
+
+\section{Evaluation metrics}
+
+Table~\ref{tab:metrics} defines the metrics of Section~\ref{sec:metrics}.
+
+\begin{table}[htbp]
+\centering
+\caption[Evaluation metrics]{Evaluation metrics and what each one measures.}
+\label{tab:metrics}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.67\textwidth}@{}}
+\toprule
+Metric & Purpose \\
+\midrule
+Accuracy & Standard GLUE metric for RTE and MRPC \citep{wang2019glue} \\
+Macro-F1 & Mean F1 of both classes; needed for MRPC, where about two thirds of pairs are paraphrases (Chapter~\ref{chap:dataset}) \\
+Validation cross-entropy & Picks up loss of confidence that does not flip any prediction \\
+Factor parameters, file size & Count from Equation~\eqref{eq:budget}; bytes of the saved \texttt{adapter\_model.safetensors}, including the head \\
+Inference latency & Median time per forward pass at batch sizes 1, 8 and 32, unmerged and merged into $W_0$ \\
+Allocation stability & Mean Spearman correlation of the 24 module ranks between seeds \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Statistical procedure}
 
@@ -131,6 +207,93 @@ units, not over 831 independent observations; the three seeds of an example are
 never separated. These intervals describe the size of an effect averaged over seeds;
 they are not a fourth test, and no $p$-value is computed from them. Correlations between signals are descriptive: with 12 blocks per seed and
 three seeds they do not support significance claims, and none are made.
+
+\section{Supporting result tables}
+
+Figure~\ref{fig:cyclic} and Table~\ref{tab:cyclic} give the per-seed outcome of
+the cyclic-shift control of Section~\ref{sec:res-cyclic}, and Table~\ref{tab:size} the saved adapter sizes
+discussed in Section~\ref{sec:res-size}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/v1_cyclic_shift}
+\caption[Loss of rotated gradient assignments relative to GARS]{Validation loss of each of the 11 rotated allocations minus the loss of
+the observed GARS allocation, per seed. Values below zero mean the rotated
+allocation was better.}
+\label{fig:cyclic}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption[Observed GARS against rotated gradient assignments]{Observed GARS against 11 rotated gradient assignments (base/RTE, 60\%
+budget). Rank 1 means lowest loss among the 12 allocations.}
+\label{tab:cyclic}
+\small
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+Seed & Observed loss & Mean rotated loss & Rotations better & Rank of observed \\
+\midrule
+42  & 0.4536 & 0.4513 & 6 of 11 & 7 \\
+123 & 0.4337 & 0.4332 & 4 of 11 & 5 \\
+999 & 0.4491 & 0.4526 & 1 of 11 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption[Size of the saved adapter on base/RTE]{Size of the saved adapter on base/RTE. Factor size is four bytes per
+parameter. The 10\% file size is computed from the factor count and the
+measured head size.}
+\label{tab:size}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Adapter & Factor parameters & Factor size (MB) & File size (MB) \\
+\midrule
+Parent, rank 32            & 1{,}179{,}648 & 4.72 & 7.09 \\
+GARS, 60\%                 & 708{,}096     & 2.83 & 5.21 \\
+Uniform energy, 60\%       & 708{,}096     & 2.83 & 5.21 \\
+Global $\sigma$, 60\%      & 708{,}096     & 2.83 & 5.21 \\
+Any rule, 10\%             & 118{,}272     & 0.47 & 2.85 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Summary of metrics for the V1 rules}
+\label{app:scorecard}
+
+Table~\ref{tab:scorecard} brings the different metrics together for the
+three V1 rules on base/RTE at the 60\% budget, which is the one setting where
+every metric was measured.
+
+\begin{table}[htbp]
+\centering
+\caption[All metrics for the three V1 rules at the 60\% budget]{All metrics for the three rules on base/RTE at the 60\% budget.
+Allocation stability is the mean cross-seed Spearman correlation of module
+ranks. Speed-up is unmerged, batch 8. Loss is the V1 mean of per-batch
+means; it is not comparable with the per-example V2 losses.}
+\label{tab:scorecard}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Metric & GARS & Uniform energy & Global $\sigma$ \\
+\midrule
+Accuracy (\%)                       & 83.15 & 83.15 & 83.03 \\
+Macro-F1 (\%)                       & 82.95 & 82.93 & 82.83 \\
+Validation loss                     & 0.4454 & 0.4484 & 0.4459 \\
+Predictions differing from GARS     & -- & 4 of 831 & 1 of 831 \\
+Factor parameters                   & 708{,}096 & 708{,}096 & 708{,}096 \\
+File size (MB)                      & 5.21 & 5.21 & 5.21 \\
+Speed-up over parent                & 1.12 & 1.09 & 1.00 \\
+Allocation stability across seeds   & 0.83 & 0.93 & 0.95 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+GARS is level with the other rules on every accuracy-type metric and on size.
+It is the least repeatable of the three in its allocation, which is the cost of
+letting a noisy-but-depth-dominated gradient move the thresholds.
 
 \section{Software and hardware}
 
