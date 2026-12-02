@@ -500,12 +500,12 @@ a handful of strong singular directions (it has the lowest spectral entropy),
 and any rule based on energy or singular-value size keeps those directions.
 Beyond that block there is no stable ranking for a signal to exploit. This agrees with the concern raised
 by \citet{sawant2026gradient} that gradient allocation helps only when the
-gradient landscape is uneven in a way that matters, and it suggests a test for
-Phase~2: the method can only help on tasks where the ablation profile has more
-than one important block and is stable across seeds. Because single-block
-ablation misses interactions, Phase~2 will also remove groups of blocks (for
-example the lower, middle and upper thirds) to check whether blocks that look
-unimportant alone matter together.
+gradient landscape is uneven in a way that matters, and it suggests what
+Phase~2 should check: the method can only help where importance is spread over
+more than one part of the network in a way that is stable across seeds. Because
+single-block ablation misses interactions, Phase~2 will remove groups of
+adapters (attention and MLP, in the lower, middle and upper thirds) to check
+whether blocks that look unimportant alone matter together.
 
 \paragraph{Threats to validity.} All V2 results come from one model and one
 task, with three seeds and 277 validation examples. Because the bootstrap

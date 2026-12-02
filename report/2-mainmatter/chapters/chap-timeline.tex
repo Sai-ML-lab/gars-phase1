@@ -32,45 +32,100 @@ sharper question for the next phases: under what conditions is layer
 importance spread over several blocks in a stable way, and does gradient
 allocation help there?
 
-\section{Changes to the plan}
+\section{Plan for Phases 2 and 3}
 
-The proposal planned to scale GARS to billion-parameter models and to medical
-and legal domains, to measure a latency gain of 15 to 20\%, and to compare
-against AdaLoRA and DyLoRA. In light of Phase~1, the plan is adjusted as follows.
+Phase~1 changes what the next two phases should ask. Train-large-then-prune is
+now well supported, here and in recent work \citep{kumaravelu2026para}, so it is
+no longer the open question. What is still open is where adapter capacity sits
+once every linear layer is adapted, whether any importance signal places it
+better than simple rules, and whether the answer changes when the adapter is
+trained by reinforcement learning rather than supervised fine-tuning. GARS stays
+the method under test, and the Phase~1 protocol carries over unchanged: matched
+physical budgets, several seeds, paired tests, depth and random controls, and
+ablation as a reference for importance. The plan is sized for the one machine
+available, a 48\,GB Apple M5 Max laptop.
 
-\paragraph{Find settings where allocation can matter.} Before scaling, the
-layer-ablation probe will be run on candidate model--task pairs to find ones
-whose importance profile has more than one important block and is stable across
-seeds. GARS and its controls will then be compared on those settings. This
-turns the Phase~1 finding into a selection criterion and gives the gradient a
-fair chance.
+The remaining phases address four research questions, two in each phase,
+numbered after the four of Phase~1.
 
-\paragraph{Add the adaptive-rank baselines.} AdaLoRA \citep{zhang2023adalora}
-and DyLoRA \citep{valipour2023dylora} will be run under the same training
-protocol and budget accounting. AdaLoRA in particular allocates during
-training, so it tests whether the gradient is more useful while the adapter is
-still learning than after it has converged.
+\paragraph{RQ5 (capacity, Phase~2).} Where is LoRA capacity concentrated across
+layers and module types?
 
-\paragraph{In-training pruning.} The dynamic version of GARS, with pruning at
-intervals during training and an optimiser-state reset for resized factors,
-will be implemented and compared with the post-hoc version.
+\paragraph{RQ6 (allocation, Phase~2).} Do gradient, Fisher, activation or
+spectral signals improve post-hoc rank allocation over simpler controls, and how
+do post-hoc methods compare with established methods that allocate rank before
+or during training, at matched parameter budgets?
 
-\paragraph{Broader metrics.} Following the examiners' feedback, every comparison
-will report Matthews correlation \citep{matthews1975mcc}, which is robust to
-the MRPC label imbalance, per-class F1, and calibration measured by the Brier
-score and expected calibration error \citep{guo2017calibration}, in addition to
-accuracy, macro-F1, loss, parameter count, file size and latency. These can be
-computed from the per-example predictions that the V2 pipeline already saves.
+\paragraph{RQ7 (training regime, Phase~3).} Do adapters trained by supervised
+fine-tuning (SFT) and by GRPO \citep{shao2024deepseekmath} under matched
+conditions compress differently, and does GARS keep or lose its value under
+reinforcement learning?
 
-\paragraph{Scale and domains.} Larger decoder models with 4-bit base weights
-\citep{dettmers2023qlora}, and the MedQuAD and CUAD tasks
-\citep{abacha2019medquad, hendrycks2021cuad}, remain in scope, but they will be
-chosen by the criterion above rather than run for coverage.
+\paragraph{RQ8 (transfer and deployment, Phase~3).} Does post-hoc compression
+preserve performance on medical question answering and legal clause
+identification, and what does it save in storage, memory, loading time and
+latency?
 
-\paragraph{Latency.} Latency will be measured on a server GPU with repeated
-interleaved runs, and reported against a merged-model noise floor like the one
-identified in Chapter~\ref{chap:results}. The claim of a latency gain will be
-dropped unless it clears that floor.
+\paragraph{Phase 2: where capacity lives (January to April 2027).} The pipeline
+moves to Qwen2.5-1.5B-Instruct \citep{qwen2025qwen25} with all seven linear
+projections adapted, on GSM8K \citep{cobbe2021gsm8k}, whose 1,319 test problems
+resolve much smaller differences than the 277 RTE examples used in Phase~1.
+DeBERTa-v3-base on RTE stays as an anchor. Because it will now adapt every
+linear layer rather than only the query and value projections, a small bridge
+experiment first reruns the Phase~1 configuration in the new code to confirm
+that the two phases can be compared. RQ5 is answered with exact Shapley values
+\citep{shapley1953value} for six groups of adapters (attention or MLP, in the
+lower, middle or upper third of the network), which addresses the limit of
+single-block ablation noted in Chapter~\ref{chap:results}, together with a
+separate test of how much rank each group needs. For RQ6, GARS and variants
+that swap in Fisher or activation scores are compared with uniform,
+spectral, depth-only, module-type-only and random allocation, all pruning the
+same parent to the same budget. Methods that allocate rank before or during
+training, EVA \citep{paischer2024eva}, AdaLoRA \citep{zhang2023adalora} and
+DyLoRA \citep{valipour2023dylora}, are compared separately at the same budgets,
+with their training cost reported alongside.
+
+\paragraph{Phase 3: training regime, transfer and deployment (May to August
+2027).} RQ7 is the main question of Phase~3, because published results on
+whether gradient-based allocation helps under reinforcement learning conflict
+\citep{sawant2026gradient}. SFT and GRPO adapters are trained from the same
+checkpoint, on the same questions, with the same adapter configuration and in
+the same framework, and then compressed with the same rules. A GRPO run with
+random rewards is included as a control, because some models improve even when
+the reward carries no information \citep{shao2026spurious}. Phase~3 also
+measures how compression changes forgetting and calibration
+\citep{guo2017calibration}. For RQ8, a bounded transfer study repeats the main
+comparison on MedQuAD \citep{abacha2019medquad} and on a clause-presence task
+derived from CUAD \citep{hendrycks2021cuad}, and a laptop benchmark measures
+adapter size, memory, load time and latency against the merged-model noise
+floor identified in Chapter~\ref{chap:results}. The latency claim from the
+proposal is dropped unless it clears that floor.
+
+\paragraph{Evaluation protocol.} All choices, including budgets, learning rates
+and the best signal, are made on development splits. The hypotheses, metrics,
+margins and tests for both phases are written into protocol files and frozen in
+the repository before any test result exists, and three new seeds are then
+evaluated once on the test split. Differences are tested with paired
+permutation tests under Holm's correction \citep{holm1979simple}, effect sizes
+are given with paired bootstrap intervals \citep{efron1993bootstrap}, and
+claims of no meaningful difference use equivalence and non-inferiority tests
+\citep{schuirmann1987tost} against margins fixed in advance. Results on RTE
+reuse the validation split from Phase~1, so they are reported as replication,
+not as independent confirmation. Following the examiners' feedback, results
+also report Matthews correlation \citep{matthews1975mcc}, per-class F1 and
+calibration alongside accuracy.
+
+\paragraph{Risk and feasibility.} The first three weeks of January are an
+engineering milestone: the pipeline must export and reload decoder adapters
+correctly, convert them between PyTorch and MLX with matching outputs, and
+complete a short GRPO run, before any Phase~2 experiment starts. The essential
+experiments need about 150 hours of laptop time, planned at 225 hours with a
+contingency, and estimates are reset against measured speeds at the start of
+each phase. If the 1.5B model proves too slow, the same design moves to
+Qwen2.5-0.5B. Each phase has an ordered list of optional items, such as a
+cross-model check on Llama-3.2-1B, which are dropped first if time runs short.
+The scope is otherwise fixed: no further models, methods or datasets will be
+added.
 
 \section{Timeline}
 

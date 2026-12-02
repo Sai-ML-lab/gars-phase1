@@ -107,9 +107,11 @@ scratch by 6.4 points (per-seed $p = 0.017$ after Holm correction within the
 budget, 0.076 study-wide, so we report it as exploratory).
 
 The project is therefore framed as a controlled empirical study of when
-gradient-guided rank allocation helps. Phase~2 will first find model and task
-settings where layer importance is spread over several blocks, then test GARS,
-AdaLoRA and DyLoRA there. The 15--20\% latency target from the proposal has
+gradient-guided rank allocation helps. Phase~2 will map where adapter
+capacity sits in a 1.5B-parameter decoder with every linear layer adapted, and
+test GARS against simpler rules and against AdaLoRA and DyLoRA at matched
+budgets. Phase~3 will ask whether adapters trained by reinforcement learning
+compress differently (Section~7.2 of the report). The 15--20\% latency target from the proposal has
 not been met, because measured differences were within run-to-run noise; this
 is reported openly in Section~6.8.
 
