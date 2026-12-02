@@ -14,12 +14,8 @@ seeds.
 
 \section{Implementation details}
 
-The code is organised as a small Python package, \texttt{gars}, with modules
-for the spectral decomposition and truncation, the allocation rules and budget
-calibration, PEFT export, evaluation, statistics and the reliability analysis.
-Experiment scripts sit on top of the package and write every result as JSON
-with the seed, configuration, package versions and model revision
-(Appendix~\ref{app:repro} notes the one exception).
+The software, hardware and run records are described in
+Appendices~\ref{app:repro} and~\ref{app:details}.
 Table~\ref{tab:runs} lists what was run. In total the study trained 12 adapters
 on DeBERTa-v3-base (RTE and MRPC parents and the two small-adapter baselines),
 3 parents on DeBERTa-v3-large, and produced and reloaded 150 pruned adapters.
@@ -173,38 +169,6 @@ consistent direction. Over the 33 rotated runs, 11 beat the observed alignment
 and 22 did not, and the observed alignment never ranked first for any seed.
 The mean loss over all rotations, 0.4457, is within $3\times10^{-4}$ of the
 observed 0.4454.
-
-\section{Stability of the gradient signal over time}
-
-The original base/RTE parents saved only the mean gradient over the last 50
-steps, so their ranking cannot be followed over time. The large/RTE and MRPC
-parents were trained after the trainer was extended to store the profile at
-each of the last 50 optimiser steps, which allows the stability of the layer
-ranking during training to be measured for those two settings
-(Table~\ref{tab:temporal}).
-
-\begin{table}[htbp]
-\centering
-\caption[Stability of the block gradient ranking over the last 50 steps]{Stability of the block gradient ranking within the last 50 optimiser
-steps. ``All pairs'' is the mean Spearman correlation over all step pairs;
-``clipped'' is the share of per-step thresholds that would hit a clamp.}
-\label{tab:temporal}
-\small
-\begin{tabular}{@{}lccccc@{}}
-\toprule
-Setting & Seed 42 & Seed 123 & Seed 999 & Mean & Clipped \\
-\midrule
-Large / RTE, all pairs   & 0.837 & 0.713 & 0.922 & 0.824 & 82.3\% \\
-Base / MRPC, all pairs   & 0.920 & 0.905 & 0.865 & 0.897 & 86.5\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The ranking is fairly persistent on average, but not for every seed: on
-large/RTE seed 123 averaged only 0.71, and some pairs of steps were negatively
-correlated. Across seeds, the averaged gradient profile is highly repeatable
-(Spearman 0.96 on base/RTE and 0.95 on MRPC). So the signal is stable. The
-question the following sections answer is whether it is informative.
 
 \section{V2: budget sweep}
 \label{sec:res-sweep}
@@ -520,26 +484,12 @@ letting a noisy-but-depth-dominated gradient move the thresholds.
 
 \section{Discussion}
 
-\paragraph{RQ1.} A trained rank-32 adapter can be cut by 90\% after training with
-no meaningful accuracy loss on RTE, and by 40\% with no loss on RTE at two model
-sizes and on MRPC. The pruned adapter is clearly better than a small adapter
-trained from scratch at the same (rank 8) or nearly the same (rank 19) size.
-This holds for every allocation rule tested.
-
-\paragraph{RQ2.} GARS does not beat simpler rules. No accuracy difference
-between GARS and another allocation rule is significant at any budget, the loss differences change sign, the depth-only
-control is almost identical to GARS, and rotating the gradient scores to the
-wrong blocks does as well as the correct alignment. The original hypothesis is
-not supported on these tasks.
-
-\paragraph{RQ3.} The gradient signal is stable across seeds but not
-informative beyond depth. It, and every other signal tested, identifies the block with by far the
-largest single-block ablation effect, and none of them ranks the remaining
-blocks. Activation norms are not a better
-alternative here.
-
-\paragraph{RQ4.} The savings are real in parameters and file size, and not
-demonstrated in latency, where the differences are within measurement noise.
+In short, a trained rank-32 adapter can be cut by 90\% after training with no
+meaningful accuracy loss on RTE (RQ1), and pruning beats training a small
+adapter of the same size. GARS does not beat simpler rules (RQ2): no accuracy
+difference is significant, loss differences change sign, and the depth-only and
+rotated controls match it. The gradient is stable but not informative beyond
+depth (RQ3), and the savings are real in size but not shown in latency (RQ4).
 
 \paragraph{Why the gradient does not help.} The results point to a simple
 explanation. In these adapters the single-block ablation effect is concentrated in the last

@@ -1,20 +1,32 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{newtxtext,newtxmath}
+%% Rebuttal report written with the IIT Madras M.Tech template
+%% (same class as the Phase 1 report). Compile with pdfLaTeX, TeX Live 2021.
+\documentclass
+    [mtech,
+     smplmath]
+    {iitmdissertation}
+
 \usepackage{booktabs,array,longtable}
-\usepackage{parskip}
-\usepackage[hidelinks]{hyperref}
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\graphicspath{{images/}}
+\makeatletter
+\DeclareRobustCommand\textupper[1]{\MakeUppercase{#1}}
+\makeatother
+
+\dissertationDepartment      {Department of Data Science and Artificial Intelligence}
+\dissertationAuthorName      {SaiKrishna Kowda}
+\dissertationRollNumber      {DA25M579}
+\dissertationDegree          {Master of Technology in Industrial Artificial Intelligence}
+\dissertationTitle           {Rebuttal Report: Gradient-Aware Per-Layer Adaptive Rank Scheduling (GARS)}
+\dissertationMonth           {December}
+\dissertationYear            {2026}
+\dissertationType            {Rebuttal Report}
+\dissertationGuides          {Daria Glushkova}
+\dissertationImage           {}
 
 \begin{document}
-
-\begin{center}
-{\Large\bfseries Rebuttal Report: Response to Proposal Feedback}\\[6pt]
-Gradient-Aware Per-Layer Adaptive Rank Scheduling (GARS): When and How
-Gradient Dynamics Should Guide LoRA Pruning\\[4pt]
-SaiKrishna Kowda (DA25M579) \quad Mentor: Daria Glushkova\\
-M.Tech Phase~1, December 2026
-\end{center}
+  \prematter
+  \begin{MainMatter}
+  \chapter*{Response to Proposal Feedback}
 
 \section*{Summary}
 
@@ -29,6 +41,7 @@ are explained below.
 
 \section*{Responses}
 
+\begin{singlespacing}
 \begin{longtable}{@{}L{0.25\textwidth}L{0.47\textwidth}L{0.2\textwidth}@{}}
 \toprule
 Feedback & Response & Where in report \\
@@ -45,7 +58,7 @@ and motivation.''
 & Thank you. The gap has been refined using the Phase~1 evidence. The
 literature review now names three specific gaps: missing controls for the
 gradient signal, signals not validated against direct importance, and weak
-statistical evaluation. & Section 2.6 \\
+statistical evaluation. & Section 2.7 \\
 \midrule
 \textbf{Overall:} ``More metrics to evaluate the performance of GARS vs LoRA
 variants shall also be considered.''
@@ -56,7 +69,7 @@ for the imbalanced MRPC task), validation cross-entropy loss, physical adapter
 factor parameters, saved adapter file size, inference latency in merged and
 unmerged modes at three batch sizes, the number of predictions on which two
 methods disagree, and the cross-seed stability of the rank allocation.
-Table~6.10 collects all of them for one setting.
+Table~6.9 collects all of them for one setting.
 
 \emph{(b) More LoRA variants.} GARS is compared with the unpruned rank-32
 LoRA parent, uniform energy pruning, a global singular-value cutoff (as in
@@ -73,9 +86,10 @@ validation examples, each averaged over the three seeds.
 \emph{Planned for Phase~2.} Matthews correlation, per-class F1, Brier score and
 expected calibration error will be added, computed from per-example predictions
 that the pipeline already saves, together with AdaLoRA and DyLoRA as
-baselines. & Sections 4.9--4.10, 6.2--6.10, 7.2 \\
+baselines. & Sections 4.7--4.8, 6.2--6.9, 7.2 \\
 \bottomrule
 \end{longtable}
+\end{singlespacing}
 
 \section*{Change in emphasis since the proposal}
 
@@ -97,6 +111,7 @@ gradient-guided rank allocation helps. Phase~2 will first find model and task
 settings where layer importance is spread over several blocks, then test GARS,
 AdaLoRA and DyLoRA there. The 15--20\% latency target from the proposal has
 not been met, because measured differences were within run-to-run noise; this
-is reported openly in Section~6.9.
+is reported openly in Section~6.8.
 
+  \end{MainMatter}
 \end{document}
